@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MRI - Reportar Novo Risco</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="img/Solstad Icon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FFFEF1;
+            color: #210954;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== NAVBAR ========== */
+        @font-face {
+            font-family: 'Montserrat ExtraBold';
+            src: url('fonts/Montserrat-ExtraBold.ttf') format('truetype');
+            font-weight: 800;
+        }
+
+        .navbar {
+            background-color: #210954;
+            padding: 0.75rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            height: 70px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-family: 'Montserrat ExtraBold', 'Arial Black', 'Impact', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #FFFEF1;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.25rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: #FFFEF1;
+            text-decoration: none;
+            padding: 0.6rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #e30613;
+            border-bottom-color: #e30613;
+        }
+
+        /* ========== MAIN ========== */
+        .main-content {
+            flex: 1;
+            padding: 3rem 0;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #210954;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+
+        /* Formulário */
+        .form-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            border-left: 8px solid #e30613;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #210954;
+        }
+        .form-group label .obrigatorio {
+            color: #e30613;
+        }
+
+        .form-group input, 
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e0e6ed;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s;
+            background-color: #FFFEF1;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #210954;
+            box-shadow: 0 0 0 3px rgba(33,9,84,0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .btn-primary {
+            background-color: #210954;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-primary:hover {
+            background-color: #e30613;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid #210954;
+            color: #210954;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-secondary:hover {
+            background-color: #210954;
+            color: white;
+        }
+
+        /* Seção de etapas */
+        .etapas-section {
+            background: #f9f9f9;
+            border-radius: 24px;
+            padding: 1.8rem;
+            border-top: 6px solid #ffc107;
+        }
+        .etapas-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .etapas-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .etapa-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            padding: 0.8rem 1rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .etapa-num {
+            background: #210954;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .etapa-text {
+            flex: 1;
+            color: #210954;
+        }
+
+        /* Mensagem toast */
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #28a745;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            z-index: 1100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            display: none;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .toast-message.error {
+            background: #e30613;
+        }
+
+        .footer {
+            background-color: #210954;
+            color: #FFFEF1;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: auto;
+        }
+
+        /* ========== RESPONSIVIDADE - MOBILE (centralização da navbar) ========== */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;  /* centraliza os itens no mobile */
+            }
+            
+            .logo {
+                justify-content: center;  /* centraliza o logo (ícone + texto) */
+                width: 100%;
+            }
+            
+            .nav-menu {
+                justify-content: center;  /* centraliza os links de navegação */
+                width: 100%;
+            }
+            
+            .page-header h1 { font-size: 1.8rem; }
+            .form-card { padding: 1.5rem; }
+            .btn-group { flex-direction: column; }
+            .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+        }
+        
+        @media (max-width: 480px) {
+            .logo-text { font-size: 1rem; }
+            .logo-icon { height: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="img/Solstad Icon.png" alt="Solstad Offshore Icon" class="logo-icon" 
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+                    <i class="fas fa-anchor logo-icon-fallback" style="display:none;"></i>
+                    <span class="logo-text">SOLSTAD OFFSHORE</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Início</a></li>
+                    <li><a href="mapaRisco.html" class="nav-link"><i class="fas fa-map-marked-alt"></i> Mapa de Riscos</a></li>
+                    <li><a href="epi.html" class="nav-link"><i class="fas fa-hard-hat"></i> EPIs</a></li>
+                    <li><a href="procedimento.html" class="nav-link"><i class="fas fa-clipboard-list"></i> Procedimentos</a></li>
+                    <li><a href="reportarRisco.html" class="nav-link active"><i class="fas fa-exclamation-triangle"></i> Reportar Risco</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Reportar Novo Risco</h1>
+                <p>Identifique e reporte riscos de forma rápida e segura. Sua contribuição é essencial para a melhoria contínua da segurança.</p>
+            </div>
+
+            <div class="form-card">
+                <form id="formRisco">
+                    <div class="form-group">
+                        <label>Tipo de Risco <span class="obrigatorio">*</span></label>
+                        <input type="text" id="tipoRisco" placeholder="Ex: Piso escorregadio, equipamento danificado, falta de sinalização..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nível de Risco Percebido <span class="obrigatorio">*</span></label>
+                        <select id="nivelRisco" required>
+                            <option value="">Selecione o nível</option>
+                            <option value="critico">Crítico</option>
+                            <option value="alto">Alto</option>
+                            <option value="medio">Médio</option>
+                            <option value="baixo">Baixo</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Descrição Detalhada <span class="obrigatorio">*</span></label>
+                        <textarea id="descricao" placeholder="Descreva o risco identificado, localização específica, possíveis consequências e qualquer outra informação relevante..." required></textarea>
+                        <small style="color:#666;">Seja o mais específico possível para facilitar a identificação e correção do risco.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nome Completo <span class="obrigatorio">*</span></label>
+                        <input type="text" id="nome" placeholder="Seu nome completo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>E-mail de Contato</label>
+                        <input type="email" id="email" placeholder="seu.email@solstad.com">
+                        <small style="color:#666;">Opcional - Para receber retorno sobre o status do risco reportado.</small>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Reportar Risco</button>
+                        <button type="button" class="btn-secondary" id="btnLimpar"><i class="fas fa-eraser"></i> Limpar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="etapas-section">
+                <h3><i class="fas fa-question-circle"></i> O que acontece após o reporte?</h3>
+                <div class="etapas-lista">
+                    <div class="etapa-item"><div class="etapa-num">1</div><div class="etapa-text">O setor de segurança recebe uma notificação imediata</div></div>
+                    <div class="etapa-item"><div class="etapa-num">2</div><div class="etapa-text">O risco é avaliado e classificado</div></div>
+                    <div class="etapa-item"><div class="etapa-num">3</div><div class="etapa-text">Medidas corretivas são definidas e implementadas</div></div>
+                    <div class="etapa-item"><div class="etapa-num">4</div><div class="etapa-text">O mapa de riscos é atualizado se necessário</div></div>
+                    <div class="etapa-item"><div class="etapa-num">5</div><div class="etapa-text">Você recebe retorno sobre as ações tomadas (se forneceu e-mail)</div></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Solstad Offshore. Todos os direitos reservados.</p>
+            <p>Sistema de Gestão de Riscos - Versão 1.0</p>
+        </div>
+    </footer>
+
+    <!-- Toast de notificação -->
+    <div id="toast" class="toast-message">
+        <i class="fas fa-check-circle"></i> <span id="toastMsg">Enviado com sucesso!</span>
+    </div>
+
+    <script>
+        const form = document.getElementById('formRisco');
+        const btnLimpar = document.getElementById('btnLimpar');
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMsg');
+
+        function showToast(message, isError = false) {
+            toastMsg.innerText = message;
+            toast.className = isError ? 'toast-message error' : 'toast-message';
+            toast.style.display = 'flex';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 4000);
+        }
+
+        function limparFormulario() {
+            form.reset();
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Capturar valores
+            const tipo = document.getElementById('tipoRisco').value.trim();
+            const nivel = document.getElementById('nivelRisco').value;
+            const descricao = document.getElementById('descricao').value.trim();
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+
+            // Validação simples
+            if (!tipo || !nivel || !descricao || !nome) {
+                showToast('Preencha todos os campos obrigatórios (*)', true);
+                return;
+            }
+
+            // Simulação de envio (aqui você poderia integrar com backend)
+            console.log('Dados do risco reportado:', { tipo, nivel, descricao, nome, email });
+
+            // Exibir mensagem de sucesso
+            showToast(`Risco "${tipo}" reportado com sucesso! O setor de segurança foi notificado.`);
+
+            // Opcional: limpar formulário após envio? Vamos manter preenchido para o usuário visualizar, mas pode limpar.
+            // Melhor dar opção: limpar após 2 segundos? Vou deixar a critério do usuário (botão limpar).
+            // Mas por usabilidade, manter os dados para que o usuário veja o que foi enviado.
+            // Se quiser limpar após envio automático, descomente a linha abaixo:
+            // form.reset();
+        });
+
+        btnLimpar.addEventListener('click', () => {
+            limparFormulario();
+            showToast('Formulário limpo com sucesso!', false);
+            setTimeout(() => {
+                if (toast.style.display === 'flex') toast.style.display = 'none';
+            }, 2000);
+        });
+
+        // Validação visual no select (caso não selecionado)
+        const selectNivel = document.getElementById('nivelRisco');
+        selectNivel.addEventListener('change', () => {
+            if (selectNivel.value) selectNivel.style.borderColor = '#e0e6ed';
+            else selectNivel.style.borderColor = '#e30613';
+        });
+    </script>
+</body>
+</html>
