@@ -1,0 +1,121 @@
+[
+  {
+    "id": 1,
+    "titulo": "Protocolo Vigia de Fogo (FIND-INFORM-RESTRICT-EXTINGUISH)",
+    "categoria": "emergencia",
+    "resumo": "Procedimento de resposta imediata em caso de detecção de fumo ou chamas.",
+    "objetivo": "Garantir ação rápida e coordenada para conter princípios de incêndio, priorizando a segurança da equipe.",
+    "etapas": [
+      "FIND (Localizar): Identificar a origem exata do fogo e o tipo de material combustível envolvido.",
+      "INFORM (Informar): Acionar o alarme mais próximo e comunicar via rádio ao Passadiço (Bridge) a localização e gravidade.",
+      "RESTRICT (Restringir): Isolar a área fechando portas estanques e cortando a ventilação/alimentação de combustível se possível.",
+      "EXTINGUISH (Extinguir): Tentar o combate inicial apenas se for seguro e houver meio de extinção adequado (extintores ou mangueiras)."
+    ]
+  },
+  {
+    "id": 2,
+    "titulo": "Abandono e Uso de EEBD (Emergency Escape Breathing Device)",
+    "categoria": "emergencia",
+    "resumo": "Procedimento de evacuação em caso de asfixia por gás, utilizando máscaras EEBD.",
+    "objetivo": "Garantir escape seguro de atmosferas irrespiráveis, protegendo vidas.",
+    "etapas": [
+      "Localizar máscara EEBD (estão visíveis nas entradas da Estação de CO2 e Praça de Máquinas).",
+      "Em caso de alarme de gás ou sensação de asfixia, colocar o capuz imediatamente.",
+      "Seguir a rota de fuga iluminada com segurança.",
+      "ATENÇÃO: O EEBD serve apenas para escape, nunca para combate a incêndio ou entrada em áreas contaminadas."
+    ]
+  },
+  {
+    "id": 3,
+    "titulo": "Bloqueio e Etiquetagem - Sistema LOTO (Lock Out Tag Out)",
+    "categoria": "operacao",
+    "resumo": "Procedimento obrigatório para manutenção em sistemas elétricos de alta voltagem (Hangar de ROV).",
+    "objetivo": "Prevenir energização acidental durante serviços de manutenção, garantindo energia zero.",
+    "etapas": [
+      "Preparação: Identificar todas as fontes de energia (elétrica, hidráulica, pneumática).",
+      "Desligamento: Operar os interruptores ou válvulas de isolamento.",
+      "Bloqueio: Aplicar o cadeado físico no ponto de isolamento.",
+      "Etiquetagem: Fixar a etiqueta SIFO com nome do responsável, data e motivo do bloqueio.",
+      "Teste de Energia Zero: Verificar se o equipamento realmente não liga antes de iniciar a manutenção.",
+      "Ao final: Remover bloqueios e etiquetas somente após conclusão e autorização do supervisor."
+    ]
+  },
+  {
+    "id": 4,
+    "titulo": "Içamento de Cargas (Convés Principal)",
+    "categoria": "operacao",
+    "resumo": "Procedimento seguro para operações de içamento com guindaste offshore.",
+    "objetivo": "Evitar quedas de carga, acidentes com pessoal e danos materiais durante o içamento.",
+    "etapas": [
+      "Planeamento: Definir carga, raio de operação do guindaste e selecionar estropos/cabos adequados.",
+      "Inspecionar todos os equipamentos de içamento (cabos, ganchos, cintas).",
+      "Isolar a área de içamento com barreiras e sinalização.",
+      "O sinaleiro deve ser o único a comunicar com o operador (uso de rádio).",
+      "Utilizar cabos guia (taglines) para controle de balanço – proibido usar mãos diretamente na carga.",
+      "Proibição total de transitar sob carga suspensa.",
+      "Ao final, abaixar a carga em local estável e travar equipamento."
+    ]
+  },
+  {
+    "id": 5,
+    "titulo": "Entrada em Espaço Confinado (Tanques de Efluentes/Lamas)",
+    "categoria": "seguranca",
+    "resumo": "Protocolo de acesso seguro a tanques, dutos e áreas restritas.",
+    "objetivo": "Prevenir asfixia, intoxicação e explosões durante trabalhos em espaços confinados.",
+    "etapas": [
+      "Isolamento: Bloquear todas as válvulas de entrada no tanque.",
+      "Ventilação: Realizar exaustão forçada por no mínimo 30 minutos.",
+      "Monitorização Atmosférica: Testar com detector de 4 gases nos níveis superior, médio e inferior.",
+      "Níveis Críticos: Oxigênio (<19.5% ou >23.5%) e presença de H2S (Sulfureto de Hidrogênio).",
+      "Vigia: Manter um colaborador à entrada com rádio e plano de resgate pronto.",
+      "Utilizar EPIs específicos (respirador, cinto de segurança, roupas adequadas).",
+      "Comunicação a cada 5 minutos com o vigia."
+    ]
+  },
+  {
+    "id": 6,
+    "titulo": "Trabalho em Altura e Ancoragem",
+    "categoria": "seguranca",
+    "resumo": "Procedimento para atividades realizadas acima de 2 metros, com uso de cinturão de segurança.",
+    "objetivo": "Eliminar riscos de queda, garantindo ancoragem segura em todos os momentos.",
+    "etapas": [
+      "Somente trabalhadores treinados e aptos podem executar trabalho em altura.",
+      "Inspecionar o cinto de segurança (cortes, desgaste, costuras) antes do uso.",
+      "Usar cinto tipo paraquedista com talabarte duplo.",
+      "Conectar um dos ganchos do talabarte a ponto de ancoragem certificado antes de soltar o outro (garantir conexão contínua).",
+      "Manter a ferramenta presa com lanyard anti-queda.",
+      "Nunca trabalhar em altura sob condições climáticas adversas (vento forte, chuva).",
+      "Ao descer, avisar o supervisor e inspecionar equipamentos."
+    ]
+  },
+  {
+    "id": 7,
+    "titulo": "Gestão de Resíduos e Produtos Químicos",
+    "categoria": "meioambiente",
+    "resumo": "Procedimento para manuseio, armazenamento e descarte de produtos químicos e resíduos perigosos.",
+    "objetivo": "Proteger o meio ambiente marinho e a saúde dos trabalhadores, garantindo conformidade legal.",
+    "etapas": [
+      "Todo produto na Lavanderia ou Paíol de Tintas deve ter sua FDS/FISPQ disponível para consulta.",
+      "Use EPIs específicos (luvas químicas, óculos, avental impermeável).",
+      "Armazenar tintas e solventes em armários ignífugos, com bacia de contenção.",
+      "Resíduos biológicos do Hospital devem ser selados em contentores amarelos para perfurocortantes.",
+      "Em caso de derramamento, usar kit de contenção (serragem, manta absorvente).",
+      "Resíduos químicos devem ser segregados em tambores apropriados e descartados por empresa licenciada."
+    ]
+  },
+  {
+    "id": 8,
+    "titulo": "Housekeeping (Zonas de Circulação)",
+    "categoria": "meioambiente",
+    "resumo": "Manutenção da ordem e limpeza nas áreas de trânsito para prevenção de acidentes.",
+    "objetivo": "Evitar quedas ao mesmo nível e garantir rotas de fuga desobstruídas.",
+    "etapas": [
+      "Manter passagens livres de obstáculos, cabos de aço ou poças de óleo.",
+      "Seguir a Regra de Ouro: 'Sujou, limpou; abriu, fechou'.",
+      "Limpeza imediata de derramamentos de óleo, água ou produtos químicos.",
+      "Sinalizar áreas molhadas ou com piso escorregadio.",
+      "Inspecionar periodicamente os corredores e escadas.",
+      "Manter extintores e equipamentos de emergência acessíveis e visíveis."
+    ]
+  }
+]

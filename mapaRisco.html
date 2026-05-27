@@ -1,663 +1,116 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MRI - Mapa de Riscos</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="icon" type="image/x-icon" href="img/Solstad Icon.png">
-    <style>
-        /* Reset e estilos gerais (sem cores de card, pois serão via JS) */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #FFFEF1;
-            color: #210954;
-            line-height: 1.6;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-        
-        /* Navbar */
-        @font-face {
-            font-family: 'Montserrat ExtraBold';
-            src: url('fonts/Montserrat-ExtraBold.ttf') format('truetype');
-            font-weight: 800;
-        }
-        .navbar {
-            background-color: #210954;
-            padding: 0.75rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        }
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-        .logo-icon {
-            height: 70px;
-            width: auto;
-            object-fit: contain;
-        }
-        .logo-text {
-            font-family: 'Montserrat ExtraBold', 'Arial Black', 'Impact', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: #FFFEF1;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: 0.25rem;
-            flex-wrap: wrap;
-        }
-        .nav-link {
-            color: #FFFEF1;
-            text-decoration: none;
-            padding: 0.6rem 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-            font-weight: 500;
-            border-bottom: 3px solid transparent;
-            border-radius: 8px;
-            font-size: 0.95rem;
-        }
-        .nav-link:hover, .nav-link.active {
-            background-color: rgba(255, 255, 255, 0.1);
-            color: #e30613;
-            border-bottom-color: #e30613;
-        }
-        
-        /* Main */
-        .main-content { flex: 1; padding: 3rem 0; }
-        .page-header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
-        .page-header p { font-size: 1.1rem; color: #555; margin-bottom: 2rem; }
-        
-        /* Botão de filtro estilo dropdown */
-        .filter-section {
-            margin-bottom: 2rem;
-            border-bottom: 2px solid #e0e0e0;
-            padding-bottom: 1rem;
-        }
-        .filter-dropdown-btn {
-            background-color: #210954;
-            color: #FFFEF1;
-            border: none;
-            padding: 0.8rem 1.5rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.8rem;
-            transition: all 0.3s ease;
-        }
-        .filter-dropdown-btn:hover {
-            background-color: #e30613;
-            transform: translateY(-2px);
-        }
-        .filter-dropdown-btn i {
-            font-size: 1.1rem;
-        }
-        
-        /* Gaveta de filtros (dropdown) */
-        .filter-drawer {
-            display: none;
-            position: absolute;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            padding: 1rem;
-            min-width: 250px;
-            max-width: 90vw;
-            z-index: 100;
-            border: 1px solid #e0e6ed;
-            margin-top: 0.5rem;
-        }
-        .filter-drawer.show {
-            display: block;
-        }
-        .filter-drawer-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid #e0e6ed;
-            margin-bottom: 0.8rem;
-            font-weight: 600;
-            color: #210954;
-        }
-        .filter-drawer-close {
-            cursor: pointer;
-            font-size: 1.2rem;
-            color: #e30613;
-        }
-        .filter-option {
-            padding: 0.6rem 1rem;
-            margin: 0.2rem 0;
-            cursor: pointer;
-            border-radius: 12px;
-            transition: all 0.2s;
-            font-size: 0.9rem;
-            color: #210954;
-        }
-        .filter-option:hover {
-            background-color: rgba(33, 9, 84, 0.1);
-        }
-        .filter-option.active {
-            background-color: #210954;
-            color: #FFFEF1;
-        }
-        .filter-option.active i {
-            color: #FFFEF1;
-        }
-        .filter-current {
-            margin-top: 0.5rem;
-            font-size: 0.85rem;
-            color: #666;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-        .filter-current-badge {
-            background: #f0f0f0;
-            padding: 0.2rem 0.8rem;
-            border-radius: 20px;
-            color: #210954;
-        }
-        .clear-filter {
-            background: none;
-            border: none;
-            color: #e30613;
-            cursor: pointer;
-            font-size: 0.8rem;
-            text-decoration: underline;
-        }
-        
-        .stats-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 3rem;
-        }
-        .stat-card {
-            background-color: #FFFFFF;
-            border-radius: 20px;
-            padding: 1.5rem;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            border: 2px solid #e0e6ed;
-        }
-        .stat-number { font-size: 2.8rem; font-weight: 800; margin-bottom: 0.5rem; }
-        .stat-label { font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
-        .critical .stat-number { color: #e30613; }
-        .high .stat-number { color: #ff8c00; }
-        .medium .stat-number { color: #ffc107; }
-        .low .stat-number { color: #28a745; }
-        
-        /* Contêiner de riscos */
-        .riscos-container {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-        .risco-card {
-            border-radius: 20px;
-            padding: 1.5rem;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            transition: all 0.3s;
-        }
-        .risco-card:hover {
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-            transform: translateX(5px);
-        }
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-        .risco-area {
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-        .risco-nivel {
-            font-weight: 700;
-            padding: 0.3rem 1rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-        }
-        .risco-titulo { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.75rem; color: #210954; }
-        .risco-descricao { color: #444; margin-bottom: 1rem; line-height: 1.5; }
-        .medidas-controle {
-            background-color: rgba(255,255,255,0.7);
-            padding: 1rem;
-            border-radius: 12px;
-            margin-top: 0.5rem;
-        }
-        .medidas-controle h4 {
-            font-size: 0.9rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: #210954;
-        }
-        .medidas-controle ul { margin-left: 1.5rem; color: #333; font-size: 0.9rem; }
-        .footer {
-            background-color: #210954;
-            color: #FFFEF1;
-            text-align: center;
-            padding: 2rem 0;
-            margin-top: auto;
-        }
-        
-        /* Posicionamento relativo para o dropdown */
-        .filter-wrapper {
-            position: relative;
-            display: inline-block;
-        }
-        
-        /* ========== RESPONSIVIDADE ========== */
-        @media (max-width: 768px) {
-            .nav-container {
-                flex-direction: column;
-                gap: 1rem;
-                align-items: center;
-            }
-            .logo {
-                justify-content: center;
-                width: 100%;
-            }
-            .nav-menu {
-                justify-content: center;
-                width: 100%;
-            }
-            .page-header h1 {
-                font-size: 1.8rem;
-                text-align: center;
-            }
-            .page-header p {
-                text-align: center;
-            }
-            .risco-titulo { font-size: 1.1rem; }
-            .filter-dropdown-btn {
-                width: 100%;
-                justify-content: center;
-            }
-            .filter-wrapper {
-                display: block;
-                width: 100%;
-            }
-            .filter-drawer {
-                width: calc(100% - 20px);
-                left: 0;
-                right: 0;
-                margin: 0 auto;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .logo-text { font-size: 1rem; }
-            .logo-icon { height: 40px; }
-            .stats-cards { grid-template-columns: 1fr; }
-            .risco-area, .risco-nivel { font-size: 0.7rem; }
-        }
-    </style>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>MRI - Mapa de Risco</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="icon" type="image/x-icon" href="img/Solstad Icon.png" />
+    <link rel="stylesheet" href="css/mapaRisco.css" />
+  </head>
+
+  <body>
     <nav class="navbar">
-        <div class="container">
-            <div class="nav-container">
-                <div class="logo">
-                    <img src="img/Solstad Icon.png" alt="Solstad Offshore Icon" class="logo-icon" 
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
-                    <i class="fas fa-anchor logo-icon-fallback" style="display:none;"></i>
-                    <span class="logo-text">SOLSTAD OFFSHORE</span>
-                </div>
-                <ul class="nav-menu">
-                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Início</a></li>
-                    <li><a href="mapaRisco.html" class="nav-link active"><i class="fas fa-map-marked-alt"></i> Mapa de Riscos</a></li>
-                    <li><a href="epi.html" class="nav-link"><i class="fas fa-hard-hat"></i> EPIs</a></li>
-                    <li><a href="procedimento.html" class="nav-link"><i class="fas fa-clipboard-list"></i> Procedimentos</a></li>
-                    <li><a href="reportarRisco.html" class="nav-link"><i class="fas fa-exclamation-triangle"></i> Reportar Risco</a></li>
-                </ul>
-            </div>
+      <div class="container">
+        <div class="nav-container">
+          <div class="logo">
+            <img
+              src="img/Solstad Icon.png"
+              alt="Solstad Offshore Icon"
+              class="logo-icon"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'inline-block';
+              "
+            />
+            <i
+              class="fas fa-anchor logo-icon-fallback"
+              style="display: none"
+            ></i>
+            <span class="logo-text">SOLSTAD OFFSHORE</span>
+          </div>
+          <ul class="nav-menu">
+            <li>
+              <a href="index.html" class="nav-link"
+                ><i class="fas fa-home"></i> Início</a
+              >
+            </li>
+            <li>
+              <a href="mapaRisco.html" class="nav-link active"
+                ><i class="fas fa-map-marked-alt"></i> Mapa de Riscos</a
+              >
+            </li>
+            <li>
+              <a href="epi.html" class="nav-link"
+                ><i class="fas fa-hard-hat"></i> EPIs</a
+              >
+            </li>
+            <li>
+              <a href="procedimento.html" class="nav-link"
+                ><i class="fas fa-clipboard-list"></i> Procedimentos</a
+              >
+            </li>
+            <li>
+              <a href="reportarRisco.html" class="nav-link"
+                ><i class="fas fa-exclamation-triangle"></i> Reportar Risco</a
+              >
+            </li>
+          </ul>
         </div>
+      </div>
     </nav>
 
     <main class="main-content">
-        <div class="container">
-            <div class="page-header">
-                <h1>Mapa de Riscos</h1>
-                <p>Visualize todos os riscos identificados e as medidas de controle</p>
-            </div>
-            
-            <div class="filter-section">
-                <div class="filter-wrapper">
-                    <button class="filter-dropdown-btn" id="filterBtn">
-                        <i class="fas fa-filter"></i> Filtrar por Área <i class="fas fa-chevron-down"></i>
-                    </button>
-                    <div class="filter-drawer" id="filterDrawer">
-                        <div class="filter-drawer-header">
-                            <span><i class="fas fa-map-marker-alt"></i> Selecione uma área</span>
-                            <span class="filter-drawer-close" id="closeDrawer">&times;</span>
-                        </div>
-                        <div id="filterOptionsList">
-                            <!-- Opções geradas via JS -->
-                        </div>
-                    </div>
-                </div>
-                <div class="filter-current" id="filterCurrent">
-                    <i class="fas fa-eye"></i> Exibindo: <span class="filter-current-badge" id="currentFilterLabel">Todas as Áreas</span>
-                    <button class="clear-filter" id="clearFilter" style="display: none;">Limpar filtro</button>
-                </div>
-            </div>
-
-            <div class="stats-cards">
-                <div class="stat-card critical"><div class="stat-number" id="critical-count">0</div><div class="stat-label">Crítico</div></div>
-                <div class="stat-card high"><div class="stat-number" id="high-count">0</div><div class="stat-label">Alto</div></div>
-                <div class="stat-card medium"><div class="stat-number" id="medium-count">0</div><div class="stat-label">Médio</div></div>
-                <div class="stat-card low"><div class="stat-number" id="low-count">0</div><div class="stat-label">Baixo</div></div>
-            </div>
-            <div class="riscos-container" id="riscos-container"></div>
+      <div class="container">
+        <div class="page-header">
+          <h1>Mapa de Risco</h1>
+          <p>
+            Selecione um convés para visualizar a planta detalhada e os riscos
+            por subárea.
+          </p>
         </div>
+        <div class="header-divider"></div>
+        <div class="decks-grid" id="decksGrid"></div>
+      </div>
     </main>
 
+    <div id="modalOverlay" class="modal-overlay">
+      <div class="modal-container" id="modalContainer">
+        <div class="global-close" id="globalCloseModal">
+          <i class="fas fa-times"></i>
+        </div>
+        <div class="modal-image-area" id="modalImageArea"></div>
+        <div class="modal-sidebar" id="modalSidebar">
+          <div class="sidebar-header">
+            <h2 id="sidebarTitle">Detalhes</h2>
+            <i
+              class="fas fa-times-circle close-sidebar-icon"
+              id="closeSidebarIcon"
+            ></i>
+          </div>
+          <div id="sidebarContent">
+            <div class="empty-message">
+              <i class="fas fa-info-circle"></i> Clique em um marcador na planta
+              para ver os riscos.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <footer class="footer">
-        <div class="container"><p>&copy; 2026 Solstad Offshore. Todos os direitos reservados.</p><p>Sistema de Gestão de Riscos - Versão 1.0</p></div>
+      <div class="container">
+        <p>&copy; 2026 Solstad Offshore. Todos os direitos reservados.</p>
+        <p>Sistema de Gestão de Riscos - Versão 3.0</p>
+      </div>
     </footer>
 
-    <script>
-        // Dados dos riscos atualizados conforme "MAPA DE RISCO BARCO.pdf"
-        const riscosData = [
-            // Nível Crítico
-            { id:1, areaNome:"Estação de Tratamento", nivel:"critico", 
-              titulo:"Gases mortais (H2S), asfixia e agentes biológicos", 
-              descricao:"Exposição a atmosfera tóxica ou asfixiante em espaço confinado.", 
-              medidas:[
-                  "Máscara Facial Inteira com filtro químico", "Macacão impermeável", "Botas de borracha",
-                  "Entrada em Espaço Confinado: Teste obrigatório da atmosfera com detector de 4 gases antes da entrada"
-              ] },
-            { id:2, areaNome:"Hangar de ROV / Moonpool", nivel:"critico", 
-              titulo:"Choque elétrico (alta voltagem) e esmagamento", 
-              descricao:"Risco de eletrocussão ou esmagamento durante manutenção dos braços robóticos.", 
-              medidas:[
-                  "Luvas de borracha isolante", "Macacão para arco elétrico", "Colete salva-vidas",
-                  "LOTO (Lock Out Tag Out): Isolamento elétrico total e sinalização antes de qualquer manutenção nos braços robóticos"
-              ] },
-            { id:3, areaNome:"Convés Principal", nivel:"critico", 
-              titulo:"Esmagamento, impacto de cabos sob tensão e queda ao mar", 
-              descricao:"Operações de içamento e movimentação de cargas no convés.", 
-              medidas:[
-                  "Capacete com jugular", "Luvas de vaqueta", "Colete salva-vidas (Work Vest)",
-                  "Içamento de Cargas: Proibição total de transitar sob carga suspensa e uso obrigatório de PTW"
-              ] },
-            { id:4, areaNome:"Estação de CO2", nivel:"critico", 
-              titulo:"Asfixia por vazamento acidental de gás carbônico", 
-              descricao:"Risco de liberação súbita de CO2 em sistema fixo de combate a incêndio.", 
-              medidas:[
-                  "Máscara de escape rápido (EEBD) disponível na entrada", "Bota biqueira de aço",
-                  "Manutenção de Sistemas: Verificação semanal do nível de carga e integridade dos cilindros"
-              ] },
-            
-            // Nível Alto
-            { id:5, areaNome:"Oficinas (Workshops)", nivel:"alto", 
-              titulo:"Fumos de solda, radiação UV e projeção de fagulhas", 
-              descricao:"Exposição a agentes nocivos durante trabalhos de solda e corte.", 
-              medidas:[
-                  "Máscara de solda com filtro", "Avental de couro", "Luvas de raspa de couro (cano longo)",
-                  "Trabalho a Quente: Remoção de materiais inflamáveis num raio de 10m e presença de vigia de fogo"
-              ] },
-            { id:6, areaNome:"Sala de Máquinas", nivel:"alto", 
-              titulo:"Calor radiante e queimaduras por tubulações de vapor", 
-              descricao:"Ambiente com superfícies quentes e risco de contato térmico.", 
-              medidas:[
-                  "Macacão de brim", "Protetor facial (Face Shield)", "Botas com solado resistente a óleo",
-                  "Vigia de Fogo: Monitoramento constante contra vazamentos de combustível (FIND-INFORM-RESTRICT-EXTINGUISH)"
-              ] },
-            { id:7, areaNome:"Paíol de Tintas", nivel:"alto", 
-              titulo:"Intoxicação por vapores e incêndio", 
-              descricao:"Armazenamento de tintas, solventes e produtos inflamáveis.", 
-              medidas:[
-                  "Máscara facial para vapores orgânicos", "Luvas de nitrila", "Macacão de brim",
-                  "Segregação: Armazenamento rigoroso em recipientes fechados e proibição de fontes de ignição no local"
-              ] },
-            { id:8, areaNome:"Sala de Baterias", nivel:"alto", 
-              titulo:"Explosão (Gás Hidrogênio) e queimaduras químicas", 
-              descricao:"Risco de explosão por acúmulo de hidrogênio e contato com eletrólito ácido.", 
-              medidas:[
-                  "Óculos Ampla Visão (Goggles)", "Avental resistente a ácido", "Luvas de neoprene",
-                  "Ventilação: Manutenção do sistema de exaustão mecânica ligado permanentemente para dispersar gases"
-              ] },
-            
-            // Nível Médio
-            { id:9, areaNome:"Praça de Máquinas", nivel:"medio", 
-              titulo:"Ruído constante de motores pesados", 
-              descricao:"Exposição a níveis elevados de ruído acima de 85 dB.", 
-              medidas:[
-                  "Protetor auricular tipo concha (abafador) ou plug de silicone",
-                  "Sinalização: Áreas de uso obrigatório de proteção auricular devidamente demarcadas"
-              ] },
-            { id:10, areaNome:"Trabalho em Altura", nivel:"medio", 
-              titulo:"Queda de diferentes níveis (acima de 2m)", 
-              descricao:"Atividades realizadas em escadas, andaimes ou estruturas elevadas.", 
-              medidas:[
-                  "Cinto de segurança tipo paraquedista com talabarte duplo",
-                  "Ancoragem: Verificação de pontos de fixação seguros antes do início da subida"
-              ] },
-            { id:11, areaNome:"Cozinha (Galley)", nivel:"medio", 
-              titulo:"Cortes, queimaduras térmicas e escorregões", 
-              descricao:"Riscos inerentes à manipulação de alimentos e equipamentos quentes.", 
-              medidas:[
-                  "Sapato antiderrapante", "Avental térmico", "Touca de proteção",
-                  "Organização: Limpeza imediata de derramamentos de óleo ou água no piso"
-              ] },
-            { id:12, areaNome:"Hospital (Sick Bay)", nivel:"medio", 
-              titulo:"Contaminação cruzada e patógenos", 
-              descricao:"Risco biológico no atendimento a feridos ou doentes.", 
-              medidas:[
-                  "Luvas de procedimento descartáveis", "Máscara cirúrgica",
-                  "Descarte: Uso de coletores de resíduos biológicos/perfurocortantes específicos"
-              ] },
-            
-            // Nível Baixo
-            { id:13, areaNome:"Passadiço (Bridge)", nivel:"baixo", 
-              titulo:"Ofuscamento solar", 
-              descricao:"Exposição à luz solar intensa durante navegação.", 
-              medidas:[
-                  "Óculos de segurança com lentes polarizadas",
-                  "Segurança Intrínseca: Uso de lanternas intrinsecamente seguras em áreas classificadas"
-              ] },
-            { id:14, areaNome:"Lavanderia", nivel:"baixo", 
-              titulo:"Dermatites por produtos químicos", 
-              descricao:"Contato com agentes de limpeza e alvejantes.", 
-              medidas:[
-                  "Luvas químicas de nitrila", "Botas de borracha de cano longo",
-                  "FDS/FISPQ: Consulta às fichas de segurança dos produtos de limpeza"
-              ] },
-            { id:15, areaNome:"Zonas de Circulação", nivel:"baixo", 
-              titulo:"Pequenos impactos e quedas no mesmo nível", 
-              descricao:"Risco de tropeços em cabos, ferramentas ou superfícies irregulares.", 
-              medidas:[
-                  "Capacete com jugular", "Bota com biqueira de aço", "Macacão de brim",
-                  "Housekeeping: Manter passadiços livres de obstáculos e cabos espalhados"
-              ] }
-        ];
-
-        let areaAtiva = "all";
-        let areasUnicas = [];
-
-        // Mapa de cores por nível
-        const coresPorNivel = {
-            critico: { bgCard: "#ffe6e8", borderLeft: "8px solid #e30613", bgArea: "#e30613", colorArea: "white", bgNivel: "#e30613", colorNivel: "white" },
-            alto:    { bgCard: "#fff0e0", borderLeft: "8px solid #ff8c00", bgArea: "#ff8c00", colorArea: "white", bgNivel: "#ff8c00", colorNivel: "white" },
-            medio:   { bgCard: "#fff9e0", borderLeft: "8px solid #ffc107", bgArea: "#ffc107", colorArea: "#210954", bgNivel: "#ffc107", colorNivel: "#210954" },
-            baixo:   { bgCard: "#e6f4ea", borderLeft: "8px solid #28a745", bgArea: "#28a745", colorArea: "white", bgNivel: "#28a745", colorNivel: "white" }
-        };
-
-        // Extrair áreas únicas ordenadas
-        areasUnicas = [...new Set(riscosData.map(r => r.areaNome))].sort();
-
-        // Gerar opções de filtro na gaveta
-        function gerarOpcoesFiltro() {
-            const container = document.getElementById("filterOptionsList");
-            if (!container) return;
-            
-            let html = `<div class="filter-option active" data-area="all"><i class="fas fa-globe"></i> Todas as Áreas</div>`;
-            areasUnicas.forEach(area => {
-                html += `<div class="filter-option" data-area="${area.replace(/"/g, '&quot;')}"><i class="fas fa-map-marker-alt"></i> ${area}</div>`;
-            });
-            container.innerHTML = html;
-            
-            // Adicionar eventos às opções
-            document.querySelectorAll(".filter-option").forEach(opt => {
-                opt.addEventListener("click", function() {
-                    const areaValue = this.getAttribute("data-area");
-                    areaAtiva = areaValue;
-                    
-                    // Atualizar UI do filtro
-                    document.querySelectorAll(".filter-option").forEach(o => o.classList.remove("active"));
-                    this.classList.add("active");
-                    
-                    // Atualizar label
-                    const label = areaAtiva === "all" ? "Todas as Áreas" : areaAtiva;
-                    document.getElementById("currentFilterLabel").innerText = label;
-                    
-                    // Mostrar botão limpar
-                    const clearBtn = document.getElementById("clearFilter");
-                    if (areaAtiva !== "all") {
-                        clearBtn.style.display = "inline-block";
-                    } else {
-                        clearBtn.style.display = "none";
-                    }
-                    
-                    // Fechar a gaveta
-                    document.getElementById("filterDrawer").classList.remove("show");
-                    
-                    // Renderizar os riscos
-                    renderizarRiscos();
-                });
-            });
-        }
-
-        // Função para renderizar os riscos
-        function renderizarRiscos() {
-            const container = document.getElementById("riscos-container");
-            if (!container) return;
-
-            let riscosFiltrados = riscosData;
-            if (areaAtiva !== "all") {
-                riscosFiltrados = riscosData.filter(risco => risco.areaNome === areaAtiva);
-            }
-
-            // Atualizar contadores
-            document.getElementById("critical-count").innerText = riscosFiltrados.filter(r => r.nivel === "critico").length;
-            document.getElementById("high-count").innerText = riscosFiltrados.filter(r => r.nivel === "alto").length;
-            document.getElementById("medium-count").innerText = riscosFiltrados.filter(r => r.nivel === "medio").length;
-            document.getElementById("low-count").innerText = riscosFiltrados.filter(r => r.nivel === "baixo").length;
-
-            if (riscosFiltrados.length === 0) {
-                container.innerHTML = `<div style="text-align:center; padding:3rem; background:white; border-radius:20px;"><i class="fas fa-check-circle" style="font-size:3rem; color:#210954;"></i><h3>Nenhum risco nesta área</h3></div>`;
-                return;
-            }
-
-            let html = "";
-            riscosFiltrados.forEach(risco => {
-                const nivel = risco.nivel;
-                const nivelTexto = nivel === "critico" ? "Crítico" : nivel === "alto" ? "Alto" : nivel === "medio" ? "Médio" : "Baixo";
-                const cores = coresPorNivel[nivel] || coresPorNivel.medio;
-
-                html += `
-                    <div class="risco-card" style="background-color: ${cores.bgCard}; ${cores.borderLeft};">
-                        <div class="card-header">
-                            <span class="risco-area" style="background-color: ${cores.bgArea}; color: ${cores.colorArea};">
-                                <i class="fas fa-map-marker-alt"></i> ${risco.areaNome}
-                            </span>
-                            <span class="risco-nivel" style="background-color: ${cores.bgNivel}; color: ${cores.colorNivel};">
-                                ${nivelTexto}
-                            </span>
-                        </div>
-                        <div class="risco-titulo">${risco.titulo}</div>
-                        <div class="risco-descricao">${risco.descricao}</div>
-                        <div class="medidas-controle">
-                            <h4><i class="fas fa-shield-alt"></i> Medidas de Controle:</h4>
-                            <ul>${risco.medidas.map(m => `<li>${m}</li>`).join('')}</ul>
-                        </div>
-                    </div>
-                `;
-            });
-            container.innerHTML = html;
-        }
-
-        // Configurar eventos do dropdown
-        function configurarDropdown() {
-            const filterBtn = document.getElementById("filterBtn");
-            const filterDrawer = document.getElementById("filterDrawer");
-            const closeDrawer = document.getElementById("closeDrawer");
-            const clearFilter = document.getElementById("clearFilter");
-            
-            filterBtn.addEventListener("click", (e) => {
-                e.stopPropagation();
-                filterDrawer.classList.toggle("show");
-            });
-            
-            closeDrawer.addEventListener("click", () => {
-                filterDrawer.classList.remove("show");
-            });
-            
-            clearFilter.addEventListener("click", () => {
-                areaAtiva = "all";
-                document.querySelectorAll(".filter-option").forEach(o => o.classList.remove("active"));
-                document.querySelector(".filter-option[data-area='all']").classList.add("active");
-                document.getElementById("currentFilterLabel").innerText = "Todas as Áreas";
-                clearFilter.style.display = "none";
-                filterDrawer.classList.remove("show");
-                renderizarRiscos();
-            });
-            
-            // Fechar ao clicar fora
-            document.addEventListener("click", (e) => {
-                if (!filterBtn.contains(e.target) && !filterDrawer.contains(e.target)) {
-                    filterDrawer.classList.remove("show");
-                }
-            });
-        }
-
-        document.addEventListener("DOMContentLoaded", () => {
-            gerarOpcoesFiltro();
-            renderizarRiscos();
-            configurarDropdown();
-            console.log("✅ Mapa de Riscos com filtro dropdown - Responsividade aprimorada");
-        });
-    </script>
-</body>
+    <script src="js/mapaRisco.js"></script>
+  </body>
 </html>

@@ -1,0 +1,482 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fffef1;
+  color: #210954;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ========== NAVBAR ========== */
+@font-face {
+  font-family: "Montserrat ExtraBold";
+  src: url("fonts/Montserrat-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+}
+
+.navbar {
+  background-color: #210954;
+  padding: 0.75rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-icon {
+  height: 70px;
+  width: auto;
+  object-fit: contain;
+}
+
+.logo-text {
+  font-family: "Montserrat ExtraBold", "Arial Black", "Impact", sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fffef1;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  color: #fffef1;
+  text-decoration: none;
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  border-bottom: 3px solid transparent;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #e30613;
+  border-bottom-color: #e30613;
+}
+
+/* ========== MAIN CONTENT ========== */
+.main-content {
+  flex: 1;
+  padding: 3rem 0;
+}
+
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #210954;
+  margin-bottom: 0.5rem;
+}
+
+.page-header p {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+.aviso {
+  background-color: #fff3cd;
+  border-left: 6px solid #ffc107;
+  padding: 1rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.aviso i {
+  font-size: 2rem;
+  color: #ffc107;
+}
+.aviso p {
+  flex: 1;
+  margin: 0;
+  color: #856404;
+}
+
+/* Botão de filtro estilo dropdown */
+.filter-section {
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 1rem;
+}
+.filter-dropdown-btn {
+  background-color: #210954;
+  color: #fffef1;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  transition: all 0.3s ease;
+}
+.filter-dropdown-btn:hover {
+  background-color: #e30613;
+  transform: translateY(-2px);
+}
+.filter-dropdown-btn i {
+  font-size: 1.1rem;
+}
+
+/* Gaveta de filtros (dropdown) */
+.filter-drawer {
+  display: none;
+  position: absolute;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  padding: 1rem;
+  min-width: 250px;
+  max-width: 90vw;
+  z-index: 100;
+  border: 1px solid #e0e6ed;
+  margin-top: 0.5rem;
+}
+.filter-drawer.show {
+  display: block;
+}
+.filter-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e0e6ed;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+  color: #210954;
+}
+.filter-drawer-close {
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: #e30613;
+}
+.filter-option {
+  padding: 0.6rem 1rem;
+  margin: 0.2rem 0;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+  color: #210954;
+}
+.filter-option:hover {
+  background-color: rgba(33, 9, 84, 0.1);
+}
+.filter-option.active {
+  background-color: #210954;
+  color: #fffef1;
+}
+.filter-option.active i {
+  color: #fffef1;
+}
+.filter-current {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.filter-current-badge {
+  background: #f0f0f0;
+  padding: 0.2rem 0.8rem;
+  border-radius: 20px;
+  color: #210954;
+}
+.clear-filter {
+  background: none;
+  border: none;
+  color: #e30613;
+  cursor: pointer;
+  font-size: 0.8rem;
+  text-decoration: underline;
+}
+
+/* Cards de áreas (EPIs) */
+.areas-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.area-card {
+  background: white;
+  border-radius: 24px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-left: 8px solid #210954;
+  transition: transform 0.2s;
+}
+.area-card:hover {
+  transform: translateX(6px);
+}
+
+.area-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e0e6ed;
+}
+.area-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #210954;
+}
+.area-stats {
+  font-size: 0.9rem;
+  background: #f0f0f0;
+  padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+}
+.obrigatorio-badge {
+  color: #e30613;
+  font-weight: bold;
+}
+.condicional-badge {
+  color: #ff8c00;
+  font-weight: bold;
+}
+
+.epi-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.epi-item {
+  background: #f9f9f9;
+  border-radius: 40px;
+  padding: 0.5rem 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid #ddd;
+}
+.epi-item.obrigatorio {
+  background-color: #ffe6e8;
+  border-color: #e30613;
+}
+.epi-item.condicional {
+  background-color: #fff0e0;
+  border-color: #ff8c00;
+}
+.epi-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.epi-item i {
+  font-size: 1.2rem;
+}
+.epi-item.obrigatorio i {
+  color: #e30613;
+}
+.epi-item.condicional i {
+  color: #ff8c00;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  background: #fffef1;
+  border-radius: 32px;
+  max-width: 600px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 2rem;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #210954;
+}
+.modal-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.modal-tipo {
+  display: inline-block;
+  padding: 0.2rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+.modal-tipo.obrigatorio {
+  background: #e30613;
+  color: white;
+}
+.modal-tipo.condicional {
+  background: #ff8c00;
+  color: white;
+}
+.modal-desc {
+  margin: 1rem 0;
+  color: #555;
+}
+.modal-areas {
+  background: #f0f0f0;
+  padding: 0.8rem;
+  border-radius: 16px;
+  margin: 1rem 0;
+}
+.modal-instrucoes {
+  background: #e6f4ea;
+  padding: 0.8rem;
+  border-radius: 16px;
+}
+.modal-instrucoes ul {
+  margin-left: 1.5rem;
+}
+
+.footer {
+  background-color: #210954;
+  color: #fffef1;
+  text-align: center;
+  padding: 2rem 0;
+  margin-top: auto;
+}
+
+/* Posicionamento relativo para o dropdown */
+.filter-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+/* ========== RESPONSIVIDADE ========== */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+  .logo {
+    justify-content: center;
+    width: 100%;
+  }
+  .nav-menu {
+    justify-content: center;
+    width: 100%;
+  }
+  .page-header h1 {
+    font-size: 1.8rem;
+    text-align: center;
+  }
+  .page-header p {
+    text-align: center;
+  }
+
+  /* Melhoria: espaçamento entre os botões de filtro */
+  .filter-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* separa os botões verticalmente */
+  }
+  .filter-dropdown-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .filter-wrapper {
+    display: block;
+    width: 100%;
+  }
+  .filter-drawer {
+    width: calc(100% - 20px);
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+  }
+  .area-title {
+    font-size: 1.4rem;
+  }
+  .epi-item {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-text {
+    font-size: 1rem;
+  }
+  .logo-icon {
+    height: 40px;
+  }
+  .epi-item {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.8rem;
+  }
+}

@@ -1,589 +1,143 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
     <title>MRI - Início</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="icon" type="image/x-icon" href="img/Solstad Icon.png">
-    <style>
-        /* Font Face para Montserrat ExtraBold */
-        @font-face {
-            font-family: 'Montserrat ExtraBold';
-            src: url('fonts/Montserrat-ExtraBold.ttf') format('truetype');
-            font-weight: 800;
-            font-style: normal;
-            font-display: swap;
-        }
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="icon" type="image/x-icon" href="img/Solstad Icon.png" />
 
-        /* Reset e Estilos Globais */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            background-color: #FFFEF1;
-            color: #210954;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0;
-        }
-
-        /* Navbar */
-        .navbar {
-            background-color: #210954;
-            padding: 0.75rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        }
-
-        .navbar .container {
-            padding: 0 20px;
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            flex-shrink: 0;
-            padding-left: 0;
-            margin-left: 0;
-        }
-
-        .logo-icon {
-            height: 70px;
-            width: auto;
-            object-fit: contain;
-        }
-
-        .logo-text {
-            font-family: 'Montserrat ExtraBold', 'Arial Black', 'Impact', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: #FFFEF1;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: 0.25rem;
-            flex-wrap: wrap;
-            margin-left: auto;
-            padding-right: 0;
-            margin-right: 0;
-        }
-
-        .nav-link {
-            color: #FFFEF1;
-            text-decoration: none;
-            padding: 0.6rem 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-            font-weight: 500;
-            border-bottom: 3px solid transparent;
-            border-radius: 8px;
-            opacity: 0.9;
-            white-space: nowrap;
-            font-size: 0.95rem;
-        }
-
-        .nav-link:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-            color: #e30613;
-            border-bottom-color: #e30613;
-            opacity: 1;
-        }
-
-        .nav-link.active {
-            background-color: rgba(255, 255, 255, 0.1);
-            color: #e30613;
-            border-bottom-color: #e30613;
-            opacity: 1;
-        }
-
-        /* Hero Section */
-        .hero {
-            background-color: #FFFEF1;
-            padding: 5rem 0 0 0;
-            text-align: center;
-            position: relative;
-        }
-
-        .hero .container {
-            padding: 0 20px;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            padding-bottom: 3rem;
-        }
-
-        .hero h2 {
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-            font-weight: 700;
-            color: #210954;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 2.5rem;
-            opacity: 0.8;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-            color: #210954;
-        }
-
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            background-color: #e30613;
-            color: #FFFEF1;
-            padding: 1rem 2rem;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            border: 2px solid #e30613;
-        }
-
-        .btn-primary:hover {
-            background-color: transparent;
-            color: #e30613;
-            border-color: #e30613;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
-
-        .hero-divider {
-            height: 2px;
-            background-color: #210954;
-            width: 100%;
-            opacity: 0.2;
-        }
-
-        /* Acesso Rápido */
-        .acesso-rapido {
-            padding: 5rem 0;
-            background-color: #FFFEF1;
-        }
-
-        .acesso-rapido .container {
-            padding: 0 20px;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            color: #210954;
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 3rem;
-            font-size: 1.1rem;
-        }
-
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .card {
-            background-color: #FFFFFF;
-            border-radius: 20px;
-            padding: 2.5rem 2rem;
-            text-align: center;
-            transition: all 0.4s ease;
-            border: 2px solid #e0e6ed;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(33, 9, 84, 0.15);
-            border-color: #e30613;
-            background-color: #FFFEF1;
-        }
-
-        .card-icon {
-            width: 80px;
-            height: 80px;
-            background: #210954;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.5rem;
-            font-size: 2rem;
-            color: #FFFEF1;
-            transition: all 0.3s ease;
-        }
-
-        .card:hover .card-icon {
-            background: #210954;
-            color: #e30613;
-            transform: scale(1.1);
-        }
-
-        .card h3 {
-            color: #210954;
-            margin-bottom: 1rem;
-            font-size: 1.2rem;
-            font-weight: 700;
-        }
-
-        .card p {
-            color: #666;
-            margin-bottom: 1.5rem;
-            font-size: 0.95rem;
-            line-height: 1.5;
-        }
-
-        .btn-card {
-            display: inline-block;
-            background-color: transparent;
-            color: #210954;
-            padding: 0.75rem 1.5rem;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            border: 2px solid #210954;
-            transition: all 0.3s ease;
-        }
-
-        .btn-card:hover {
-            background-color: #e30613;
-            color: #FFFEF1;
-            border-color: #e30613;
-        }
-
-        /* Footer */
-        .footer {
-            background-color: #210954;
-            color: #FFFEF1;
-            text-align: center;
-            padding: 2rem 0;
-            margin-top: auto;
-        }
-
-        .footer .container {
-            padding: 0 20px;
-        }
-
-        .footer p {
-            margin: 0.25rem 0;
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
-        /* Responsividade */
-        @media (max-width: 1024px) {
-            .nav-menu {
-                gap: 0.15rem;
-            }
-            
-            .nav-link {
-                padding: 0.5rem 0.75rem;
-                font-size: 0.9rem;
-            }
-            
-            .logo-text {
-                font-size: 1.2rem;
-                letter-spacing: 1.5px;
-            }
-            
-            .logo-icon {
-                height: 30px;
-            }
-        }
-
-        /* ALTERAÇÕES APENAS PARA MOBILE (até 768px) */
-        @media (max-width: 768px) {
-            .nav-container {
-                flex-direction: column;
-                gap: 1rem;
-                align-items: center;  /* centraliza verticalmente no mobile */
-            }
-            
-            .logo {
-                justify-content: center;  /* centraliza o conteúdo do logo (ícone + texto) */
-                width: 100%;
-                padding-left: 0;
-                margin-left: 0;
-            }
-            
-            .nav-menu {
-                margin-left: 0;
-                justify-content: center;  /* centraliza os links */
-                width: 100%;
-                padding-right: 0;
-            }
-            
-            .hero h2 {
-                font-size: 2rem;
-            }
-            
-            .cards-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .section-title {
-                font-size: 2rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero {
-                padding: 3rem 0 0 0;
-            }
-            
-            .hero h2 {
-                font-size: 1.8rem;
-            }
-            
-            .btn-primary {
-                padding: 0.75rem 1.5rem;
-                font-size: 1rem;
-            }
-            
-            .logo-text {
-                font-size: 1rem;
-                letter-spacing: 1px;
-            }
-            
-            .logo-icon {
-                height: 25px;
-            }
-            
-            .nav-link {
-                padding: 0.4rem 0.6rem;
-                font-size: 0.8rem;
-            }
-        }
-    </style>
-</head>
-<body>
-    <!-- Navbar -->
+    <!-- Estilo do site -->
+    <link rel="stylesheet" href="css/index.css" />
+  </head>
+  <body>
+    <!-- Navbar padronizada (com fallback de ícone) -->
     <nav class="navbar">
-        <div class="container">
-            <div class="nav-container">
-                <div class="logo">
-                    <img src="img/Solstad Icon.png" alt="Solstad Offshore Icon" class="logo-icon">
-                    <span class="logo-text">SOLSTAD OFFSHORE</span>
-                </div>
-                <ul class="nav-menu">
-                    <li><a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Início</a></li>
-                    <li><a href="mapaRisco.html" class="nav-link"><i class="fas fa-map-marked-alt"></i> Mapa de Riscos</a></li>
-                    <li><a href="epi.html" class="nav-link"><i class="fas fa-hard-hat"></i> EPIs</a></li>
-                    <li><a href="procedimento.html" class="nav-link"><i class="fas fa-clipboard-list"></i> Procedimentos</a></li>
-                    <li><a href="reportarRisco.html" class="nav-link"><i class="fas fa-exclamation-triangle"></i> Reportar Risco</a></li>
-                </ul>
-            </div>
+      <div class="container">
+        <div class="nav-container">
+          <div class="logo">
+            <img
+              src="img/Solstad Icon.png"
+              alt="Solstad Offshore Icon"
+              class="logo-icon"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'inline-block';
+              "
+            />
+            <i
+              class="fas fa-anchor logo-icon-fallback"
+              style="display: none"
+            ></i>
+            <span class="logo-text">SOLSTAD OFFSHORE</span>
+          </div>
+          <ul class="nav-menu">
+            <li>
+              <a href="index.html" class="nav-link active"
+                ><i class="fas fa-home"></i> Início</a
+              >
+            </li>
+            <li>
+              <a href="mapaRisco.html" class="nav-link"
+                ><i class="fas fa-map-marked-alt"></i> Mapa de Riscos</a
+              >
+            </li>
+            <li>
+              <a href="epi.html" class="nav-link"
+                ><i class="fas fa-hard-hat"></i> EPIs</a
+              >
+            </li>
+            <li>
+              <a href="procedimento.html" class="nav-link"
+                ><i class="fas fa-clipboard-list"></i> Procedimentos</a
+              >
+            </li>
+            <li>
+              <a href="reportarRisco.html" class="nav-link"
+                ><i class="fas fa-exclamation-triangle"></i> Reportar Risco</a
+              >
+            </li>
+          </ul>
         </div>
+      </div>
     </nav>
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h2>Mapa de Riscos Inteligente</h2>
-                <p>Sistema integrado de segurança para operações offshore da Solstad</p>
-                <a href="mapaRisco.html" class="btn-primary">
-                    <i class="fas fa-map-marked-alt"></i> Ver Mapa de Riscos
-                </a>
-            </div>
+      <div class="container">
+        <div class="hero-content">
+          <h2>Mapa de Riscos Inteligente</h2>
+          <p>
+            Sistema integrado de segurança para operações offshore da Solstad
+          </p>
+          <a href="mapaRisco.html" class="btn-primary">
+            <i class="fas fa-map-marked-alt"></i> Ver Mapa de Riscos
+          </a>
         </div>
-        <div class="hero-divider"></div>
+      </div>
+      <div class="hero-divider"></div>
     </section>
 
     <!-- Acesso Rápido -->
     <section class="acesso-rapido">
-        <div class="container">
-            <h2 class="section-title">Acesso Rápido</h2>
-            <p class="section-subtitle">Navegue pelas funcionalidades do sistema</p>
-            
-            <div class="cards-grid">
-                <div class="card">
-                    <div class="card-icon">
-                        <i class="fas fa-map-marked-alt"></i>
-                    </div>
-                    <h3>Mapa de Riscos</h3>
-                    <p>Visualize todos os riscos identificados nas áreas offshore</p>
-                    <a href="mapaRisco.html" class="btn-card">Acessar</a>
-                </div>
+      <div class="container">
+        <h2 class="section-title">Acesso Rápido</h2>
+        <p class="section-subtitle">Navegue pelas funcionalidades do sistema</p>
 
-                <div class="card">
-                    <div class="card-icon">
-                        <i class="fas fa-hard-hat"></i>
-                    </div>
-                    <h3>EPIs Obrigatórios</h3>
-                    <p>Consulte os equipamentos de proteção necessários por área</p>
-                    <a href="epi.html" class="btn-card">Acessar</a>
-                </div>
-
-                <div class="card">
-                    <div class="card-icon">
-                        <i class="fas fa-clipboard-list"></i>
-                    </div>
-                    <h3>Procedimentos</h3>
-                    <p>Acesse procedimentos de segurança e protocolos de emergência</p>
-                    <a href="procedimento.html" class="btn-card">Acessar</a>
-                </div>
-
-                <div class="card">
-                    <div class="card-icon">
-                        <i class="fas fa-exclamation-triangle"></i>
-                    </div>
-                    <h3>Reportar Risco</h3>
-                    <p>Identifique e reporte novos riscos de forma rápida e segura</p>
-                    <a href="reportarRisco.html" class="btn-card">Acessar</a>
-                </div>
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-icon">
+              <i class="fas fa-map-marked-alt"></i>
             </div>
+            <h3>Mapa de Riscos</h3>
+            <p>Visualize todos os riscos identificados nas áreas offshore</p>
+            <a href="mapaRisco.html" class="btn-card">Acessar</a>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">
+              <i class="fas fa-hard-hat"></i>
+            </div>
+            <h3>EPIs Obrigatórios</h3>
+            <p>Consulte os equipamentos de proteção necessários por área</p>
+            <a href="epi.html" class="btn-card">Acessar</a>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">
+              <i class="fas fa-clipboard-list"></i>
+            </div>
+            <h3>Procedimentos</h3>
+            <p>Acesse procedimentos de segurança e protocolos de emergência</p>
+            <a href="procedimento.html" class="btn-card">Acessar</a>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3>Reportar Risco</h3>
+            <p>Identifique e reporte novos riscos de forma rápida e segura</p>
+            <a href="reportarRisco.html" class="btn-card">Acessar</a>
+          </div>
         </div>
+      </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Solstad Offshore. Todos os direitos reservados.</p>
-            <p>Sistema de Gestão de Riscos - Versão 1.0</p>
-        </div>
+      <div class="container">
+        <p>&copy; 2026 Solstad Offshore. Todos os direitos reservados.</p>
+        <p>Sistema de Gestão de Riscos - Versão 3.0</p>
+      </div>
     </footer>
 
-    <script>
-        // JavaScript para interatividade da página
-        document.addEventListener('DOMContentLoaded', function() {
-            
-            // Ativar link da navegação ao clicar
-            const navLinks = document.querySelectorAll('.nav-link');
-            
-            navLinks.forEach(link => {
-                link.addEventListener('click', function(e) {
-                    navLinks.forEach(l => l.classList.remove('active'));
-                    this.classList.add('active');
-                });
-            });
-
-            // Animações suaves de scroll
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    const target = document.querySelector(this.getAttribute('href'));
-                    if (target) {
-                        target.scrollIntoView({
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
-                    }
-                });
-            });
-
-            // Efeito de fade in nos cards
-            const cards = document.querySelectorAll('.card');
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            };
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }
-                });
-            }, observerOptions);
-            
-            cards.forEach((card, index) => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(30px)';
-                card.style.transition = `all 0.6s ease ${index * 0.1}s`;
-                observer.observe(card);
-            });
-
-            // Efeito de clique nos cards
-            cards.forEach(card => {
-                card.addEventListener('click', function(e) {
-                    if (!e.target.closest('a')) {
-                        this.style.transform = 'scale(0.95)';
-                        setTimeout(() => {
-                            this.style.transform = 'translateY(-10px)';
-                        }, 150);
-                    }
-                });
-            });
-
-            // Navbar scroll effect
-            const navbar = document.querySelector('.navbar');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 100) {
-                    navbar.style.boxShadow = '0 8px 20px rgba(0,0,0,0.2)';
-                } else {
-                    navbar.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
-                }
-            });
-
-            // Verificar ícone
-            const logoIcon = document.querySelector('.logo-icon');
-            if (logoIcon) {
-                logoIcon.addEventListener('error', function() {
-                    console.warn('Ícone não encontrado no caminho especificado. Verifique se a imagem está em: img/Solstad Icon.png');
-                    this.style.display = 'none';
-                    const fallbackIcon = document.createElement('i');
-                    fallbackIcon.className = 'fas fa-anchor';
-                    fallbackIcon.style.color = '#FFFEF1';
-                    fallbackIcon.style.fontSize = '1.5rem';
-                    this.parentNode.insertBefore(fallbackIcon, this.parentNode.firstChild);
-                });
-                
-                logoIcon.addEventListener('load', function() {
-                    console.log('✅ Ícone da Solstad carregado com sucesso');
-                });
-            }
-
-            // Verificar fontes
-            if (document.fonts) {
-                document.fonts.ready.then(function() {
-                    console.log('✅ Fontes carregadas com sucesso');
-                });
-            }
-
-            console.log('Sistema de Mapa de Riscos Inteligente - Solstad Offshore');
-            console.log('Versão 1.0 - Carregada com sucesso');
-            
-            setTimeout(() => console.log('✅ Módulo de EPIs carregado'), 500);
-            setTimeout(() => console.log('✅ Módulo de Procedimentos carregado'), 1000);
-            setTimeout(() => console.log('✅ Módulo de Reportes carregado'), 1500);
-        });
-    </script>
-</body>
+    <script src="js/index.js"></script>
+  </body>
 </html>

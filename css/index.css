@@ -1,0 +1,317 @@
+/* Font Face para Montserrat ExtraBold */
+        @font-face {
+            font-family: 'Montserrat ExtraBold';
+            src: url('fonts/Montserrat-ExtraBold.ttf') format('truetype');
+            font-weight: 800;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Reset e Estilos Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #FFFEF1;
+            color: #210954;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== NAVBAR PADRONIZADA (igual aos outros módulos) ========== */
+        .navbar {
+            background-color: #210954;
+            padding: 0.75rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            height: 70px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-family: 'Montserrat ExtraBold', 'Arial Black', 'Impact', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #FFFEF1;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0.25rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: #FFFEF1;
+            text-decoration: none;
+            padding: 0.6rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #e30613;
+            border-bottom-color: #e30613;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #FFFEF1;
+            padding: 5rem 0 0 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding-bottom: 3rem;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            color: #210954;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #210954;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background-color: #e30613;
+            color: #FFFEF1;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid #e30613;
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: #e30613;
+            border-color: #e30613;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .hero-divider {
+            height: 2px;
+            background-color: #210954;
+            width: 100%;
+            opacity: 0.2;
+        }
+
+        /* Acesso Rápido */
+        .acesso-rapido {
+            padding: 5rem 0;
+            background-color: #FFFEF1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #210954;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: #FFFFFF;
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 2px solid #e0e6ed;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(33, 9, 84, 0.15);
+            border-color: #e30613;
+            background-color: #FFFEF1;
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            background: #210954;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: #FFFEF1;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            background: #210954;
+            color: #e30613;
+            transform: scale(1.1);
+        }
+
+        .card h3 {
+            color: #210954;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .btn-card {
+            display: inline-block;
+            background-color: transparent;
+            color: #210954;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 2px solid #210954;
+            transition: all 0.3s ease;
+        }
+
+        .btn-card:hover {
+            background-color: #e30613;
+            color: #FFFEF1;
+            border-color: #e30613;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #210954;
+            color: #FFFEF1;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: auto;
+        }
+
+        .footer p {
+            margin: 0.25rem 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* ========== RESPONSIVIDADE PADRONIZADA (igual aos outros módulos) ========== */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+            .logo {
+                justify-content: center;
+                width: 100%;
+            }
+            .nav-menu {
+                justify-content: center;
+                width: 100%;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Ajustes para telas muito pequenas (igual ao EPI) */
+        @media (max-width: 480px) {
+            .hero {
+                padding: 3rem 0 0 0;
+            }
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            .btn-primary {
+                padding: 0.75rem 1.5rem;
+                font-size: 1rem;
+            }
+            .logo-text {
+                font-size: 1rem;
+            }
+            .logo-icon {
+                height: 40px;
+            }
+        }
