@@ -1,116 +1,113 @@
 <!doctype html>
 <html lang="pt-br">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, user-scalable=yes"
-    />
-    <title>MRI - Mapa de Risco</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    <link rel="icon" type="image/x-icon" href="img/Solstad Icon.png" />
-    <link rel="stylesheet" href="css/mapaRisco.css" />
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MRI - Mapa de Risco</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" type="image/x-icon" href="img/Solstad Icon.png" />
+  <link rel="stylesheet" href="css/mapaRisco.css" />
 
-  <body>
-    <nav class="navbar">
-      <div class="container">
-        <div class="nav-container">
-          <div class="logo">
-            <img
-              src="img/Solstad Icon.png"
-              alt="Solstad Offshore Icon"
-              class="logo-icon"
-              onerror="
-                this.style.display = 'none';
-                this.nextElementSibling.style.display = 'inline-block';
-              "
-            />
-            <i
-              class="fas fa-anchor logo-icon-fallback"
-              style="display: none"
-            ></i>
-            <span class="logo-text">SOLSTAD OFFSHORE</span>
-          </div>
-          <ul class="nav-menu">
-            <li>
-              <a href="index.html" class="nav-link"
-                ><i class="fas fa-home"></i> Início</a
-              >
-            </li>
-            <li>
-              <a href="mapaRisco.html" class="nav-link active"
-                ><i class="fas fa-map-marked-alt"></i> Mapa de Riscos</a
-              >
-            </li>
-            <li>
-              <a href="epi.html" class="nav-link"
-                ><i class="fas fa-hard-hat"></i> EPIs</a
-              >
-            </li>
-            <li>
-              <a href="procedimento.html" class="nav-link"
-                ><i class="fas fa-clipboard-list"></i> Procedimentos</a
-              >
-            </li>
-            <li>
-              <a href="reportarRisco.html" class="nav-link"
-                ><i class="fas fa-exclamation-triangle"></i> Reportar Risco</a
-              >
-            </li>
-          </ul>
+  <script src="js/auth.js"></script>
+  <script src="js/common.js"></script>
+</head>
+<body>
+
+  <!-- ===== NAVBAR (sem indicador de embarcação) ===== -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-container">
+        <div class="logo">
+          <img src="img/Solstad Icon.png" alt="Solstad Offshore" class="logo-icon"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
+          <i class="fas fa-anchor logo-icon-fallback" style="display: none;"></i>
+          <span class="logo-text">SOLSTAD OFFSHORE</span>
         </div>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Início</a></li>
+          <li><a href="mapaRisco.html" class="nav-link active"><i class="fas fa-map-marked-alt"></i> Mapa de Riscos</a></li>
+          <li><a href="epi.html" class="nav-link"><i class="fas fa-hard-hat"></i> EPIs</a></li>
+          <li><a href="procedimento.html" class="nav-link"><i class="fas fa-clipboard-list"></i> Procedimentos</a></li>
+          <li><a href="reportarRisco.html" class="nav-link"><i class="fas fa-exclamation-triangle"></i> Reportar Risco</a></li>
+        </ul>
       </div>
-    </nav>
+    </div>
+  </nav>
 
-    <main class="main-content">
-      <div class="container">
-        <div class="page-header">
+  <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Cabeçalho com título e badge da embarcação -->
+      <div class="page-header">
+        <div class="header-content">
           <h1>Mapa de Risco</h1>
-          <p>
-            Selecione um convés para visualizar a planta detalhada e os riscos
-            por subárea.
-          </p>
-        </div>
-        <div class="header-divider"></div>
-        <div class="decks-grid" id="decksGrid"></div>
-      </div>
-    </main>
-
-    <div id="modalOverlay" class="modal-overlay">
-      <div class="modal-container" id="modalContainer">
-        <div class="global-close" id="globalCloseModal">
-          <i class="fas fa-times"></i>
-        </div>
-        <div class="modal-image-area" id="modalImageArea"></div>
-        <div class="modal-sidebar" id="modalSidebar">
-          <div class="sidebar-header">
-            <h2 id="sidebarTitle">Detalhes</h2>
-            <i
-              class="fas fa-times-circle close-sidebar-icon"
-              id="closeSidebarIcon"
-            ></i>
+          <div class="embarcacao-badge" id="embarcacaoBadge">
+            <i class="fas fa-ship"></i>
+            <span id="nomeEmbarcacao">Carregando...</span>
           </div>
-          <div id="sidebarContent">
-            <div class="empty-message">
-              <i class="fas fa-info-circle"></i> Clique em um marcador na planta
-              para ver os riscos.
-            </div>
+        </div>
+        <p>Visualize os setores e riscos da embarcação autenticada.</p>
+        <div class="header-divider"></div>
+      </div>
+
+      <!-- Lista de decks -->
+      <div class="barcos-lista" id="decksContainer">
+        <!-- Placeholders -->
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Solstad Offshore. Todos os direitos reservados.</p>
+      <p>Sistema de Gestão de Riscos - Versão 3.0</p>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL DE LOGIN (caso sessão expire) ===== -->
+  <div id="loginModal" class="modal-overlay" style="display: none;">
+    <div class="modal-container">
+      <h2>🚢 Acesso ao Sistema</h2>
+      <form id="loginFormModal">
+        <label for="embarcacaoModal">Selecione a embarcação</label>
+        <select id="embarcacaoModal" required>
+          <option value="">-- Carregando --</option>
+        </select>
+        <label for="senhaModal">Senha</label>
+        <input type="password" id="senhaModal" placeholder="Digite a senha" required>
+        <button type="submit">Entrar</button>
+        <div id="errorMsgModal" class="error-msg" style="display: none;">Senha inválida</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== MODAL DO MAPA ===== -->
+  <div id="modalOverlay" class="modal-overlay">
+    <div class="modal-container" id="modalContainer">
+      <div class="modal-image-area" id="modalImageArea"></div>
+      <div class="modal-sidebar" id="modalSidebar">
+        <div class="sidebar-header">
+          <h2 id="sidebarTitle">Detalhes</h2>
+        </div>
+        <div class="floating-buttons">
+          <button class="close-sidebar-icon" id="closeSidebarIcon" title="Fechar">
+            <i class="fas fa-times"></i>
+          </button>
+          <button class="btn-voltar-modal" id="btnVoltarModal" title="Voltar">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+        </div>
+        <div id="sidebarContent">
+          <div class="empty-message">
+            <i class="fas fa-info-circle"></i> Clique em um marcador na planta para ver os riscos.
           </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <footer class="footer">
-      <div class="container">
-        <p>&copy; 2026 Solstad Offshore. Todos os direitos reservados.</p>
-        <p>Sistema de Gestão de Riscos - Versão 3.0</p>
-      </div>
-    </footer>
-
-    <script src="js/mapaRisco.js"></script>
-  </body>
+  <script src="js/mapaRisco.js"></script>
+  <script src="js/global.js"></script>
+</body>
 </html>

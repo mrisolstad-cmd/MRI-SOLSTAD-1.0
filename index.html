@@ -1,84 +1,75 @@
 <!doctype html>
 <html lang="pt-br">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, user-scalable=yes"
-    />
-    <title>MRI - Início</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    <link rel="icon" type="image/x-icon" href="img/Solstad Icon.png" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>MRI - Início</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" type="image/x-icon" href="img/Solstad Icon.png" />
+  <link rel="stylesheet" href="css/index.css" />
+  <script src="js/auth.js"></script>
+  <script src="js/common.js"></script>
+</head>
+<body>
 
-    <!-- Estilo do site -->
-    <link rel="stylesheet" href="css/index.css" />
-  </head>
-  <body>
-    <!-- Navbar padronizada (com fallback de ícone) -->
-    <nav class="navbar">
-      <div class="container">
-        <div class="nav-container">
-          <div class="logo">
-            <img
-              src="img/Solstad Icon.png"
-              alt="Solstad Offshore Icon"
-              class="logo-icon"
-              onerror="
-                this.style.display = 'none';
-                this.nextElementSibling.style.display = 'inline-block';
-              "
-            />
-            <i
-              class="fas fa-anchor logo-icon-fallback"
-              style="display: none"
-            ></i>
-            <span class="logo-text">SOLSTAD OFFSHORE</span>
-          </div>
-          <ul class="nav-menu">
-            <li>
-              <a href="index.html" class="nav-link active"
-                ><i class="fas fa-home"></i> Início</a
-              >
-            </li>
-            <li>
-              <a href="mapaRisco.html" class="nav-link"
-                ><i class="fas fa-map-marked-alt"></i> Mapa de Riscos</a
-              >
-            </li>
-            <li>
-              <a href="epi.html" class="nav-link"
-                ><i class="fas fa-hard-hat"></i> EPIs</a
-              >
-            </li>
-            <li>
-              <a href="procedimento.html" class="nav-link"
-                ><i class="fas fa-clipboard-list"></i> Procedimentos</a
-              >
-            </li>
-            <li>
-              <a href="reportarRisco.html" class="nav-link"
-                ><i class="fas fa-exclamation-triangle"></i> Reportar Risco</a
-              >
-            </li>
-          </ul>
+  <!-- ============================================================ -->
+  <!-- NAVBAR (apenas logo, sem info de embarcação)                -->
+  <!-- ============================================================ -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-container">
+        <div class="logo">
+          <img src="img/Solstad Icon.png" alt="Solstad Offshore" class="logo-icon"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
+          <i class="fas fa-anchor logo-icon-fallback" style="display: none;"></i>
+          <span class="logo-text">SOLSTAD OFFSHORE</span>
         </div>
       </div>
-    </nav>
+    </div>
+  </nav>
 
-    <!-- Hero Section -->
+  <!-- ============================================================ -->
+  <!-- CARD DE SELEÇÃO DE EMBARCAÇÃO (visível quando não logado)   -->
+  <!-- ============================================================ -->
+  <div id="selecao-wrapper" class="selecao-wrapper">
+    <div class="selecao-card">
+      <i class="fas fa-ship selecao-icon"></i>
+      <h2>Acesso ao Sistema</h2>
+      <p>Selecione a embarcação e informe a senha para continuar.</p>
+
+      <div id="lista-barcos" class="lista-barcos">
+        <!-- Preenchido dinamicamente pelo JavaScript -->
+      </div>
+
+      <div class="senha-wrapper">
+        <label for="senha-input">Senha</label>
+        <input type="password" id="senha-input" placeholder="Digite a senha" />
+        <div id="erro-senha" class="erro-senha" style="display: none;">Senha inválida. Tente novamente.</div>
+      </div>
+
+      <button id="btn-entrar" class="btn-selecionar" disabled>
+        <i class="fas fa-arrow-right"></i> Entrar
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- CONTEÚDO PRINCIPAL (oculto até autenticação)                -->
+  <!-- ============================================================ -->
+  <div id="conteudo-principal" style="display: none;">
+
+    <!-- Hero -->
     <section class="hero">
       <div class="container">
         <div class="hero-content">
           <h2>Mapa de Riscos Inteligente</h2>
-          <p>
-            Sistema integrado de segurança para operações offshore da Solstad
-          </p>
-          <a href="mapaRisco.html" class="btn-primary">
-            <i class="fas fa-map-marked-alt"></i> Ver Mapa de Riscos
-          </a>
+          <p>Sistema integrado de segurança para operações offshore da Solstad</p>
+          <div class="hero-actions">
+            <span class="badge-principal">★ Principal</span>
+            <a href="mapaRisco.html" class="btn-primary">
+              <i class="fas fa-map-marked-alt"></i> Ver Mapa de Riscos
+            </a>
+          </div>
         </div>
       </div>
       <div class="hero-divider"></div>
@@ -89,41 +80,20 @@
       <div class="container">
         <h2 class="section-title">Acesso Rápido</h2>
         <p class="section-subtitle">Navegue pelas funcionalidades do sistema</p>
-
         <div class="cards-grid">
-          <div class="card">
-            <div class="card-icon">
-              <i class="fas fa-map-marked-alt"></i>
-            </div>
-            <h3>Mapa de Riscos</h3>
-            <p>Visualize todos os riscos identificados nas áreas offshore</p>
-            <a href="mapaRisco.html" class="btn-card">Acessar</a>
-          </div>
-
-          <div class="card">
-            <div class="card-icon">
-              <i class="fas fa-hard-hat"></i>
-            </div>
+          <div class="card card-epi">
+            <div class="card-icon"><i class="fas fa-hard-hat"></i></div>
             <h3>EPIs Obrigatórios</h3>
-            <p>Consulte os equipamentos de proteção necessários por área</p>
             <a href="epi.html" class="btn-card">Acessar</a>
           </div>
-
-          <div class="card">
-            <div class="card-icon">
-              <i class="fas fa-clipboard-list"></i>
-            </div>
+          <div class="card card-procedimentos">
+            <div class="card-icon"><i class="fas fa-clipboard-list"></i></div>
             <h3>Procedimentos</h3>
-            <p>Acesse procedimentos de segurança e protocolos de emergência</p>
             <a href="procedimento.html" class="btn-card">Acessar</a>
           </div>
-
-          <div class="card">
-            <div class="card-icon">
-              <i class="fas fa-exclamation-triangle"></i>
-            </div>
+          <div class="card card-reportar">
+            <div class="card-icon"><i class="fas fa-exclamation-triangle"></i></div>
             <h3>Reportar Risco</h3>
-            <p>Identifique e reporte novos riscos de forma rápida e segura</p>
             <a href="reportarRisco.html" class="btn-card">Acessar</a>
           </div>
         </div>
@@ -137,7 +107,12 @@
         <p>Sistema de Gestão de Riscos - Versão 3.0</p>
       </div>
     </footer>
+  </div>
 
-    <script src="js/index.js"></script>
-  </body>
+  <!-- ============================================================ -->
+  <!-- SCRIPTS                                                       -->
+  <!-- ============================================================ -->
+  <script src="js/index.js"></script>
+  <script src="js/global.js"></script>
+</body>
 </html>

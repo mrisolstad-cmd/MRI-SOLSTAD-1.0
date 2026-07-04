@@ -1,496 +1,501 @@
 {
-  "areasEPIs": {
-    "todas": {
-      "nome": "Todas as Áreas",
-      "obrigatorios": [
-        "Capacete de Segurança",
-        "Calçado de Segurança",
-        "Colete Salva-vidas"
-      ],
-      "condicionais": [
-        "Cinto de Segurança Tipo Paraquedista",
-        "Máscara PFF2",
-        "Máscara Facial com Filtro Químico"
-      ]
-    },
-    "conves": {
-      "nome": "Convés Principal",
-      "obrigatorios": [
-        "Capacete de Segurança",
-        "Óculos de Segurança",
-        "Luvas de Vaqueta",
-        "Macacão de Brim",
-        "Calçado de Segurança",
-        "Colete Salva-vidas"
-      ],
-      "condicionais": []
-    },
-    "hangar": {
-      "nome": "Hangar de ROV / Moonpool",
-      "obrigatorios": [
-        "Capacete de Segurança",
-        "Óculos de Segurança",
-        "Luvas de Vaqueta",
-        "Macacão de Brim",
-        "Calçado de Segurança",
-        "Colete Salva-vidas"
-      ],
-      "condicionais": ["Luvas de Borracha Isolante", "Macacão NR-10"]
-    },
-    "maquinas": {
-      "nome": "Sala de Máquinas",
-      "obrigatorios": [
-        "Protetor Auricular (Concha)",
-        "Calçado de Segurança",
-        "Macacão de Brim"
-      ],
-      "condicionais": []
-    },
-    "tratamento": {
-      "nome": "Estação de Tratamento de Efluentes",
-      "obrigatorios": [
-        "Macacão Impermeável",
-        "Luvas de Nitrila",
-        "Botas de Borracha"
-      ],
-      "condicionais": []
-    },
-    "helideck": {
-      "nome": "Helideck (Heliponto)",
-      "obrigatorios": [
-        "Capacete de Segurança com Jugular",
-        "Protetor Auricular (Concha ou Plug)",
-        "Óculos de Segurança",
-        "Calçado de Segurança Antiderrapante",
-        "Colete Salva-vidas Auto-inflável"
-      ],
-      "condicionais": []
-    },
-    "bridge": {
-      "nome": "Bridge (Passadiço)",
-      "obrigatorios": [
-        "Calçado de Segurança Antiderrapante",
-        "Óculos de Segurança com Proteção UV"
-      ],
-      "condicionais": [
-        "Luvas Descartáveis de Nitrila",
-        "Respirador Descartável PFF2"
-      ]
-    },
-    "captdeck": {
-      "nome": "Capt. Deck (Convés do Capitão)",
-      "obrigatorios": ["Calçado Antiderrapante", "Óculos de Segurança"],
-      "condicionais": [
-        "Avental para Produtos Químicos",
-        "Botas de Segurança de PVC",
-        "Respirador PFF2"
-      ]
-    },
-    "boatdeck": {
-      "nome": "Boat Deck (Convés do Bote)",
-      "obrigatorios": [
-        "Capacete de Segurança com Jugular",
-        "Óculos de Segurança",
-        "Luvas Anti-impacto e Vibração",
-        "Calçado de Segurança com Biqueira de Aço",
-        "Colete Refletivo de Alta Visibilidade"
-      ],
-      "condicionais": []
-    },
-    "shelterdeck": {
-      "nome": "Shelter Deck (Convés Abrigo)",
-      "obrigatorios": [
-        "Touca Descartável de Cozinha",
-        "Avental de Preparação de Comida",
-        "Luva de Proteção contra Alta Temperatura",
-        "Mangotes Térmicos",
-        "Luva de Malha de Aço",
-        "Calçado Antiderrapante"
-      ],
-      "condicionais": []
-    },
-    "maindeck": {
-      "nome": "Main Deck (Convés Principal)",
-      "obrigatorios": [
-        "Macacão de Brim",
-        "Protetor Auricular (Concha)",
-        "Óculos de Segurança",
-        "Calçado Antiderrapante",
-        "Luvas de Vaqueta",
-        "Respirador com Filtro para Gases e Vapores"
-      ],
-      "condicionais": [
-        "Avental Impermeável",
-        "Luvas de Proteção Química",
-        "Botas de Segurança de PVC",
-        "Respirador PFF2"
-      ]
-    },
-    "eletrica": {
-      "nome": "Oficina da Elétrica",
-      "obrigatorios": [
-        "Capacete de Segurança com Balaclava Dielétrica",
-        "Protetor Facial contra Arco Elétrico",
-        "Óculos de Segurança",
-        "Luva de Borracha Isolante",
-        "Calçado de Segurança",
-        "Macacão Risco 3 (Eletricistas)"
-      ],
-      "condicionais": []
-    },
-    "paiol_tintas": {
-      "nome": "Paiol de Tintas / Químicos",
-      "obrigatorios": [
-        "Macacão com Capuz Tyvex Descartável",
-        "Luvas para Produtos Químicos",
-        "Respirador Semi-facial com Filtro para Gases e Vapores Orgânicos",
-        "Óculos Ampla Visão"
-      ],
-      "condicionais": []
-    },
-    "tweendeck": {
-      "nome": "Tween Deck (Convés Intermediário)",
-      "obrigatorios": [
-        "Macacão de Algodão",
-        "Protetor Auditivo Tipo Concha",
-        "Luvas de Vaqueta",
-        "Luvas de Proteção Química",
-        "Calçado Antiderrapante com Solado Resistente a Óleo"
-      ],
-      "condicionais": [
-        "Máscara de Solda com Filtro",
-        "Avental de Couro de Raspa",
-        "Blusão e Calça contra Agentes Abrasivos",
-        "Luvas de Raspa com Cano Longo",
-        "Perneiras de Couro de Raspa",
-        "Respirador com Filtro para Gases e Vapores"
-      ]
-    },
-    "tanktop": {
-      "nome": "Tank Top (Praça de Máquinas)",
-      "obrigatorios": [
-        "Macacão de Segurança com Faixas Refletivas",
-        "Protetor Auricular de Inserção",
-        "Abafador Tipo Concha (Dupla Proteção)",
-        "Luvas de Proteção contra Alta Temperatura",
-        "Calçado de Segurança Antiderrapante"
-      ],
-      "condicionais": [
-        "Avental Impermeável",
-        "Luva Longatex ou Nitrisilver de Cano Longo",
-        "Botas de Segurança de PVC Cano Longo"
-      ]
-    },
-    "forecastle": {
-      "nome": "Forecastle Deck (Castelo de Proa)",
-      "obrigatorios": [
-        "Capacete de Segurança com Jugular",
-        "Protetor Auricular",
-        "Óculos de Segurança",
-        "Calçado Antiderrapante",
-        "Luvas de Proteção Química",
-        "Máscara Filtrante",
-        "Colete Salva-vidas Auto-inflável"
-      ],
-      "condicionais": []
-    },
-    "enfermaria": {
-      "nome": "Enfermaria",
-      "obrigatorios": [
-        "Avental para Produtos Químicos",
-        "Luvas de Nitrila",
-        "Máscara N95",
-        "Óculos de Proteção",
-        "Calçado Antiderrapante"
-      ],
-      "condicionais": []
-    }
-  },
   "detalhesEPIs": {
     "Capacete de Segurança": {
       "tipo": "obrigatorio",
       "descricao": "Proteção contra impactos e queda de objetos. Modelo com jugular para fixação em ventos fortes.",
-      "areas": [
-        "Convés Principal",
-        "Hangar de ROV / Moonpool",
-        "Todas as Áreas"
-      ],
       "instrucoes": [
         "Ajuste a suspensão interna para que o casco não toque o topo do crânio.",
         "A jugular deve estar justa ao queixo, impedindo que o capacete caia.",
         "Limpe com água e sabão neutro. Substitua se houver rachaduras ou após impacto severo."
-      ]
-    },
-    "Capacete de Segurança com Jugular": {
-      "tipo": "obrigatorio",
-      "descricao": "Capacete de segurança com jugular para fixação em ambientes com vento ou movimentação intensa (heliponto, áreas externas).",
-      "areas": ["Helideck", "Boat Deck", "Forecastle Deck"],
-      "instrucoes": [
-        "Ajuste a jugular firmemente abaixo do queixo, sem causar desconforto.",
-        "Verifique se o capacete não se move com o corpo.",
-        "Substitua após impacto severo ou anualmente conforme recomendação do fabricante."
-      ]
-    },
-    "Capacete de Segurança com Balaclava Dielétrica": {
-      "tipo": "obrigatorio",
-      "descricao": "Capacete classe B (isolante elétrico) com balaclava para proteção contra arco elétrico.",
-      "areas": ["Oficina da Elétrica"],
-      "instrucoes": [
-        "Use a balaclava por baixo do capacete, cobrindo pescoço e nuca.",
-        "Verifique a classe de tensão do capacete (mínimo 20kV).",
-        "Inspecione regularmente quanto a trincas ou superfícies queimadas."
-      ]
-    },
-    "Óculos de Segurança": {
-      "tipo": "obrigatorio",
-      "descricao": "Proteção contra partículas volantes e respingos químicos. Modelo lateral ou ampla visão (Goggles).",
-      "areas": ["Convés Principal", "Hangar de ROV / Moonpool", "Helideck"],
-      "instrucoes": [
-        "Devem estar bem ajustados à face, sem deixar frestas.",
-        "No modelo Goggles, a fita elástica deve garantir vedação total.",
-        "Lave com água para remover abrasivos antes de secar com tecido macio.",
-        "Substitua se houver arranhões profundos ou danos nas lentes."
-      ]
-    },
-    "Óculos de Segurança com Proteção UV": {
-      "tipo": "obrigatorio",
-      "descricao": "Óculos com lente escura ou filtro UV para proteção contra radiação solar direta e reflexos.",
-      "areas": ["Bridge"],
-      "instrucoes": [
-        "Utilize em operações diurnas com intensa luminosidade.",
-        "Certifique-se de que as lentes possuem certificação UV 400.",
-        "Não utilize em ambientes internos sem necessidade."
-      ]
-    },
-    "Óculos Ampla Visão": {
-      "tipo": "obrigatorio",
-      "descricao": "Óculos de segurança com lente panorâmica, estanques contra respingos de produtos químicos.",
-      "areas": ["Paiol de Tintas", "Paiol de Químicos"],
-      "instrucoes": [
-        "Ajuste a fita para vedação total contra respingos.",
-        "Não abrir as aberturas de ventilação durante manuseio de químicos voláteis.",
-        "Limpe com pano macio e produto específico para lentes."
-      ]
-    },
-    "Protetor Auricular (Concha)": {
-      "tipo": "obrigatorio",
-      "descricao": "Redução de ruído para ambientes com níveis acima de 85 dB (tipo concha).",
-      "areas": ["Sala de Máquinas"],
-      "instrucoes": [
-        "Ajuste a haste para que as almofadas cubram totalmente as orelhas sem frestas.",
-        "Cuidado com hastes de óculos, podem quebrar a vedação.",
-        "Limpe as almofadas com pano úmido.",
-        "Substitua se houver perda de elasticidade ou danos."
-      ]
-    },
-    "Protetor Auricular de Inserção + Concha": {
-      "tipo": "obrigatorio",
-      "descricao": "Dupla proteção auricular para níveis de ruído acima de 100 dB (plug de inserção + abafador tipo concha).",
-      "areas": ["Tank Top"],
-      "instrucoes": [
-        "Insira o plug primeiro, comprimindo antes de colocar no canal auditivo.",
-        "Em seguida, posicione o abafador sobre as orelhas.",
-        "Verifique se a combinação não causa desconforto excessivo.",
-        "Troque os plugs diariamente ou conforme instrução."
-      ]
-    },
-    "Luvas de Vaqueta": {
-      "tipo": "obrigatorio",
-      "descricao": "Proteção contra abrasões, cortes e pequenos impactos em trabalhos mecânicos.",
-      "areas": ["Convés Principal", "Hangar de ROV / Moonpool"],
-      "instrucoes": [
-        "Escolha o tamanho correto para boa aderência.",
-        "Verifique se não há furos ou rasgos antes do uso.",
-        "Substitua quando desgastadas ou com perda de proteção.",
-        "Não use próximo a máquinas rotativas."
-      ]
-    },
-    "Luvas Anti-impacto e Vibração": {
-      "tipo": "obrigatorio",
-      "descricao": "Luvas com palmilha de gel ou espuma viscoelástica para absorção de vibração e proteção contra impactos.",
-      "areas": ["Boat Deck", "Guindaste"],
-      "instrucoes": [
-        "Verifique o amortecimento da região palmar antes do uso.",
-        "Não utilize em tarefas que exijam alta destreza.",
-        "Substitua quando o gel/espuma perder a capacidade de retorno."
-      ]
-    },
-    "Luvas de Proteção Química (Maxidry/Nitrisilver)": {
-      "tipo": "condicional",
-      "descricao": "Luvas resistentes a solventes, óleos e produtos químicos. Material nitrílico ou neoprene.",
-      "areas": ["Oficina de Máquinas", "Paiol de Químicos"],
-      "instrucoes": [
-        "Escolha o comprimento adequado (cano longo para imersão).",
-        "Inspecione visualmente antes de cada uso.",
-        "Lave após uso e seque à sombra.",
-        "Substitua se houver inchaço, endurecimento ou furos."
-      ]
-    },
-    "Luva de Malha de Aço": {
-      "tipo": "obrigatorio",
-      "descricao": "Proteção contra cortes profundos, especialmente no manuseio de facas e fatiadores na cozinha.",
-      "areas": ["Shelter Deck - Cozinha"],
-      "instrucoes": [
-        "Use sobre luvas de proteção térmica se necessário.",
-        "Verifique a integridade das malhas periodicamente.",
-        "Não exponha a produtos químicos corrosivos.",
-        "Limpe com água e sabão neutro."
-      ]
-    },
-    "Luvas de Borracha Isolante": {
-      "tipo": "condicional",
-      "descricao": "Proteção contra choques elétricos em trabalhos com eletricidade (manutenção ativa).",
-      "areas": ["Hangar de ROV / Moonpool", "Oficina da Elétrica"],
-      "instrucoes": [
-        "Realize teste visual (insuflar levemente) antes de cada uso para detectar furos.",
-        "Verifique a classe de tensão adequada.",
-        "Use luvas de cobertura por cima para proteção mecânica.",
-        "Armazene em local seco e protegido da luz."
-      ]
-    },
-    "Macacão de Brim": {
-      "tipo": "obrigatorio",
-      "descricao": "Proteção do corpo contra sujeira, pequenas abrasões e calor moderado.",
-      "areas": [
-        "Convés Principal",
-        "Hangar de ROV / Moonpool",
-        "Sala de Máquinas"
       ],
-      "instrucoes": [
-        "Deve estar sempre fechado com botões e zíperes.",
-        "Mangas compridas ajudam na proteção contra calor e respingos.",
-        "Troque se rasgado ou muito desgastado.",
-        "Não use com mangas ou pernas enroladas."
-      ]
-    },
-    "Macacão Risco 3 (Eletricistas)": {
-      "tipo": "condicional",
-      "descricao": "Macacão com propriedades ignífugas para proteção contra arco elétrico, classe 2 ou superior.",
-      "areas": ["Oficina da Elétrica"],
-      "instrucoes": [
-        "Não lave com amaciantes, pois compromete a proteção.",
-        "Verifique se possui CA para serviço elétrico.",
-        "Mantenha fechado durante uso.",
-        "Substitua se houver rasgos ou desgaste."
-      ]
-    },
-    "Macacão com Capuz Tyvex Descartável": {
-      "tipo": "obrigatorio",
-      "descricao": "Macacão de proteção química descartável, resistente a aerossóis e respingos.",
-      "areas": ["Paiol de Tintas", "Paiol de Químicos"],
-      "instrucoes": [
-        "Use sobre o macacão de brim.",
-        "Verifique se não há rasgos na embalagem.",
-        "Não reutilizar após contato com produtos químicos agressivos.",
-        "Descarte conforme norma de resíduos perigosos."
-      ]
+      "protecao": ["Impactos", "Queda de objetos", "Colisões"]
     },
     "Calçado de Segurança": {
       "tipo": "obrigatorio",
       "descricao": "Bota com biqueira de aço e solado resistente a óleo/antiderrapante.",
-      "areas": [
-        "Convés Principal",
-        "Hangar de ROV / Moonpool",
-        "Sala de Máquinas",
-        "Todas as Áreas"
-      ],
       "instrucoes": [
         "Verifique o estado do solado antiderrapante.",
         "Amarrar os cadarços corretamente.",
         "Limpe regularmente para manter aderência.",
         "Substitua quando o solado estiver gasto ou a biqueira exposta.",
         "Certifique-se de que possui CA válido."
-      ]
-    },
-    "Botas de Segurança de PVC Cano Longo": {
-      "tipo": "obrigatorio",
-      "descricao": "Bota impermeável com cano longo para proteção contra produtos químicos, agentes biológicos e pisos molhados.",
-      "areas": [
-        "Estação de Tratamento de Efluentes",
-        "Lavanderia",
-        "Enfermaria"
       ],
-      "instrucoes": [
-        "Verifique se há furos ou rachaduras.",
-        "Mantenha limpas e secas internamente.",
-        "Substitua se o solado estiver liso.",
-        "Use com calça por dentro ou por fora conforme orientação da APR."
-      ]
+      "protecao": ["Impactos nos pés", "Perfurações", "Escorregamentos"]
     },
-    "Colete Salva-vidas Auto-inflável": {
+    "Colete Salva-vidas": {
       "tipo": "obrigatorio",
-      "descricao": "Proteção contra afogamento em áreas próximas ao mar ou moonpool (Work Vest). Modelo autoinflável.",
-      "areas": ["Helideck", "Forecastle Deck"],
+      "descricao": "Coquetel de proteção contra afogamento em áreas próximas à água. Modelo auto-inflável ou espuma.",
       "instrucoes": [
-        "Verifique o estado dos flutuadores e fitas.",
-        "Teste o sistema de inflagem (se automático) conforme instruções.",
-        "Ajuste as fitas firmemente ao corpo.",
-        "Substitua se houver danos ou após disparo acidental."
-      ]
+        "Verifique as fitas de ajuste e o estado dos flutuadores.",
+        "Teste o sistema de inflagem conforme instruções do fabricante.",
+        "Substitua se houver danos ou após disparo."
+      ],
+      "protecao": ["Afogamento"]
     },
-    "Colete Refletivo de Alta Visibilidade": {
-      "tipo": "obrigatorio",
-      "descricao": "Colete com faixas refletivas para aumento da visibilidade em operações com guindastes e movimentação de cargas.",
-      "areas": ["Boat Deck"],
+    "Cinto de Segurança Tipo Paraquedista": {
+      "tipo": "condicional",
+      "descricao": "Cinto de segurança para trabalhos em altura, com ponto de ancoragem e talabartes.",
       "instrucoes": [
-        "Use sobre o macacão ou colete salva-vidas.",
-        "Verifique se as faixas refletivas estão limpas e visíveis.",
-        "Não utilize se rasgado ou com perda da refletividade."
-      ]
-    },
-    "Respirador Semi-facial com Filtro para Gases e Vapores Orgânicos": {
-      "tipo": "obrigatorio",
-      "descricao": "Máscara semi-facial com filtro químico para proteção contra vapores de solventes, tintas e produtos químicos.",
-      "areas": ["Paiol de Tintas", "Paiol de Químicos"],
-      "instrucoes": [
-        "Selecione o filtro adequado (classe A para vapores orgânicos).",
-        "Realize teste de vedação positiva e negativa.",
-        "Troque o filtro quando sentir o odor ou resistência à respiração.",
-        "Armazene em local limpo com filtro lacrado."
-      ]
+        "Ajuste firmemente ao corpo, sem folgas.",
+        "Verifique o estado das fitas, mosquetões e costuras.",
+        "Ancore em ponto seguro e certificado."
+      ],
+      "protecao": ["Queda em altura"]
     },
     "Respirador PFF2": {
       "tipo": "condicional",
-      "descricao": "Respirador descartável para partículas, poeiras, névoas e aerossóis.",
-      "areas": ["Todas as Áreas", "Lavanderia", "Camarotes"],
+      "descricao": "Respirador descartável para proteção contra partículas, poeiras, névoas e aerossóis.",
       "instrucoes": [
         "Realize teste de vedação ao colocar.",
         "Ajuste a clip nasal para conformidade ao rosto.",
         "Não use com barba ou pelos faciais.",
         "Troque se difícil respirar ou após 8h de uso contínuo."
-      ]
+      ],
+      "protecao": ["Partículas inaláveis", "Aerossóis", "Poeiras"]
     },
-    "Máscara N95": {
+    "Máscara Facial com Filtro Químico": {
       "tipo": "condicional",
-      "descricao": "Respirador tipo N95 para proteção contra partículas e agentes biológicos.",
-      "areas": ["Enfermaria", "Camarotes", "Escritórios"],
+      "descricao": "Máscara facial com filtro químico para proteção contra vapores orgânicos e gases.",
       "instrucoes": [
-        "Verifique a vedação antes do uso.",
-        "Substitua após cada atendimento ou se houver contaminação.",
-        "Armazene em local seco e protegido."
-      ]
+        "Selecione o filtro adequado (classe A para vapores orgânicos).",
+        "Realize teste de vedação positiva e negativa.",
+        "Troque o filtro quando sentir o odor ou resistência à respiração.",
+        "Armazene em local limpo com filtro lacrado."
+      ],
+      "protecao": ["Gases e vapores orgânicos"]
+    },
+    "Óculos de Segurança": {
+      "tipo": "obrigatorio",
+      "descricao": "Proteção contra partículas volantes e respingos químicos. Modelo lateral ou ampla visão (Goggles).",
+      "instrucoes": [
+        "Devem estar bem ajustados à face, sem deixar frestas.",
+        "No modelo Goggles, a fita elástica deve garantir vedação total.",
+        "Lave com água para remover abrasivos antes de secar com tecido macio.",
+        "Substitua se houver arranhões profundos ou danos nas lentes."
+      ],
+      "protecao": ["Partículas volantes", "Respingos químicos"]
+    },
+    "Luvas de Vaqueta": {
+      "tipo": "obrigatorio",
+      "descricao": "Proteção contra abrasões, cortes e pequenos impactos em trabalhos mecânicos.",
+      "instrucoes": [
+        "Escolha o tamanho correto para boa aderência.",
+        "Verifique se não há furos ou rasgos antes do uso.",
+        "Substitua quando desgastadas ou com perda de proteção.",
+        "Não use próximo a máquinas rotativas."
+      ],
+      "protecao": ["Abrasões", "Cortes leves", "Impactos"]
+    },
+    "Macacão de Brim": {
+      "tipo": "obrigatorio",
+      "descricao": "Proteção do corpo contra sujeira, pequenas abrasões e calor moderado.",
+      "instrucoes": [
+        "Deve estar sempre fechado com botões e zíperes.",
+        "Mangas compridas ajudam na proteção contra calor e respingos.",
+        "Troque se rasgado ou muito desgastado.",
+        "Não use com mangas ou pernas enroladas."
+      ],
+      "protecao": ["Sujeira", "Abrasões leves", "Calor moderado"]
+    },
+    "Luvas de Borracha Isolante": {
+      "tipo": "condicional",
+      "descricao": "Proteção contra choques elétricos em trabalhos com eletricidade (manutenção ativa).",
+      "instrucoes": [
+        "Realize teste visual (insuflar levemente) antes de cada uso para detectar furos.",
+        "Verifique a classe de tensão adequada.",
+        "Use luvas de cobertura por cima para proteção mecânica.",
+        "Armazene em local seco e protegido da luz."
+      ],
+      "protecao": ["Choques elétricos"]
+    },
+    "Macacão NR-10": {
+      "tipo": "condicional",
+      "descricao": "Macacão dielétrico para proteção contra riscos elétricos em serviços de eletricidade.",
+      "instrucoes": [
+        "Use em conjunto com luvas isolantes e capacete dielétrico.",
+        "Verifique se há rasgos ou perfurações.",
+        "Não lave com amaciantes."
+      ],
+      "protecao": ["Arco elétrico", "Choques elétricos"]
+    },
+    "Protetor Auricular (Concha)": {
+      "tipo": "obrigatorio",
+      "descricao": "Redução de ruído para ambientes com níveis acima de 85 dB (tipo concha).",
+      "instrucoes": [
+        "Ajuste a haste para que as almofadas cubram totalmente as orelhas sem frestas.",
+        "Cuidado com hastes de óculos, podem quebrar a vedação.",
+        "Limpe as almofadas com pano úmido.",
+        "Substitua se houver perda de elasticidade ou danos."
+      ],
+      "protecao": ["Ruído excessivo (>85dB)"]
+    },
+    "Macacão Impermeável": {
+      "tipo": "obrigatorio",
+      "descricao": "Macacão de PVC para proteção contra umidade, respingos e produtos químicos.",
+      "instrucoes": [
+        "Verifique se não há rasgos antes do uso.",
+        "Use com botas e luvas adequadas.",
+        "Limpe com água e sabão neutro após uso."
+      ],
+      "protecao": ["Umidade", "Respingos químicos"]
+    },
+    "Luvas de Nitrila": {
+      "tipo": "obrigatorio",
+      "descricao": "Luvas descartáveis de nitrila para proteção contra produtos químicos e agentes biológicos.",
+      "instrucoes": [
+        "Substitua após cada uso.",
+        "Escolha o tamanho adequado para boa destreza.",
+        "Não reutilize em contato com produtos agressivos."
+      ],
+      "protecao": ["Produtos químicos", "Agentes biológicos"]
+    },
+    "Botas de Borracha": {
+      "tipo": "obrigatorio",
+      "descricao": "Botas impermeáveis de borracha para proteção contra umidade e produtos químicos.",
+      "instrucoes": [
+        "Limpe após uso com água e sabão.",
+        "Verifique se há furos ou rachaduras.",
+        "Mantenha secas internamente."
+      ],
+      "protecao": ["Umidade", "Respingos químicos"]
+    },
+    "Capacete de Segurança com Jugular": {
+      "tipo": "obrigatorio",
+      "descricao": "Capacete de segurança com jugular para fixação em ambientes com vento ou movimentação intensa (heliponto, áreas externas).",
+      "instrucoes": [
+        "Ajuste a jugular firmemente abaixo do queixo, sem causar desconforto.",
+        "Verifique se o capacete não se move com o corpo.",
+        "Substitua após impacto severo ou anualmente conforme recomendação do fabricante."
+      ],
+      "protecao": ["Impactos", "Queda de objetos", "Ventos fortes"]
+    },
+    "Colete Salva-vidas Auto-inflável": {
+      "tipo": "obrigatorio",
+      "descricao": "Proteção contra afogamento em áreas próximas ao mar ou moonpool. Modelo auto-inflável.",
+      "instrucoes": [
+        "Verifique o estado dos flutuadores e fitas.",
+        "Teste o sistema de inflagem (se automático) conforme instruções.",
+        "Ajuste as fitas firmemente ao corpo.",
+        "Substitua se houver danos ou após disparo acidental."
+      ],
+      "protecao": ["Afogamento"]
+    },
+    "Óculos de Segurança com Proteção UV": {
+      "tipo": "obrigatorio",
+      "descricao": "Óculos com lente escura ou filtro UV para proteção contra radiação solar direta e reflexos.",
+      "instrucoes": [
+        "Utilize em operações diurnas com intensa luminosidade.",
+        "Certifique-se de que as lentes possuem certificação UV 400.",
+        "Não utilize em ambientes internos sem necessidade."
+      ],
+      "protecao": ["Radiação UV", "Ofuscamento"]
+    },
+    "Luvas Descartáveis de Nitrila": {
+      "tipo": "condicional",
+      "descricao": "Luvas descartáveis de nitrila para proteção contra agentes biológicos e produtos químicos leves.",
+      "instrucoes": [
+        "Substitua após cada uso.",
+        "Escolha o tamanho correto.",
+        "Não reutilize em contato com sangue ou fluidos."
+      ],
+      "protecao": ["Agentes biológicos", "Químicos leves"]
     },
     "Avental para Produtos Químicos": {
       "tipo": "condicional",
       "descricao": "Avental impermeável de PVC ou borracha para proteção contra respingos químicos e agentes biológicos.",
-      "areas": ["Camarotes", "Enfermaria"],
       "instrucoes": [
         "Use sobre o uniforme.",
         "Verifique se não há rasgos.",
         "Limpe com água e sabão neutro após uso.",
         "Substitua se danificado."
-      ]
+      ],
+      "protecao": ["Respingos químicos", "Agentes biológicos"]
     },
-    "Proteção Facial contra Arco Elétrico": {
+    "Botas de Segurança de PVC": {
+      "tipo": "condicional",
+      "descricao": "Botas de PVC com biqueira de aço para proteção contra produtos químicos, impactos e umidade.",
+      "instrucoes": [
+        "Verifique se há furos ou rachaduras.",
+        "Mantenha limpas e secas internamente.",
+        "Substitua se o solado estiver liso."
+      ],
+      "protecao": ["Produtos químicos", "Impactos", "Umidade"]
+    },
+    "Luvas Anti-impacto e Vibração": {
+      "tipo": "obrigatorio",
+      "descricao": "Luvas com palmilha de gel ou espuma viscoelástica para absorção de vibração e proteção contra impactos.",
+      "instrucoes": [
+        "Verifique o amortecimento da região palmar antes do uso.",
+        "Não utilize em tarefas que exijam alta destreza.",
+        "Substitua quando o gel/espuma perder a capacidade de retorno."
+      ],
+      "protecao": ["Vibração", "Impactos"]
+    },
+    "Colete Refletivo de Alta Visibilidade": {
+      "tipo": "obrigatorio",
+      "descricao": "Colete com faixas refletivas para aumento da visibilidade em operações com guindastes e movimentação de cargas.",
+      "instrucoes": [
+        "Use sobre o macacão ou colete salva-vidas.",
+        "Verifique se as faixas refletivas estão limpas e visíveis.",
+        "Não utilize se rasgado ou com perda da refletividade."
+      ],
+      "protecao": ["Visibilidade em áreas de movimentação"]
+    },
+    "Touca Descartável de Cozinha": {
+      "tipo": "obrigatorio",
+      "descricao": "Touca descartável para proteção contra contaminação de alimentos.",
+      "instrucoes": [
+        "Use sempre ao manipular alimentos.",
+        "Substitua a cada troca de turno ou se sujar.",
+        "Descarte adequadamente."
+      ],
+      "protecao": ["Contaminação de alimentos"]
+    },
+    "Avental de Preparação de Comida": {
+      "tipo": "obrigatorio",
+      "descricao": "Avental resistente a altas temperaturas para proteção em atividades de cozinha.",
+      "instrucoes": [
+        "Use sobre o uniforme.",
+        "Verifique se não há rasgos ou queimaduras.",
+        "Limpe regularmente."
+      ],
+      "protecao": ["Calor", "Respingos de óleo"]
+    },
+    "Luva de Proteção contra Alta Temperatura": {
+      "tipo": "obrigatorio",
+      "descricao": "Luvas para manuseio de objetos quentes, fornos e panelas.",
+      "instrucoes": [
+        "Verifique a integridade do material.",
+        "Não use em contato com fogo direto.",
+        "Substitua se desgastadas."
+      ],
+      "protecao": ["Queimaduras por calor"]
+    },
+    "Mangotes Térmicos": {
+      "tipo": "obrigatorio",
+      "descricao": "Mangotes para proteção de antebraços contra calor, respingos e abrasão.",
+      "instrucoes": [
+        "Use em combinação com luvas térmicas.",
+        "Verifique se estão bem ajustados.",
+        "Substitua se danificados."
+      ],
+      "protecao": ["Calor", "Respingos", "Abrasão"]
+    },
+    "Luva de Malha de Aço": {
+      "tipo": "obrigatorio",
+      "descricao": "Proteção contra cortes profundos, especialmente no manuseio de facas e fatiadores na cozinha.",
+      "instrucoes": [
+        "Use sobre luvas de proteção térmica se necessário.",
+        "Verifique a integridade das malhas periodicamente.",
+        "Não exponha a produtos químicos corrosivos.",
+        "Limpe com água e sabão neutro."
+      ],
+      "protecao": ["Cortes profundos"]
+    },
+    "Respirador Semi-facial com Filtro para Gases e Vapores Orgânicos": {
+      "tipo": "obrigatorio",
+      "descricao": "Máscara semi-facial com filtro químico para proteção contra vapores de solventes, tintas e produtos químicos.",
+      "instrucoes": [
+        "Selecione o filtro adequado (classe A para vapores orgânicos).",
+        "Realize teste de vedação positiva e negativa.",
+        "Troque o filtro quando sentir o odor ou resistência à respiração.",
+        "Armazene em local limpo com filtro lacrado."
+      ],
+      "protecao": ["Gases e vapores orgânicos"]
+    },
+    "Avental Impermeável": {
+      "tipo": "condicional",
+      "descricao": "Avental impermeável para proteção contra respingos e umidade.",
+      "instrucoes": [
+        "Use sobre o uniforme.",
+        "Verifique se não há rasgos.",
+        "Limpe com água e sabão."
+      ],
+      "protecao": ["Respingos", "Umidade"]
+    },
+    "Luvas de Proteção Química": {
+      "tipo": "condicional",
+      "descricao": "Luvas resistentes a solventes, óleos e produtos químicos. Material nitrílico ou neoprene.",
+      "instrucoes": [
+        "Escolha o comprimento adequado (cano longo para imersão).",
+        "Inspecione visualmente antes de cada uso.",
+        "Lave após uso e seque à sombra.",
+        "Substitua se houver inchaço, endurecimento ou furos."
+      ],
+      "protecao": ["Produtos químicos", "Solventes", "Óleos"]
+    },
+    "Capacete de Segurança com Balaclava Dielétrica": {
+      "tipo": "obrigatorio",
+      "descricao": "Capacete classe B (isolante elétrico) com balaclava para proteção contra arco elétrico.",
+      "instrucoes": [
+        "Use a balaclava por baixo do capacete, cobrindo pescoço e nuca.",
+        "Verifique a classe de tensão do capacete (mínimo 20kV).",
+        "Inspecione regularmente quanto a trincas ou superfícies queimadas."
+      ],
+      "protecao": ["Arco elétrico", "Choques elétricos"]
+    },
+    "Protetor Facial contra Arco Elétrico": {
       "tipo": "obrigatorio",
       "descricao": "Protetor facial com certificação para proteção contra arco elétrico e flash.",
-      "areas": ["Oficina da Elétrica"],
       "instrucoes": [
         "Use em conjunto com capacete dielétrico e balaclava.",
         "Verifique a classe de proteção (ex.: ATPV 40 cal/cm²).",
         "Não utilize se a viseira estiver riscada ou opaca.",
         "Limpe com pano úmido e produto não abrasivo."
-      ]
+      ],
+      "protecao": ["Arco elétrico", "Flash"]
+    },
+    "Macacão Risco 3 (Eletricistas)": {
+      "tipo": "obrigatorio",
+      "descricao": "Macacão com propriedades ignífugas para proteção contra arco elétrico, classe 2 ou superior.",
+      "instrucoes": [
+        "Não lave com amaciantes, pois compromete a proteção.",
+        "Verifique se possui CA para serviço elétrico.",
+        "Mantenha fechado durante uso.",
+        "Substitua se houver rasgos ou desgaste."
+      ],
+      "protecao": ["Arco elétrico", "Chamas"]
+    },
+    "Macacão com Capuz Tyvex Descartável": {
+      "tipo": "obrigatorio",
+      "descricao": "Macacão de proteção química descartável, resistente a aerossóis e respingos.",
+      "instrucoes": [
+        "Use sobre o macacão de brim.",
+        "Verifique se não há rasgos na embalagem.",
+        "Não reutilizar após contato com produtos químicos agressivos.",
+        "Descarte conforme norma de resíduos perigosos."
+      ],
+      "protecao": ["Aerossóis", "Respingos químicos"]
+    },
+    "Óculos Ampla Visão": {
+      "tipo": "obrigatorio",
+      "descricao": "Óculos de segurança com lente panorâmica, estanques contra respingos de produtos químicos.",
+      "instrucoes": [
+        "Ajuste a fita para vedação total contra respingos.",
+        "Não abrir as aberturas de ventilação durante manuseio de químicos voláteis.",
+        "Limpe com pano macio e produto específico para lentes."
+      ],
+      "protecao": ["Respingos químicos", "Partículas"]
+    },
+    "Macacão de Algodão": {
+      "tipo": "obrigatorio",
+      "descricao": "Macacão de algodão para proteção contra partículas e abrasões leves.",
+      "instrucoes": [
+        "Use sobre roupas íntimas.",
+        "Verifique se está limpo e sem rasgos.",
+        "Troque se muito desgastado."
+      ],
+      "protecao": ["Partículas", "Abrasões leves"]
+    },
+    "Máscara de Solda com Filtro": {
+      "tipo": "condicional",
+      "descricao": "Máscara de solda com filtro para proteção contra radiação UV/IR e faíscas.",
+      "instrucoes": [
+        "Certifique-se de que o filtro está no grau correto (ex.: DIN 11).",
+        "Verifique a integridade da viseira.",
+        "Mantenha o vidro de proteção limpo."
+      ],
+      "protecao": ["Radiação UV/IR", "Faíscas"]
+    },
+    "Avental de Couro de Raspa": {
+      "tipo": "condicional",
+      "descricao": "Avental de couro para proteção contra abrasões, calor e respingos de solda.",
+      "instrucoes": [
+        "Use sobre o macacão.",
+        "Verifique se não há rasgos ou queimaduras.",
+        "Limpe com pano úmido."
+      ],
+      "protecao": ["Abrasão", "Calor", "Respingos de solda"]
+    },
+    "Blusão e Calça contra Agentes Abrasivos": {
+      "tipo": "condicional",
+      "descricao": "Conjunto de roupa de proteção contra abrasão e partículas.",
+      "instrucoes": [
+        "Use sobre o uniforme.",
+        "Verifique a integridade das costuras.",
+        "Substitua se desgastado."
+      ],
+      "protecao": ["Abrasão", "Partículas"]
+    },
+    "Luvas de Raspa com Cano Longo": {
+      "tipo": "condicional",
+      "descricao": "Luvas de raspa com cano longo para proteção contra abrasão, calor e respingos.",
+      "instrucoes": [
+        "Use em tarefas com risco de abrasão.",
+        "Verifique se há furos ou desgaste.",
+        "Substitua quando necessário."
+      ],
+      "protecao": ["Abrasão", "Calor moderado"]
+    },
+    "Perneiras de Couro de Raspa": {
+      "tipo": "condicional",
+      "descricao": "Perneiras de couro para proteção contra abrasão e respingos.",
+      "instrucoes": [
+        "Ajuste firmemente às pernas.",
+        "Verifique se há desgaste.",
+        "Limpe com pano úmido."
+      ],
+      "protecao": ["Abrasão", "Respingos"]
+    },
+    "Macacão de Segurança com Faixas Refletivas": {
+      "tipo": "obrigatorio",
+      "descricao": "Macacão de alta visibilidade com faixas refletivas para segurança em áreas escuras ou com tráfego.",
+      "instrucoes": [
+        "Use sempre em áreas com pouca iluminação.",
+        "Mantenha as faixas refletivas limpas.",
+        "Substitua se desgastado."
+      ],
+      "protecao": ["Visibilidade", "Atropelamento"]
+    },
+    "Protetor Auricular de Inserção": {
+      "tipo": "obrigatorio",
+      "descricao": "Protetor auricular de inserção (plug) para redução de ruído em níveis elevados.",
+      "instrucoes": [
+        "Comprima o plug antes de inserir no canal auditivo.",
+        "Segure até expandir.",
+        "Substitua diariamente ou conforme instruções."
+      ],
+      "protecao": ["Ruído excessivo"]
+    },
+    "Abafador Tipo Concha (Dupla Proteção)": {
+      "tipo": "obrigatorio",
+      "descricao": "Abafador tipo concha para dupla proteção auricular em ambientes com ruído acima de 100 dB.",
+      "instrucoes": [
+        "Use em conjunto com protetor de inserção.",
+        "Ajuste a haste para vedação total.",
+        "Limpe as almofadas regularmente."
+      ],
+      "protecao": ["Ruído extremo"]
+    },
+    "Luva Longatex ou Nitrisilver de Cano Longo": {
+      "tipo": "condicional",
+      "descricao": "Luvas de proteção química com cano longo para imersão e proteção contra produtos agressivos.",
+      "instrucoes": [
+        "Use em tarefas com imersão em produtos químicos.",
+        "Verifique a integridade do material.",
+        "Lave após uso e seque à sombra."
+      ],
+      "protecao": ["Produtos químicos agressivos"]
+    },
+    "Máscara Filtrante": {
+      "tipo": "obrigatorio",
+      "descricao": "Máscara filtrante para proteção contra partículas e aerossóis.",
+      "instrucoes": [
+        "Realize teste de vedação.",
+        "Troque quando difícil respirar ou após 8h de uso.",
+        "Não use com barba."
+      ],
+      "protecao": ["Partículas", "Aerossóis"]
+    },
+    "Máscara N95": {
+      "tipo": "obrigatorio",
+      "descricao": "Respirador tipo N95 para proteção contra partículas e agentes biológicos.",
+      "instrucoes": [
+        "Verifique a vedação antes do uso.",
+        "Substitua após cada atendimento ou se houver contaminação.",
+        "Armazene em local seco e protegido."
+      ],
+      "protecao": ["Partículas", "Agentes biológicos"]
     }
   }
 }

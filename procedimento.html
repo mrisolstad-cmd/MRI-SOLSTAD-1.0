@@ -6,15 +6,20 @@
     <title>MRI - Procedimentos</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/x-icon" href="img/Solstad Icon.png">
-    
     <link rel="stylesheet" href="css/procedimento.css">
+
+    <!-- ===== SCRIPTS DE AUTENTICAÇÃO ===== -->
+    <script src="js/auth.js"></script>
+    <script src="js/common.js"></script>
 </head>
 <body>
+
+    <!-- ===== NAVBAR (sem badge) ===== -->
     <nav class="navbar">
         <div class="container">
             <div class="nav-container">
                 <div class="logo">
-                    <img src="img/Solstad Icon.png" alt="Solstad Offshore Icon" class="logo-icon" 
+                    <img src="img/Solstad Icon.png" alt="Solstad Offshore Icon" class="logo-icon"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
                     <i class="fas fa-anchor logo-icon-fallback" style="display:none;"></i>
                     <span class="logo-text">SOLSTAD OFFSHORE</span>
@@ -30,22 +35,57 @@
         </div>
     </nav>
 
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
     <main class="main-content">
         <div class="container">
+            <!-- Cabeçalho com título e badge -->
             <div class="page-header">
-                <h1>Procedimentos de Segurança</h1>
+                <div class="header-content">
+                    <h1>Procedimentos de Segurança</h1>
+                    <div class="embarcacao-badge" id="embarcacaoBadge">
+                        <i class="fas fa-ship"></i>
+                        <span id="nomeEmbarcacao">Carregando...</span>
+                    </div>
+                </div>
                 <p>Protocolos operacionais e de emergência para atividades offshore - SIFO</p>
             </div>
 
+            <!-- Filtros -->
             <div class="filters" id="filters-container">
                 <!-- Botões gerados dinamicamente -->
             </div>
 
+            <!-- Lista de procedimentos -->
             <div class="procedimentos-container" id="procedimentos-container"></div>
         </div>
     </main>
 
-    <!-- Modal -->
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Solstad Offshore. Todos os direitos reservados.</p>
+            <p>Sistema de Gestão de Riscos - Versão 3.0</p>
+        </div>
+    </footer>
+
+    <!-- ===== MODAL DE LOGIN (fallback) ===== -->
+    <div id="loginModal" class="modal-overlay" style="display: none;">
+        <div class="modal-container">
+            <h2>🚢 Acesso ao Sistema</h2>
+            <form id="loginFormModal">
+                <label for="embarcacaoModal">Selecione a embarcação</label>
+                <select id="embarcacaoModal" required>
+                    <option value="">-- Carregando --</option>
+                </select>
+                <label for="senhaModal">Senha</label>
+                <input type="password" id="senhaModal" placeholder="Digite a senha" required>
+                <button type="submit">Entrar</button>
+                <div id="errorMsgModal" class="error-msg" style="display: none; color: #e74c3c; margin-top: 0.5rem; text-align: center;">Senha inválida</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== MODAL DE DETALHES DO PROCEDIMENTO ===== -->
     <div id="modal" class="modal">
         <div class="modal-content">
             <span class="modal-close" onclick="fecharModal()">&times;</span>
@@ -53,10 +93,7 @@
         </div>
     </div>
 
-    <footer class="footer">
-        <div class="container"><p>&copy; 2026 Solstad Offshore. Todos os direitos reservados.</p><p>Sistema de Gestão de Riscos - Versão 1.0</p></div>
-    </footer>
-
     <script src="js/procedimento.js"></script>
+    <script src="js/global.js"></script>
 </body>
 </html>

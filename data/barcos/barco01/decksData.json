@@ -1,7 +1,7 @@
 {
   "Helideck": {
     "nome": "Helideck (Heliponto)",
-    "imagem": "img/areas/helideck.png",
+    "imagem": "maps/helideck.png",
     "hotspots": [
       {
         "left": "34.11%",
@@ -50,11 +50,11 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Protetor auricular",
-                "Óculos de proteção",
-                "Calçado antiderrapante",
-                "Colete salva-vidas autoinflável"
+                "Capacete de Segurança com Jugular",
+                "Protetor Auricular (Concha)",
+                "Óculos de Segurança",
+                "Calçado de Segurança",
+                "Colete Salva-vidas Auto-inflável"
               ]
             }
           }
@@ -107,11 +107,11 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Protetor auricular",
-                "Óculos de proteção",
-                "Calçado antiderrapante",
-                "Colete salva-vidas autoinflável"
+                "Capacete de Segurança com Jugular",
+                "Protetor Auricular (Concha)",
+                "Óculos de Segurança",
+                "Calçado de Segurança",
+                "Colete Salva-vidas Auto-inflável"
               ]
             }
           }
@@ -164,11 +164,11 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Protetor auricular",
-                "Óculos de proteção",
-                "Calçado antiderrapante",
-                "Colete salva-vidas autoinflável"
+                "Capacete de Segurança com Jugular",
+                "Protetor Auricular (Concha)",
+                "Óculos de Segurança",
+                "Calçado de Segurança",
+                "Colete Salva-vidas Auto-inflável"
               ]
             }
           }
@@ -178,7 +178,7 @@
   },
   "Bridge": {
     "nome": "Bridge (Passadiço)",
-    "imagem": "img/areas/bridge.png",
+    "imagem": "maps/bridge.png",
     "hotspots": [
       {
         "left": "89.35%",
@@ -276,8 +276,8 @@
                 }
               ],
               "epis": [
-                "Calçado de segurança antiderrapante",
-                "Óculos de proteção com proteção UV"
+                "Calçado de Segurança",
+                "Óculos de Segurança com Proteção UV"
               ]
             }
           },
@@ -291,8 +291,8 @@
             "conteudo": {
               "riscos": [],
               "epis": [
-                "Luvas descartáveis de nitrila",
-                "Respirador descartável PFF2"
+                "Luvas Descartáveis de Nitrila",
+                "Respirador PFF2"
               ]
             }
           }
@@ -302,7 +302,7 @@
   },
   "CaptDeck": {
     "nome": "Capt. Deck (Convés do Capitão)",
-    "imagem": "img/areas/captain_deck.png",
+    "imagem": "maps/captain_deck.png",
     "hotspots": [
       {
         "left": "45.0%",
@@ -361,12 +361,12 @@
                 }
               ],
               "epis": [
-                "Luvas descartáveis",
+                "Luvas Descartáveis de Nitrila",
                 "Máscara N95",
                 "Apoio de punho",
                 "Filtro para tela",
-                "Avental para produtos químicos",
-                "Botas de segurança de PVC",
+                "Avental para Produtos Químicos",
+                "Botas de Segurança de PVC",
                 "Respirador PFF2"
               ]
             }
@@ -404,10 +404,10 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Calçado antiderrapante",
+                "Capacete de Segurança com Jugular",
+                "Calçado de Segurança",
                 "Extintor portátil",
-                "Óculos de segurança"
+                "Óculos de Segurança"
               ]
             }
           }
@@ -470,12 +470,12 @@
                 }
               ],
               "epis": [
-                "Luvas descartáveis",
+                "Luvas Descartáveis de Nitrila",
                 "Máscara N95",
                 "Apoio de punho",
                 "Filtro para tela",
-                "Avental para produtos químicos",
-                "Botas de segurança de PVC",
+                "Avental para Produtos Químicos",
+                "Botas de Segurança de PVC",
                 "Respirador PFF2"
               ]
             }
@@ -513,10 +513,10 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Calçado antiderrapante",
+                "Capacete de Segurança com Jugular",
+                "Calçado de Segurança",
                 "Extintor portátil",
-                "Óculos de segurança"
+                "Óculos de Segurança"
               ]
             }
           }
@@ -579,12 +579,12 @@
                 }
               ],
               "epis": [
-                "Luvas descartáveis",
+                "Luvas Descartáveis de Nitrila",
                 "Máscara N95",
                 "Apoio de punho",
                 "Filtro para tela",
-                "Avental para produtos químicos",
-                "Botas de segurança de PVC",
+                "Avental para Produtos Químicos",
+                "Botas de Segurança de PVC",
                 "Respirador PFF2"
               ]
             }
@@ -622,10 +622,10 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Calçado antiderrapante",
+                "Capacete de Segurança com Jugular",
+                "Calçado de Segurança",
                 "Extintor portátil",
-                "Óculos de segurança"
+                "Óculos de Segurança"
               ]
             }
           }
@@ -686,15 +686,41 @@
                       "bloqueio": "Pausas, anteparos"
                     }
                   ]
+                },
+                {
+                  "grupo": "Acidentes (Azul)",
+                  "cor": "#2196F3",
+                  "itens": [
+                    {
+                      "aspecto": "Incêndio",
+                      "impacto": "Queimaduras",
+                      "bloqueio": "Check-list extintores"
+                    },
+                    {
+                      "aspecto": "Choque elétrico",
+                      "impacto": "Lesões",
+                      "bloqueio": "Verificar voltagem"
+                    },
+                    {
+                      "aspecto": "Queda de pessoas",
+                      "impacto": "Lesões",
+                      "bloqueio": "Pisos secos, corrimãos"
+                    },
+                    {
+                      "aspecto": "Iluminação inadequada",
+                      "impacto": "Desconforto visual",
+                      "bloqueio": "Adequar iluminamento"
+                    }
+                  ]
                 }
               ],
               "epis": [
-                "Luvas descartáveis",
+                "Luvas Descartáveis de Nitrila",
                 "Máscara N95",
                 "Apoio de punho",
                 "Filtro para tela",
-                "Avental para produtos químicos",
-                "Botas de segurança de PVC",
+                "Avental para Produtos Químicos",
+                "Botas de Segurança de PVC",
                 "Respirador PFF2"
               ]
             }
@@ -705,7 +731,7 @@
   },
   "BoatDeck": {
     "nome": "Boat Deck (Convés do Bote)",
-    "imagem": "img/areas/boat_deck.png",
+    "imagem": "maps/boat_deck.png",
     "hotspots": [
       {
         "left": "49.63%",
@@ -788,11 +814,11 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Protetor auricular",
-                "Luvas anti-impacto e vibração",
-                "Calçado de segurança antiderrapante",
-                "Colete refletivo de alta visibilidade"
+                "Capacete de Segurança com Jugular",
+                "Protetor Auricular (Concha)",
+                "Luvas Anti-impacto e Vibração",
+                "Calçado de Segurança",
+                "Colete Refletivo de Alta Visibilidade"
               ]
             }
           },
@@ -875,11 +901,11 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Protetor auricular",
-                "Luvas anti-impacto e vibração",
-                "Calçado de segurança antiderrapante",
-                "Colete refletivo de alta visibilidade"
+                "Capacete de Segurança com Jugular",
+                "Protetor Auricular (Concha)",
+                "Luvas Anti-impacto e Vibração",
+                "Calçado de Segurança",
+                "Colete Refletivo de Alta Visibilidade"
               ]
             }
           }
@@ -966,11 +992,11 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Protetor auricular",
-                "Luvas anti-impacto e vibração",
-                "Calçado de segurança antiderrapante",
-                "Colete refletivo de alta visibilidade"
+                "Capacete de Segurança com Jugular",
+                "Protetor Auricular (Concha)",
+                "Luvas Anti-impacto e Vibração",
+                "Calçado de Segurança",
+                "Colete Refletivo de Alta Visibilidade"
               ]
             }
           },
@@ -1053,11 +1079,11 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Protetor auricular",
-                "Luvas anti-impacto e vibração",
-                "Calçado de segurança antiderrapante",
-                "Colete refletivo de alta visibilidade"
+                "Capacete de Segurança com Jugular",
+                "Protetor Auricular (Concha)",
+                "Luvas Anti-impacto e Vibração",
+                "Calçado de Segurança",
+                "Colete Refletivo de Alta Visibilidade"
               ]
             }
           }
@@ -1144,11 +1170,11 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Protetor auricular",
-                "Luvas anti-impacto e vibração",
-                "Calçado de segurança antiderrapante",
-                "Colete refletivo de alta visibilidade"
+                "Capacete de Segurança com Jugular",
+                "Protetor Auricular (Concha)",
+                "Luvas Anti-impacto e Vibração",
+                "Calçado de Segurança",
+                "Colete Refletivo de Alta Visibilidade"
               ]
             }
           },
@@ -1231,11 +1257,11 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Protetor auricular",
-                "Luvas anti-impacto e vibração",
-                "Calçado de segurança antiderrapante",
-                "Colete refletivo de alta visibilidade"
+                "Capacete de Segurança com Jugular",
+                "Protetor Auricular (Concha)",
+                "Luvas Anti-impacto e Vibração",
+                "Calçado de Segurança",
+                "Colete Refletivo de Alta Visibilidade"
               ]
             }
           }
@@ -1322,11 +1348,11 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Óculos de segurança",
-                "Luvas anti-impacto e vibração",
-                "Calçado de segurança antiderrapante com biqueira de aço",
-                "Colete refletivo de alta visibilidade"
+                "Capacete de Segurança com Jugular",
+                "Óculos de Segurança",
+                "Luvas Anti-impacto e Vibração",
+                "Calçado de Segurança",
+                "Colete Refletivo de Alta Visibilidade"
               ]
             }
           },
@@ -1409,11 +1435,11 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Óculos de segurança",
-                "Luvas anti-impacto e vibração",
-                "Calçado de segurança antiderrapante com biqueira de aço",
-                "Colete refletivo de alta visibilidade"
+                "Capacete de Segurança com Jugular",
+                "Óculos de Segurança",
+                "Luvas Anti-impacto e Vibração",
+                "Calçado de Segurança",
+                "Colete Refletivo de Alta Visibilidade"
               ]
             }
           }
@@ -1500,11 +1526,11 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Óculos de segurança",
-                "Luvas anti-impacto e vibração",
-                "Calçado de segurança antiderrapante com biqueira de aço",
-                "Colete refletivo de alta visibilidade"
+                "Capacete de Segurança com Jugular",
+                "Óculos de Segurança",
+                "Luvas Anti-impacto e Vibração",
+                "Calçado de Segurança",
+                "Colete Refletivo de Alta Visibilidade"
               ]
             }
           },
@@ -1587,11 +1613,11 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Óculos de segurança",
-                "Luvas anti-impacto e vibração",
-                "Calçado de segurança antiderrapante com biqueira de aço",
-                "Colete refletivo de alta visibilidade"
+                "Capacete de Segurança com Jugular",
+                "Óculos de Segurança",
+                "Luvas Anti-impacto e Vibração",
+                "Calçado de Segurança",
+                "Colete Refletivo de Alta Visibilidade"
               ]
             }
           }
@@ -1601,7 +1627,7 @@
   },
   "ShelterDeck": {
     "nome": "Shelter Deck (Convés Abrigo)",
-    "imagem": "img/areas/shelter_deck.png",
+    "imagem": "maps/shelter_deck.png",
     "hotspots": [
       {
         "left": "40.70%",
@@ -1692,12 +1718,12 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Protetor auricular",
-                "Óculos de proteção",
-                "Calçado antiderrapante",
-                "Luvas de proteção",
-                "Capa/Avental impermeável"
+                "Capacete de Segurança com Jugular",
+                "Protetor Auricular (Concha)",
+                "Óculos de Segurança",
+                "Calçado de Segurança",
+                "Luvas de Proteção Química",
+                "Avental Impermeável"
               ]
             }
           }
@@ -1789,12 +1815,12 @@
                 }
               ],
               "epis": [
-                "Touca descartável de cozinha",
-                "Avental de preparação de comida",
-                "Luva de proteção contra alta temperatura",
-                "Mangotes térmicos",
-                "Luva de malha de aço",
-                "Calçado antiderrapante"
+                "Touca Descartável de Cozinha",
+                "Avental de Preparação de Comida",
+                "Luva de Proteção contra Alta Temperatura",
+                "Mangotes Térmicos",
+                "Luva de Malha de Aço",
+                "Calçado de Segurança"
               ]
             }
           },
@@ -1804,12 +1830,12 @@
             "conteudo": {
               "riscos": [],
               "epis": [
-                "Touca descartável de cozinha",
-                "Avental de preparação de comida",
-                "Luva de proteção contra alta temperatura",
-                "Mangotes térmicos",
-                "Luva de malha de aço",
-                "Calçado antiderrapante"
+                "Touca Descartável de Cozinha",
+                "Avental de Preparação de Comida",
+                "Luva de Proteção contra Alta Temperatura",
+                "Mangotes Térmicos",
+                "Luva de Malha de Aço",
+                "Calçado de Segurança"
               ]
             }
           },
@@ -1824,12 +1850,12 @@
             "conteudo": {
               "riscos": [],
               "epis": [
-                "Touca descartável de cozinha",
-                "Avental de preparação de comida",
-                "Luva de proteção contra alta temperatura",
-                "Mangotes térmicos",
-                "Luva de malha de aço",
-                "Calçado antiderrapante"
+                "Touca Descartável de Cozinha",
+                "Avental de Preparação de Comida",
+                "Luva de Proteção contra Alta Temperatura",
+                "Mangotes Térmicos",
+                "Luva de Malha de Aço",
+                "Calçado de Segurança"
               ]
             }
           }
@@ -1924,11 +1950,11 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Óculos de segurança",
-                "Luvas anti-impacto e vibração",
-                "Calçado de segurança antiderrapante com biqueira de aço",
-                "Colete refletivo de alta visibilidade"
+                "Capacete de Segurança com Jugular",
+                "Óculos de Segurança",
+                "Luvas Anti-impacto e Vibração",
+                "Calçado de Segurança",
+                "Colete Refletivo de Alta Visibilidade"
               ]
             }
           },
@@ -1938,11 +1964,11 @@
             "conteudo": {
               "riscos": [],
               "epis": [
-                "Capacete com jugular",
-                "Óculos de segurança",
-                "Luvas anti-impacto e vibração",
-                "Calçado de segurança antiderrapante com biqueira de aço",
-                "Colete refletivo de alta visibilidade"
+                "Capacete de Segurança com Jugular",
+                "Óculos de Segurança",
+                "Luvas Anti-impacto e Vibração",
+                "Calçado de Segurança",
+                "Colete Refletivo de Alta Visibilidade"
               ]
             }
           }
@@ -1952,7 +1978,7 @@
   },
   "MainDeck": {
     "nome": "Main Deck (Convés Principal)",
-    "imagem": "img/areas/main_deck.png",
+    "imagem": "maps/main_deck.png",
     "hotspots": [
       {
         "left": "32.31%",
@@ -2075,12 +2101,12 @@
                 }
               ],
               "epis": [
-                "Macacão de brim",
-                "Protetor auricular concha",
-                "Óculos de proteção",
-                "Calçado antiderrapante",
-                "Luvas de vaqueta",
-                "Respirador com filtro para gases e vapores"
+                "Macacão de Brim",
+                "Protetor Auricular (Concha)",
+                "Óculos de Segurança",
+                "Calçado de Segurança",
+                "Luvas de Vaqueta",
+                "Respirador Semi-facial com Filtro para Gases e Vapores Orgânicos"
               ]
             }
           }
@@ -2206,11 +2232,11 @@
                 }
               ],
               "epis": [
-                "Capacete de segurança com balaclava dielétrica",
-                "Protetor facial contra arco elétrico",
-                "Óculos de proteção",
-                "Luva de borracha isolante",
-                "Calçado de segurança",
+                "Capacete de Segurança com Balaclava Dielétrica",
+                "Protetor Facial contra Arco Elétrico",
+                "Óculos de Segurança",
+                "Luvas de Borracha Isolante",
+                "Calçado de Segurança",
                 "Macacão Risco 3 (Eletricistas)"
               ]
             }
@@ -2327,11 +2353,11 @@
                 }
               ],
               "epis": [
-                "Capacete de segurança com balaclava dielétrica",
-                "Protetor facial contra arco elétrico",
-                "Óculos de proteção",
-                "Luva de borracha isolante",
-                "Calçado de segurança",
+                "Capacete de Segurança com Balaclava Dielétrica",
+                "Protetor Facial contra Arco Elétrico",
+                "Óculos de Segurança",
+                "Luvas de Borracha Isolante",
+                "Calçado de Segurança",
                 "Macacão Risco 3 (Eletricistas)"
               ]
             }
@@ -2458,10 +2484,10 @@
                 }
               ],
               "epis": [
-                "Avental impermeável",
-                "Luvas de proteção química",
-                "Botas de segurança de PVC",
-                "Óculos de proteção",
+                "Avental Impermeável",
+                "Luvas de Proteção Química",
+                "Botas de Segurança de PVC",
+                "Óculos de Segurança",
                 "Respirador PFF2"
               ]
             }
@@ -2582,10 +2608,10 @@
                 }
               ],
               "epis": [
-                "Avental impermeável",
-                "Luvas de proteção química",
-                "Botas de segurança de PVC",
-                "Óculos de proteção",
+                "Avental Impermeável",
+                "Luvas de Proteção Química",
+                "Botas de Segurança de PVC",
+                "Óculos de Segurança",
                 "Respirador PFF2"
               ]
             }
@@ -2711,7 +2737,7 @@
                   ]
                 }
               ],
-              "epis": ["Calçado antiderrapante", "Óculos de proteção"]
+              "epis": ["Calçado de Segurança", "Óculos de Segurança"]
             }
           },
           {
@@ -2825,7 +2851,7 @@
                   ]
                 }
               ],
-              "epis": ["Calçado antiderrapante", "Óculos de proteção"]
+              "epis": ["Calçado de Segurança", "Óculos de Segurança"]
             }
           }
         ]
@@ -2950,7 +2976,7 @@
                   ]
                 }
               ],
-              "epis": ["Calçado antiderrapante", "Óculos de proteção"]
+              "epis": ["Calçado de Segurança", "Óculos de Segurança"]
             }
           }
         ]
@@ -3076,12 +3102,12 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Protetor auricular",
-                "Óculos de segurança ampla visão",
-                "Calçado antiderrapante",
-                "Luvas de raspa ou vaqueta",
-                "Mangotes de raspa"
+                "Capacete de Segurança com Jugular",
+                "Protetor Auricular (Concha)",
+                "Óculos Ampla Visão",
+                "Calçado de Segurança",
+                "Luvas de Raspa com Cano Longo",
+                "Mangotes Térmicos"
               ]
             }
           }
@@ -3210,11 +3236,11 @@
                 }
               ],
               "epis": [
-                "Óculos de segurança ampla visão",
-                "Proteção facial contra partículas projetadas",
-                "Luvas de raspa ou vaqueta",
-                "Mangotes de raspa",
-                "Calçado antiderrapante"
+                "Óculos Ampla Visão",
+                "Protetor Facial contra Arco Elétrico",
+                "Luvas de Raspa com Cano Longo",
+                "Mangotes Térmicos",
+                "Calçado de Segurança"
               ]
             }
           }
@@ -3340,10 +3366,10 @@
                 }
               ],
               "epis": [
-                "Macacão com capuz Tyvex descartável",
-                "Luvas para produtos químicos",
-                "Respirador semi-facial com filtro contra gases e vapores orgânicos",
-                "Óculos ampla visão"
+                "Macacão com Capuz Tyvex Descartável",
+                "Luvas de Proteção Química",
+                "Respirador Semi-facial com Filtro para Gases e Vapores Orgânicos",
+                "Óculos Ampla Visão"
               ]
             }
           },
@@ -3463,10 +3489,10 @@
                 }
               ],
               "epis": [
-                "Macacão com capuz Tyvex descartável",
-                "Luvas para produtos químicos",
-                "Respirador semi-facial com filtro contra gases e vapores orgânicos",
-                "Óculos ampla visão"
+                "Macacão com Capuz Tyvex Descartável",
+                "Luvas de Proteção Química",
+                "Respirador Semi-facial com Filtro para Gases e Vapores Orgânicos",
+                "Óculos Ampla Visão"
               ]
             }
           }
@@ -3592,10 +3618,10 @@
                 }
               ],
               "epis": [
-                "Macacão com capuz Tyvex descartável",
-                "Luvas para produtos químicos",
-                "Respirador semi-facial com filtro contra gases e vapores orgânicos",
-                "Óculos ampla visão"
+                "Macacão com Capuz Tyvex Descartável",
+                "Luvas de Proteção Química",
+                "Respirador Semi-facial com Filtro para Gases e Vapores Orgânicos",
+                "Óculos Ampla Visão"
               ]
             }
           },
@@ -3715,10 +3741,10 @@
                 }
               ],
               "epis": [
-                "Macacão com capuz Tyvex descartável",
-                "Luvas para produtos químicos",
-                "Respirador semi-facial com filtro contra gases e vapores orgânicos",
-                "Óculos ampla visão"
+                "Macacão com Capuz Tyvex Descartável",
+                "Luvas de Proteção Química",
+                "Respirador Semi-facial com Filtro para Gases e Vapores Orgânicos",
+                "Óculos Ampla Visão"
               ]
             }
           }
@@ -3728,7 +3754,7 @@
   },
   "TweenDeck": {
     "nome": "Tween Deck (Convés Intermediário)",
-    "imagem": "img/areas/tween_deck.png",
+    "imagem": "maps/tween_deck.png",
     "hotspots": [
       {
         "left": "48.90%",
@@ -3853,17 +3879,17 @@
                 }
               ],
               "epis": [
-                "Macacão de algodão",
-                "Protetor auditivo tipo concha",
-                "Luvas de vaqueta",
-                "Luvas de proteção química (Maxidry)",
-                "Calçado antiderrapante com solado resistente a óleo",
-                "Máscara de solda com filtro",
-                "Avental de couro de raspa",
-                "Blusão e calça contra agentes abrasivos",
-                "Luvas de raspa com cano longo",
-                "Perneiras de couro de raspa",
-                "Respirador com filtro para gases e vapores"
+                "Macacão de Algodão",
+                "Protetor Auricular (Concha)",
+                "Luvas de Vaqueta",
+                "Luvas de Proteção Química",
+                "Calçado de Segurança",
+                "Máscara de Solda com Filtro",
+                "Avental de Couro de Raspa",
+                "Blusão e Calça contra Agentes Abrasivos",
+                "Luvas de Raspa com Cano Longo",
+                "Perneiras de Couro de Raspa",
+                "Respirador Semi-facial com Filtro para Gases e Vapores Orgânicos"
               ]
             }
           }
@@ -3990,11 +4016,11 @@
                 }
               ],
               "epis": [
-                "Macacão de algodão",
-                "Protetor auditivo tipo concha",
-                "Luvas de vaqueta",
-                "Luvas de proteção química (Maxidry)",
-                "Calçado antiderrapante com solado resistente a óleo"
+                "Macacão de Algodão",
+                "Protetor Auricular (Concha)",
+                "Luvas de Vaqueta",
+                "Luvas de Proteção Química",
+                "Calçado de Segurança"
               ]
             }
           }
@@ -4122,11 +4148,11 @@
                 }
               ],
               "epis": [
-                "Macacão de algodão",
-                "Protetor auditivo tipo concha",
-                "Luvas de vaqueta",
-                "Luvas de proteção química (Maxidry)",
-                "Calçado antiderrapante com solado resistente a óleo"
+                "Macacão de Algodão",
+                "Protetor Auricular (Concha)",
+                "Luvas de Vaqueta",
+                "Luvas de Proteção Química",
+                "Calçado de Segurança"
               ]
             }
           }
@@ -4254,11 +4280,11 @@
                 }
               ],
               "epis": [
-                "Macacão de algodão",
-                "Protetor auditivo tipo concha",
-                "Luvas de vaqueta",
-                "Luvas de proteção química (Maxidry)",
-                "Calçado antiderrapante com solado resistente a óleo"
+                "Macacão de Algodão",
+                "Protetor Auricular (Concha)",
+                "Luvas de Vaqueta",
+                "Luvas de Proteção Química",
+                "Calçado de Segurança"
               ]
             }
           }
@@ -4386,11 +4412,11 @@
                 }
               ],
               "epis": [
-                "Macacão de algodão",
-                "Protetor auditivo tipo concha",
-                "Luvas de vaqueta",
-                "Luvas de proteção química (Maxidry)",
-                "Calçado antiderrapante com solado resistente a óleo"
+                "Macacão de Algodão",
+                "Protetor Auricular (Concha)",
+                "Luvas de Vaqueta",
+                "Luvas de Proteção Química",
+                "Calçado de Segurança"
               ]
             }
           }
@@ -4400,7 +4426,7 @@
   },
   "TankTop": {
     "nome": "Tank Top (Praça de Máquinas)",
-    "imagem": "img/areas/tank_top.png",
+    "imagem": "maps/tank_top.png",
     "hotspots": [
       {
         "left": "47.68%",
@@ -4503,14 +4529,14 @@
                 }
               ],
               "epis": [
-                "Macacão de segurança com faixas refletivas",
-                "Protetor auricular de inserção",
-                "Abafador tipo concha (dupla proteção)",
-                "Luvas de proteção contra alta temperatura",
-                "Calçado de segurança antiderrapante",
-                "Avental impermeável",
-                "Luva Longatex ou Nitrisilver de cano longo",
-                "Botas de segurança de PVC cano longo"
+                "Macacão de Segurança com Faixas Refletivas",
+                "Protetor Auricular de Inserção",
+                "Abafador Tipo Concha (Dupla Proteção)",
+                "Luva de Proteção contra Alta Temperatura",
+                "Calçado de Segurança",
+                "Avental Impermeável",
+                "Luva Longatex ou Nitrisilver de Cano Longo",
+                "Botas de Segurança de PVC"
               ]
             }
           }
@@ -4617,14 +4643,14 @@
                 }
               ],
               "epis": [
-                "Macacão de segurança com faixas refletivas",
-                "Protetor auricular de inserção",
-                "Abafador tipo concha (dupla proteção)",
-                "Luvas de proteção contra alta temperatura",
-                "Calçado de segurança antiderrapante",
-                "Avental impermeável",
-                "Luva Longatex ou Nitrisilver de cano longo",
-                "Botas de segurança de PVC cano longo"
+                "Macacão de Segurança com Faixas Refletivas",
+                "Protetor Auricular de Inserção",
+                "Abafador Tipo Concha (Dupla Proteção)",
+                "Luva de Proteção contra Alta Temperatura",
+                "Calçado de Segurança",
+                "Avental Impermeável",
+                "Luva Longatex ou Nitrisilver de Cano Longo",
+                "Botas de Segurança de PVC"
               ]
             }
           }
@@ -4634,7 +4660,7 @@
   },
   "ForecastleDeck": {
     "nome": "Forecastle Deck (Castelo de Proa)",
-    "imagem": "img/areas/forecastle_deck.png",
+    "imagem": "maps/forecastle_deck.png",
     "hotspots": [
       {
         "left": "46.40%",
@@ -4743,13 +4769,13 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Protetor auricular",
-                "Óculos de proteção",
-                "Calçado antiderrapante",
-                "Luvas de proteção química",
-                "Máscara filtrante",
-                "Colete salva-vidas autoinflável"
+                "Capacete de Segurança com Jugular",
+                "Protetor Auricular (Concha)",
+                "Óculos de Segurança",
+                "Calçado de Segurança",
+                "Luvas de Proteção Química",
+                "Máscara Filtrante",
+                "Colete Salva-vidas Auto-inflável"
               ]
             }
           },
@@ -4858,13 +4884,13 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Protetor auricular",
-                "Óculos de proteção",
-                "Calçado antiderrapante",
-                "Luvas de proteção química",
-                "Máscara filtrante",
-                "Colete salva-vidas autoinflável"
+                "Capacete de Segurança com Jugular",
+                "Protetor Auricular (Concha)",
+                "Óculos de Segurança",
+                "Calçado de Segurança",
+                "Luvas de Proteção Química",
+                "Máscara Filtrante",
+                "Colete Salva-vidas Auto-inflável"
               ]
             }
           }
@@ -4977,12 +5003,12 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Protetor auricular",
-                "Óculos de proteção",
-                "Calçado antiderrapante",
-                "Luvas de proteção química",
-                "Máscara filtrante"
+                "Capacete de Segurança com Jugular",
+                "Protetor Auricular (Concha)",
+                "Óculos de Segurança",
+                "Calçado de Segurança",
+                "Luvas de Proteção Química",
+                "Máscara Filtrante"
               ]
             }
           },
@@ -5091,12 +5117,12 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Protetor auricular",
-                "Óculos de proteção",
-                "Calçado antiderrapante",
-                "Luvas de proteção química",
-                "Máscara filtrante"
+                "Capacete de Segurança com Jugular",
+                "Protetor Auricular (Concha)",
+                "Óculos de Segurança",
+                "Calçado de Segurança",
+                "Luvas de Proteção Química",
+                "Máscara Filtrante"
               ]
             }
           }
@@ -5209,12 +5235,12 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Protetor auricular",
-                "Óculos de proteção",
-                "Calçado antiderrapante",
-                "Luvas de proteção química",
-                "Máscara filtrante"
+                "Capacete de Segurança com Jugular",
+                "Protetor Auricular (Concha)",
+                "Óculos de Segurança",
+                "Calçado de Segurança",
+                "Luvas de Proteção Química",
+                "Máscara Filtrante"
               ]
             }
           },
@@ -5323,12 +5349,12 @@
                 }
               ],
               "epis": [
-                "Capacete com jugular",
-                "Protetor auricular",
-                "Óculos de proteção",
-                "Calçado antiderrapante",
-                "Luvas de proteção química",
-                "Máscara filtrante"
+                "Capacete de Segurança com Jugular",
+                "Protetor Auricular (Concha)",
+                "Óculos de Segurança",
+                "Calçado de Segurança",
+                "Luvas de Proteção Química",
+                "Máscara Filtrante"
               ]
             }
           }
@@ -5444,10 +5470,10 @@
                 }
               ],
               "epis": [
-                "Avental impermeável",
-                "Luvas de proteção química",
-                "Botas de segurança de PVC",
-                "Óculos de proteção",
+                "Avental Impermeável",
+                "Luvas de Proteção Química",
+                "Botas de Segurança de PVC",
+                "Óculos de Segurança",
                 "Respirador PFF2"
               ]
             }
@@ -5558,10 +5584,10 @@
                 }
               ],
               "epis": [
-                "Avental impermeável",
-                "Luvas de proteção química",
-                "Botas de segurança de PVC",
-                "Óculos de proteção",
+                "Avental Impermeável",
+                "Luvas de Proteção Química",
+                "Botas de Segurança de PVC",
+                "Óculos de Segurança",
                 "Respirador PFF2"
               ]
             }
@@ -5675,11 +5701,11 @@
                 }
               ],
               "epis": [
-                "Avental para produtos químicos",
-                "Luvas de nitrila",
+                "Avental para Produtos Químicos",
+                "Luvas de Nitrila",
                 "Máscara N95",
-                "Óculos de proteção",
-                "Calçado antiderrapante"
+                "Óculos de Segurança",
+                "Calçado de Segurança"
               ]
             }
           },
@@ -5789,11 +5815,11 @@
                 }
               ],
               "epis": [
-                "Avental para produtos químicos",
-                "Luvas de nitrila",
+                "Avental para Produtos Químicos",
+                "Luvas de Nitrila",
                 "Máscara N95",
-                "Óculos de proteção",
-                "Calçado antiderrapante"
+                "Óculos de Segurança",
+                "Calçado de Segurança"
               ]
             }
           }

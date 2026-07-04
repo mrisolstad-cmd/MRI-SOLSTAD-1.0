@@ -1,235 +1,347 @@
 // ==================== ESTADO GLOBAL ====================
-let areasEPIs = {}; // Dados das áreas (obrigatórios/condicionais)
-let detalhesEPIs = {}; // Detalhes completos de cada EPI
-let areasUnicas = []; // Nomes das áreas (ordenados)
-let todosEpis = []; // Lista alfabética de todos os EPIs (chaves do detalhesEPIs)
+let detalhesEPIs = {};
+let decksData = {};
+let todosEpis = [];
+let embarcacaoAtual = null;
+let areaAtiva = "all";
+let epiAtivo = null;
 
-// Estados de filtro
-let areaAtiva = "all"; // Nome da área ou "all"
-let epiAtivo = null; // Nome do EPI selecionado ou null
-
-// ==================== CARREGAMENTO DOS DADOS ====================
-async function carregarDadosEPI() {
-  try {
-    const response = await fetch("data/epiData.json");
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const data = await response.json();
-    areasEPIs = data.areasEPIs;
-    detalhesEPIs = data.detalhesEPIs;
-
-    // Extrai áreas únicas ordenadas
-    areasUnicas = Object.keys(areasEPIs)
-      .map((key) => areasEPIs[key].nome)
-      .sort();
-
-    // Extrai todos os EPIs únicos a partir das chaves do detalhesEPIs (já normalizados)
-    todosEpis = Object.keys(detalhesEPIs).sort((a, b) => a.localeCompare(b));
-
-    inicializarPaginaEPI();
-  } catch (erro) {
-    console.error("Erro ao carregar epiData.json:", erro);
-    const container = document.getElementById("areas-container");
-    if (container) {
-      container.innerHTML =
-        '<div style="text-align:center;color:red;"><i class="fas fa-exclamation-triangle"></i> Falha ao carregar os dados de EPIs. Verifique o console ou contate o administrador.</div>';
-    }
+// ==================== PLACEHOLDERS ====================
+function mostrarPlaceholders() {
+  const container = document.getElementById("areas-container");
+  if (!container) return;
+  container.innerHTML = "";
+  for (let i = 0; i < 3; i++) {
+    const areaSkeleton = document.createElement("div");
+    areaSkeleton.className = "area-card-skeleton";
+    areaSkeleton.innerHTML = `
+      <div class="area-header-skeleton">
+        <div class="skeleton-title"></div>
+        <div class="skeleton-stats">
+          <span class="skeleton-stat"></span>
+          <span class="skeleton-stat"></span>
+        </div>
+      </div>
+      <div class="epi-list-skeleton">
+        ${Array(6).fill('<div class="epi-card-skeleton"></div>').join('')}
+      </div>
+    `;
+    container.appendChild(areaSkeleton);
   }
 }
 
 // ==================== INICIALIZAÇÃO ====================
+document.addEventListener("DOMContentLoaded", function () {
+  // 1. Verifica sessão – se não houver, exibe o modal e interrompe
+  if (!verificarSessao()) {
+    return;
+  }
+
+  // 2. Se chegou aqui, está autenticado → carrega dados
+  embarcacaoAtual = obterEmbarcacaoAtiva();
+  carregarDados(embarcacaoAtual);
+});
+
+// ==================== CARREGAMENTO DOS DADOS ====================
+async function carregarDados(embarcacao) {
+  mostrarPlaceholders();
+
+  try {
+    // Carrega epiData.json
+    const epiResponse = await fetch("data/epiData.json");
+    if (!epiResponse.ok) throw new Error(`HTTP ${epiResponse.status} - epiData`);
+    const epiData = await epiResponse.json();
+    detalhesEPIs = epiData.detalhesEPIs || {};
+    todosEpis = Object.keys(detalhesEPIs).sort((a, b) => a.localeCompare(b));
+
+    // Carrega decksData.json da embarcação
+    const decksResponse = await fetch(`data/barcos/${embarcacao}/decksData.json`);
+    if (!decksResponse.ok) throw new Error(`HTTP ${decksResponse.status} - decksData`);
+    decksData = await decksResponse.json();
+
+    // Exibe o conteúdo principal
+    document.getElementById("conteudo-principal").style.display = "block";
+
+    // Carrega o nome da embarcação e atualiza o badge
+    carregarNomeEmbarcacao(embarcacao);
+
+    // Inicializa a página
+    inicializarPaginaEPI();
+
+  } catch (erro) {
+    console.error("Erro ao carregar dados:", erro);
+    document.getElementById("areas-container").innerHTML = `
+      <div style="text-align:center;color:red;padding:2rem;">
+        <i class="fas fa-exclamation-triangle"></i> Falha ao carregar os dados. Verifique o console.
+        <br><small>Embarcação: ${embarcacao}</small>
+      </div>
+    `;
+    // Se falhar, volta para o login (limpa sessão)
+    sessionStorage.removeItem("barcoAtual");
+    window.location.reload();
+  }
+}
+
+// ==================== EXIBIR NOME DA EMBARCAÇÃO NO BADGE ====================
+async function carregarNomeEmbarcacao(boatId) {
+  try {
+    const data = await carregarJSON("data/barcos/barcos.json");
+    const barcos = data.barcos || [];
+    const barco = barcos.find(b => b.id === boatId);
+    const nome = barco ? barco.nome : boatId;
+    document.getElementById("nomeEmbarcacao").textContent = nome;
+  } catch (err) {
+    console.warn("Não foi possível carregar o nome:", err);
+    document.getElementById("nomeEmbarcacao").textContent = boatId;
+  }
+}
+
+// ==================== INICIALIZAÇÃO DA PÁGINA ====================
 function inicializarPaginaEPI() {
   gerarOpcoesFiltroArea();
   gerarOpcoesFiltroEpi();
   renderizarAreas();
   configurarDrawers();
   configurarClearFilter();
-  window.onclick = (event) => {
+
+  window.onclick = function(event) {
     const modal = document.getElementById("modal");
-    if (event.target === modal) fecharModal();
+    if (event.target === modal) {
+      fecharModal();
+    }
   };
-  console.log("✅ EPIs carregados - Filtro por Área e por EPI implementado");
+
+  console.log(`✅ EPIs carregados para a embarcação: ${embarcacaoAtual}`);
 }
 
-// ==================== FILTRO POR ÁREA (drawer) ====================
+// ==================== FILTRO POR ÁREA ====================
 function gerarOpcoesFiltroArea() {
   const container = document.getElementById("filterOptionsList");
   if (!container) return;
 
+  const areaNames = Object.values(decksData).map(area => area.nome).sort();
+
   let html = `<div class="filter-option active" data-area="all"><i class="fas fa-globe"></i> Todas as Áreas</div>`;
-  areasUnicas.forEach((area) => {
-    html += `<div class="filter-option" data-area="${area.replace(/"/g, "&quot;")}"><i class="fas fa-map-marker-alt"></i> ${area}</div>`;
+  areaNames.forEach(area => {
+    html += `<div class="filter-option" data-area="${area.replace(/"/g, '&quot;')}"><i class="fas fa-map-marker-alt"></i> ${area}</div>`;
   });
   container.innerHTML = html;
 
-  document
-    .querySelectorAll("#filterOptionsList .filter-option")
-    .forEach((opt) => {
-      opt.addEventListener("click", () => {
-        const areaValue = opt.getAttribute("data-area");
-        // Ao selecionar área, desativa filtro por EPI
-        epiAtivo = null;
-        areaAtiva = areaValue;
-        atualizarUIposFiltro();
-        renderizarAreas();
-        fecharDrawers();
-      });
+  document.querySelectorAll("#filterOptionsList .filter-option").forEach(opt => {
+    opt.addEventListener("click", () => {
+      const areaValue = opt.getAttribute("data-area");
+      document.querySelectorAll("#filterOptionsList .filter-option").forEach(el => el.classList.remove("active"));
+      if (areaValue !== "all") opt.classList.add("active");
+
+      epiAtivo = null;
+      areaAtiva = areaValue;
+      atualizarUIposFiltro();
+      renderizarAreas();
+      fecharDrawers();
     });
+  });
 }
 
-// ==================== FILTRO POR EPI (drawer) ====================
+// ==================== FILTRO POR EPI ====================
 function gerarOpcoesFiltroEpi() {
   const container = document.getElementById("filterEpiOptionsList");
   if (!container) return;
 
-  let html = `<div class="filter-option" data-epi="all"><i class="fas fa-globe"></i> Todos os EPIs (mostrar todas áreas)</div>`;
-  todosEpis.forEach((epi) => {
-    html += `<div class="filter-option" data-epi="${epi.replace(/"/g, "&quot;")}"><i class="fas fa-hard-hat"></i> ${epi}</div>`;
+  let html = `<div class="filter-option active" data-epi="all"><i class="fas fa-globe"></i> Todos os EPIs</div>`;
+  todosEpis.forEach(epi => {
+    html += `<div class="filter-option" data-epi="${epi.replace(/"/g, '&quot;')}"><i class="fas fa-hard-hat"></i> ${epi}</div>`;
   });
   container.innerHTML = html;
 
-  document
-    .querySelectorAll("#filterEpiOptionsList .filter-option")
-    .forEach((opt) => {
-      opt.addEventListener("click", () => {
-        const epiValue = opt.getAttribute("data-epi");
-        if (epiValue === "all") {
-          // Limpar filtro de EPI
-          epiAtivo = null;
-          areaAtiva = "all";
-        } else {
-          // Ativar filtro por EPI
-          epiAtivo = epiValue;
-          areaAtiva = "all"; // Reseta filtro de área
-        }
-        atualizarUIposFiltro();
-        renderizarAreas();
-        fecharDrawers();
-      });
+  document.querySelectorAll("#filterEpiOptionsList .filter-option").forEach(opt => {
+    opt.addEventListener("click", () => {
+      const epiValue = opt.getAttribute("data-epi");
+      document.querySelectorAll("#filterEpiOptionsList .filter-option").forEach(el => el.classList.remove("active"));
+
+      if (epiValue === "all") {
+        epiAtivo = null;
+        areaAtiva = "all";
+      } else {
+        opt.classList.add("active");
+        epiAtivo = epiValue;
+        areaAtiva = "all";
+      }
+
+      atualizarUIposFiltro();
+      renderizarAreas();
+      fecharDrawers();
     });
+  });
 }
 
-// ==================== FUNÇÃO PRINCIPAL DE RENDERIZAÇÃO ====================
+// ==================== RENDERIZAÇÃO DAS ÁREAS ====================
 function renderizarAreas() {
   const container = document.getElementById("areas-container");
   if (!container) return;
 
-  // Determina quais áreas devem ser exibidas
   let areasParaMostrar = [];
 
   if (epiAtivo !== null) {
-    // FILTRO POR EPI: exibir apenas áreas que contêm este EPI (obrigatório ou condicional)
-    const keysComEpi = [];
-    for (let key in areasEPIs) {
-      const area = areasEPIs[key];
-      const contem =
-        area.obrigatorios.includes(epiAtivo) ||
-        area.condicionais.includes(epiAtivo);
-      if (contem) keysComEpi.push(key);
+    for (const [deckKey, deck] of Object.entries(decksData)) {
+      let contem = false;
+      if (deck.hotspots) {
+        for (const hotspot of deck.hotspots) {
+          if (hotspot.circles) {
+            for (const circle of hotspot.circles) {
+              if (circle.conteudo?.epis) {
+                if (circle.conteudo.epis.some(e => e.toLowerCase() === epiAtivo.toLowerCase())) {
+                  contem = true;
+                  break;
+                }
+              }
+            }
+          }
+          if (contem) break;
+        }
+      }
+      if (contem) areasParaMostrar.push({ key: deckKey, nome: deck.nome, dados: deck });
     }
-    areasParaMostrar = keysComEpi;
   } else if (areaAtiva !== "all") {
-    // FILTRO POR ÁREA específica
-    const areaKey = Object.keys(areasEPIs).find(
-      (key) => areasEPIs[key].nome === areaAtiva,
-    );
-    if (areaKey) areasParaMostrar = [areaKey];
-    else areasParaMostrar = [];
+    const deckKey = Object.keys(decksData).find(key => decksData[key].nome === areaAtiva);
+    if (deckKey) {
+      areasParaMostrar.push({ key: deckKey, nome: decksData[deckKey].nome, dados: decksData[deckKey] });
+    }
   } else {
-    // SEM FILTRO: todas as áreas (primeiro a chave "todas" se existir, depois as demais)
-    const todasKey = "todas";
-    const outrasKeys = Object.keys(areasEPIs).filter((key) => key !== todasKey);
-    areasParaMostrar = [todasKey, ...outrasKeys];
+    for (const [key, deck] of Object.entries(decksData)) {
+      areasParaMostrar.push({ key, nome: deck.nome, dados: deck });
+    }
   }
 
-  // Gera HTML dos cards
-  let html = "";
-  for (let key of areasParaMostrar) {
-    const area = areasEPIs[key];
-    if (!area) continue;
-    const obrigCount = area.obrigatorios.length;
-    const condCount = area.condicionais.length;
+  if (areasParaMostrar.length === 0) {
+    container.innerHTML = `<div class="aviso" style="text-align:center;"><i class="fas fa-info-circle"></i> Nenhuma área encontrada com o filtro selecionado.</div>`;
+    return;
+  }
 
+  let html = "";
+  let areaIndex = 0;
+
+  for (const area of areasParaMostrar) {
+    const deck = area.dados;
+    const episSet = new Set();
+    if (deck.hotspots) {
+      for (const hotspot of deck.hotspots) {
+        if (hotspot.circles) {
+          for (const circle of hotspot.circles) {
+            if (circle.conteudo?.epis) {
+              circle.conteudo.epis.forEach(epi => episSet.add(epi));
+            }
+          }
+        }
+      }
+    }
+    const episList = Array.from(episSet);
+    const obrigatorios = [];
+    const condicionais = [];
+    for (const epi of episList) {
+      const detalhe = detalhesEPIs[epi];
+      if (detalhe && detalhe.tipo === "obrigatorio") {
+        obrigatorios.push(epi);
+      } else {
+        condicionais.push(epi);
+      }
+    }
+
+    const delayArea = areaIndex * 0.05;
     html += `
-      <div class="area-card">
+      <div class="area-card" style="animation-delay: ${delayArea}s;">
         <div class="area-header">
           <div class="area-title">${area.nome}</div>
           <div class="area-stats">
-            <span class="obrigatorio-badge">${obrigCount} obrigatório(s)</span> • 
-            <span class="condicional-badge">${condCount} condicional(is)</span>
+            <span class="stat-item"><i class="fas fa-circle stat-icon" style="color:#e30613;"></i> <span class="stat-count">${obrigatorios.length}</span> Obrigatórios</span>
+            <span class="stat-item"><i class="fas fa-circle stat-icon" style="color:#ff8c00;"></i> <span class="stat-count">${condicionais.length}</span> Condicionais</span>
           </div>
         </div>
         <div class="epi-list">
     `;
 
-    // Obrigatórios
-    area.obrigatorios.forEach((epi) => {
-      html += `<div class="epi-item obrigatorio" onclick="abrirModal('${escapeAspas(epi)}', '${escapeAspas(area.nome)}')" style="cursor: pointer;">
-        <i class="fas fa-check-circle"></i> ${epi}
+    let epiIndex = 0;
+    obrigatorios.forEach(epi => {
+      const delayEpi = delayArea + epiIndex * 0.02;
+      html += `<div class="epi-card obrigatorio" style="animation-delay: ${delayEpi}s;" onclick="abrirModal('${escapeAspas(epi)}')">
+        <i class="fas fa-check-circle"></i>
+        <div class="epi-nome">${epi}</div>
+        <span class="epi-tipo obrigatorio">Obrigatório</span>
       </div>`;
+      epiIndex++;
     });
 
-    // Condicionais
-    area.condicionais.forEach((epi) => {
-      html += `<div class="epi-item condicional" onclick="abrirModal('${escapeAspas(epi)}', '${escapeAspas(area.nome)}')" style="cursor: pointer;">
-        <i class="fas fa-exclamation-triangle"></i> ${epi}
+    condicionais.forEach(epi => {
+      const delayEpi = delayArea + epiIndex * 0.02;
+      html += `<div class="epi-card condicional" style="animation-delay: ${delayEpi}s;" onclick="abrirModal('${escapeAspas(epi)}')">
+        <i class="fas fa-exclamation-triangle"></i>
+        <div class="epi-nome">${epi}</div>
+        <span class="epi-tipo condicional">Condicional</span>
       </div>`;
+      epiIndex++;
     });
 
     html += `</div></div>`;
-  }
-
-  if (areasParaMostrar.length === 0) {
-    html = `<div class="aviso" style="text-align:center;"><i class="fas fa-info-circle"></i> Nenhuma área encontrada com o filtro selecionado.</div>`;
+    areaIndex++;
   }
 
   container.innerHTML = html;
 }
 
-// Função auxiliar para escapar aspas em strings usadas no onclick
-function escapeAspas(str) {
-  return str.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+// ==================== CONSULTA DINÂMICA DE ÁREAS PARA UM EPI ====================
+function obterAreasPorEPI(nomeEPI) {
+  const areas = [];
+  for (const [deckKey, deck] of Object.entries(decksData)) {
+    let encontrado = false;
+    if (deck.hotspots) {
+      for (const hotspot of deck.hotspots) {
+        if (hotspot.circles) {
+          for (const circle of hotspot.circles) {
+            if (circle.conteudo?.epis) {
+              if (circle.conteudo.epis.some(e => e.toLowerCase() === nomeEPI.toLowerCase())) {
+                encontrado = true;
+                break;
+              }
+            }
+          }
+        }
+        if (encontrado) break;
+      }
+    }
+    if (encontrado) areas.push(deck.nome);
+  }
+  return areas;
 }
 
-// ==================== MODAL COM FALLBACK SEGURO ====================
-function abrirModal(nomeEpi, nomeArea) {
-  // Busca case-insensitive e com trim
+// ==================== MODAL ====================
+function abrirModal(nomeEpi) {
   const nomeNormalizado = nomeEpi.trim();
-  let detalhe = null;
+  let detalhe = detalhesEPIs[nomeNormalizado];
 
-  // Tenta encontrar a chave exata (case-insensitive)
-  const chaveEncontrada = Object.keys(detalhesEPIs).find(
-    (chave) => chave.toLowerCase() === nomeNormalizado.toLowerCase(),
-  );
-
-  if (chaveEncontrada) {
-    detalhe = detalhesEPIs[chaveEncontrada];
-  }
-
-  // Se não encontrou, cria fallback automático
   if (!detalhe) {
-    console.warn(
-      `EPI "${nomeEpi}" não encontrado em detalhesEPIs. Usando fallback.`,
-    );
+    console.warn(`EPI "${nomeEpi}" não encontrado. Usando fallback.`);
     detalhe = {
       tipo: "condicional",
-      descricao:
-        "Equipamento de Proteção Individual obrigatório ou recomendado conforme a Análise Provisória de Riscos (APR) do setor.",
-      areas: [nomeArea || "Área não especificada"],
+      descricao: "Equipamento de Proteção Individual obrigatório ou recomendado conforme a APR.",
       instrucoes: [
         "Inspecione o equipamento antes do uso.",
         "Solicite a substituição ao SESMT em caso de avaria.",
         "Siga as orientações da liderança local.",
       ],
+      protecao: ["Proteção geral contra riscos ocupacionais."],
     };
   }
 
-  const tipoTexto =
-    detalhe.tipo === "obrigatorio" ? "Obrigatório" : "Condicional";
-  const tipoClass =
-    detalhe.tipo === "obrigatorio" ? "obrigatorio" : "condicional";
+  const areasDoEpi = obterAreasPorEPI(nomeNormalizado);
+  const areasTexto = areasDoEpi.length > 0 ? areasDoEpi.join(", ") : "Nenhuma área específica cadastrada.";
 
-  const areasHtml = `<div class="modal-areas"><strong>Áreas de Uso:</strong><br>${detalhe.areas.join(", ")}</div>`;
-  const instrucoesHtml = `<div class="modal-instrucoes"><strong><i class="fas fa-info-circle"></i> Instruções de Uso / Manutenção:</strong><ul>${detalhe.instrucoes.map((i) => `<li>${i}</li>`).join("")}</ul></div>`;
+  const tipoTexto = detalhe.tipo === "obrigatorio" ? "Obrigatório" : "Condicional";
+  const tipoClass = detalhe.tipo === "obrigatorio" ? "obrigatorio" : "condicional";
+
+  const areasHtml = `<div class="modal-areas"><strong>Áreas de Uso:</strong><br>${areasTexto}</div>`;
+  const protecaoHtml = detalhe.protecao?.length > 0
+    ? `<div class="modal-protecao"><strong>Protege contra:</strong><ul>${detalhe.protecao.map(p => `<li>${p}</li>`).join("")}</ul></div>`
+    : "";
+  const instrucoesHtml = `<div class="modal-instrucoes"><strong><i class="fas fa-info-circle"></i> Instruções de Uso / Manutenção:</strong><ul>${detalhe.instrucoes.map(i => `<li>${i}</li>`).join("")}</ul></div>`;
 
   const modalBody = `
     <div class="modal-title">
@@ -238,17 +350,26 @@ function abrirModal(nomeEpi, nomeArea) {
     </div>
     <div class="modal-desc">${detalhe.descricao}</div>
     ${areasHtml}
+    ${protecaoHtml}
     ${instrucoesHtml}
+    <button class="btn-mapa" onclick="verAreasRelacionadas('${escapeAspas(nomeEpi)}')"><i class="fas fa-map-marked-alt"></i> Ver áreas relacionadas no Mapa de Riscos</button>
   `;
+
   document.getElementById("modal-body").innerHTML = modalBody;
-  document.getElementById("modal").style.display = "flex";
+  const modal = document.getElementById("modal");
+  modal.classList.add("aberto");
 }
 
 function fecharModal() {
-  document.getElementById("modal").style.display = "none";
+  const modal = document.getElementById("modal");
+  modal.classList.remove("aberto");
 }
 
-// ==================== ATUALIZAÇÃO DA INTERFACE (labels, botões, active) ====================
+function verAreasRelacionadas(nomeEPI) {
+  window.location.href = `mapaRisco.html?epi=${encodeURIComponent(nomeEPI)}`;
+}
+
+// ==================== ATUALIZAÇÃO DE FILTROS ====================
 function atualizarUIposFiltro() {
   const currentLabel = document.getElementById("currentFilterLabel");
   const clearBtn = document.getElementById("clearFilter");
@@ -256,118 +377,88 @@ function atualizarUIposFiltro() {
   if (epiAtivo !== null) {
     currentLabel.innerText = `EPI: ${epiAtivo}`;
     clearBtn.style.display = "inline-block";
-    // Remove destaque visual do filtro de área
-    document
-      .querySelectorAll("#filterOptionsList .filter-option")
-      .forEach((opt) => {
-        opt.classList.remove("active");
-      });
-    // Marca o EPI ativo no drawer de EPIs
-    document
-      .querySelectorAll("#filterEpiOptionsList .filter-option")
-      .forEach((opt) => {
-        const epiVal = opt.getAttribute("data-epi");
-        if (epiVal === epiAtivo) opt.classList.add("active");
-        else if (epiVal === "all") opt.classList.remove("active");
-      });
+
+    document.querySelectorAll("#filterOptionsList .filter-option").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll("#filterEpiOptionsList .filter-option").forEach(el => {
+      const epiVal = el.getAttribute("data-epi");
+      if (epiVal === epiAtivo) el.classList.add("active");
+      else el.classList.remove("active");
+    });
   } else if (areaAtiva !== "all") {
     currentLabel.innerText = `Área: ${areaAtiva}`;
     clearBtn.style.display = "inline-block";
-    // Marca a área ativa
-    document
-      .querySelectorAll("#filterOptionsList .filter-option")
-      .forEach((opt) => {
-        const areaVal = opt.getAttribute("data-area");
-        if (areaVal === areaAtiva) opt.classList.add("active");
-        else opt.classList.remove("active");
-      });
-    // Remove destaque dos EPIs
-    document
-      .querySelectorAll("#filterEpiOptionsList .filter-option")
-      .forEach((opt) => {
-        opt.classList.remove("active");
-      });
+
+    document.querySelectorAll("#filterEpiOptionsList .filter-option").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll("#filterOptionsList .filter-option").forEach(el => {
+      const areaVal = el.getAttribute("data-area");
+      if (areaVal === areaAtiva) el.classList.add("active");
+      else el.classList.remove("active");
+    });
   } else {
     currentLabel.innerText = "Todas as Áreas";
     clearBtn.style.display = "none";
-    // Marca "Todas as Áreas" como ativo
-    document
-      .querySelectorAll("#filterOptionsList .filter-option")
-      .forEach((opt) => {
-        if (opt.getAttribute("data-area") === "all")
-          opt.classList.add("active");
-        else opt.classList.remove("active");
-      });
-    // Marca "Todos os EPIs" no drawer de EPI
-    document
-      .querySelectorAll("#filterEpiOptionsList .filter-option")
-      .forEach((opt) => {
-        if (opt.getAttribute("data-epi") === "all") opt.classList.add("active");
-        else opt.classList.remove("active");
-      });
+
+    document.querySelectorAll("#filterOptionsList .filter-option, #filterEpiOptionsList .filter-option").forEach(el => el.classList.remove("active"));
+    document.querySelector("#filterOptionsList .filter-option[data-area='all']")?.classList.add("active");
+    document.querySelector("#filterEpiOptionsList .filter-option[data-epi='all']")?.classList.add("active");
   }
 }
 
 function configurarClearFilter() {
   const clearBtn = document.getElementById("clearFilter");
-  clearBtn.addEventListener("click", () => {
-    epiAtivo = null;
-    areaAtiva = "all";
-    atualizarUIposFiltro();
-    renderizarAreas();
-  });
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      epiAtivo = null;
+      areaAtiva = "all";
+      atualizarUIposFiltro();
+      renderizarAreas();
+    });
+  }
 }
 
-// ==================== CONFIGURAÇÃO DOS DRAWERS ====================
 function configurarDrawers() {
-  // Drawer de Área
   const filterBtn = document.getElementById("filterBtn");
   const filterDrawer = document.getElementById("filterDrawer");
   const closeDrawer = document.getElementById("closeDrawer");
-
-  // Drawer de EPI
   const filterEpiBtn = document.getElementById("filterEpiBtn");
   const filterEpiDrawer = document.getElementById("filterEpiDrawer");
   const closeEpiDrawer = document.getElementById("closeEpiDrawer");
 
-  // Abrir/fechar drawer de Área
-  filterBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    filterDrawer.classList.toggle("show");
-    filterEpiDrawer.classList.remove("show");
-  });
-  closeDrawer.addEventListener("click", () => {
-    filterDrawer.classList.remove("show");
-  });
+  if (filterBtn && filterDrawer && closeDrawer) {
+    filterBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      filterDrawer.classList.toggle("show");
+      if (filterEpiDrawer) filterEpiDrawer.classList.remove("show");
+    });
+    closeDrawer.addEventListener("click", () => filterDrawer.classList.remove("show"));
+  }
 
-  // Abrir/fechar drawer de EPI
-  filterEpiBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    filterEpiDrawer.classList.toggle("show");
-    filterDrawer.classList.remove("show");
-  });
-  closeEpiDrawer.addEventListener("click", () => {
-    filterEpiDrawer.classList.remove("show");
-  });
+  if (filterEpiBtn && filterEpiDrawer && closeEpiDrawer) {
+    filterEpiBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      filterEpiDrawer.classList.toggle("show");
+      if (filterDrawer) filterDrawer.classList.remove("show");
+    });
+    closeEpiDrawer.addEventListener("click", () => filterEpiDrawer.classList.remove("show"));
+  }
 
-  // Fecha drawers ao clicar fora
   document.addEventListener("click", (e) => {
-    if (!filterBtn.contains(e.target) && !filterDrawer.contains(e.target)) {
+    if (filterBtn && filterDrawer && !filterBtn.contains(e.target) && !filterDrawer.contains(e.target)) {
       filterDrawer.classList.remove("show");
     }
-    if (
-      !filterEpiBtn.contains(e.target) &&
-      !filterEpiDrawer.contains(e.target)
-    ) {
+    if (filterEpiBtn && filterEpiDrawer && !filterEpiBtn.contains(e.target) && !filterEpiDrawer.contains(e.target)) {
       filterEpiDrawer.classList.remove("show");
     }
   });
 }
 
 function fecharDrawers() {
-  document.getElementById("filterDrawer").classList.remove("show");
-  document.getElementById("filterEpiDrawer").classList.remove("show");
+  const filterDrawer = document.getElementById("filterDrawer");
+  const filterEpiDrawer = document.getElementById("filterEpiDrawer");
+  if (filterDrawer) filterDrawer.classList.remove("show");
+  if (filterEpiDrawer) filterEpiDrawer.classList.remove("show");
 }
 
-// ==================== INICIALIZAÇÃO GLOBAL ====================
-carregarDadosEPI();
+function escapeAspas(str) {
+  return str.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+}

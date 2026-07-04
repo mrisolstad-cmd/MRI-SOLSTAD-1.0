@@ -1,0 +1,18 @@
+{
+  "barcos": [
+    { "id": "barco01", "nome": "Barco 1" },
+    { "id": "barco02", "nome": "Barco 2" },
+    { "id": "barco03", "nome": "Barco 3" },
+    { "id": "barco04", "nome": "Barco 4" },
+    { "id": "barco05", "nome": "Barco 5" },
+    { "id": "barco06", "nome": "Barco 6" },
+    { "id": "barco07", "nome": "Barco 7" },
+    { "id": "barco08", "nome": "Barco 8" },
+    { "id": "barco09", "nome": "Barco 9" },
+    { "id": "barco10", "nome": "Barco 10" },
+    { "id": "barco11", "nome": "Barco 11" },
+    { "id": "barco12", "nome": "Barco 12" },
+    { "id": "barco13", "nome": "Barco 13" },
+    { "id": "barco14", "nome": "Barco 14" }
+  ]
+}

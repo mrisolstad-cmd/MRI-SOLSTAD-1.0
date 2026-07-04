@@ -1,21 +1,26 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MRI - Reportar Novo Risco</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="icon" type="image/x-icon" href="img/Solstad Icon.png">
-    
-    <link rel="stylesheet" href="css/reportarRisco.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="icon" type="image/x-icon" href="img/Solstad Icon.png" />
+    <link rel="stylesheet" href="css/reportarRisco.css" />
+
+    <!-- ===== SCRIPTS DE AUTENTICAÇÃO ===== -->
+    <script src="js/auth.js"></script>
+    <script src="js/common.js"></script>
 </head>
 <body>
+
+    <!-- ===== NAVBAR (sem badge) ===== -->
     <nav class="navbar">
         <div class="container">
             <div class="nav-container">
                 <div class="logo">
-                    <img src="img/Solstad Icon.png" alt="Solstad Offshore Icon" class="logo-icon" 
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+                    <img src="img/Solstad Icon.png" alt="Solstad Offshore Icon" class="logo-icon"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
                     <i class="fas fa-anchor logo-icon-fallback" style="display:none;"></i>
                     <span class="logo-text">SOLSTAD OFFSHORE</span>
                 </div>
@@ -30,80 +35,127 @@
         </div>
     </nav>
 
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
     <main class="main-content">
         <div class="container">
+            <!-- Cabeçalho com título e badge -->
             <div class="page-header">
-                <h1>Reportar Novo Risco</h1>
+                <div class="header-content">
+                    <h1>Reportar Novo Risco</h1>
+                    <div class="embarcacao-badge" id="embarcacaoBadge">
+                        <i class="fas fa-ship"></i>
+                        <span id="nomeEmbarcacao">Carregando...</span>
+                    </div>
+                </div>
                 <p>Identifique e reporte riscos de forma rápida e segura. Sua contribuição é essencial para a melhoria contínua da segurança.</p>
+                <button class="btn-ajuda" id="btnAjuda"><i class="fas fa-question-circle"></i> Ajuda</button>
             </div>
 
+            <!-- Formulário simplificado (sem campo de embarcação) -->
             <div class="form-card">
                 <form id="formRisco">
-                    <div class="form-group">
-                        <label>Tipo de Risco <span class="obrigatorio">*</span></label>
-                        <input type="text" id="tipoRisco" placeholder="Ex: Piso escorregadio, equipamento danificado, falta de sinalização..." required>
+                    <!-- SETOR (carregado automaticamente) -->
+                    <div class="form-group sector-container open">
+                        <label for="setor">Setor <span class="obrigatorio">*</span></label>
+                        <select id="setor" required disabled>
+                            <option value="">Carregando setores...</option>
+                        </select>
+                        <small>Selecione o setor onde o risco foi identificado.</small>
                     </div>
 
+                    <!-- TIPO DE RISCO -->
+                    <div class="form-group">
+                        <label>Tipo de Risco <span class="obrigatorio">*</span></label>
+                        <input type="text" id="tipoRisco" placeholder="Ex: Piso escorregadio, equipamento danificado, falta de sinalização..." required />
+                    </div>
+
+                    <!-- NÍVEL DE RISCO -->
                     <div class="form-group">
                         <label>Nível de Risco Percebido <span class="obrigatorio">*</span></label>
                         <select id="nivelRisco" required>
                             <option value="">Selecione o nível</option>
-                            <option value="critico">Crítico</option>
-                            <option value="alto">Alto</option>
-                            <option value="medio">Médio</option>
                             <option value="baixo">Baixo</option>
+                            <option value="medio">Médio</option>
+                            <option value="alto">Alto</option>
                         </select>
                     </div>
 
+                    <!-- DESCRIÇÃO -->
                     <div class="form-group">
                         <label>Descrição Detalhada <span class="obrigatorio">*</span></label>
                         <textarea id="descricao" placeholder="Descreva o risco identificado, localização específica, possíveis consequências e qualquer outra informação relevante..." required></textarea>
-                        <small style="color:#666;">Seja o mais específico possível para facilitar a identificação e correção do risco.</small>
+                        <small>Seja o mais específico possível para facilitar a identificação e correção do risco.</small>
                     </div>
 
+                    <!-- NOME -->
                     <div class="form-group">
                         <label>Nome Completo <span class="obrigatorio">*</span></label>
-                        <input type="text" id="nome" placeholder="Seu nome completo" required>
+                        <input type="text" id="nome" placeholder="Seu nome completo" required />
                     </div>
 
+                    <!-- E-MAIL -->
                     <div class="form-group">
                         <label>E-mail de Contato</label>
-                        <input type="email" id="email" placeholder="seu.email@solstad.com">
-                        <small style="color:#666;">Opcional - Para receber retorno sobre o status do risco reportado.</small>
+                        <input type="email" id="email" placeholder="seu.email@solstad.com" />
+                        <small>Opcional – para receber retorno sobre o status do risco reportado.</small>
                     </div>
 
+                    <!-- BOTÕES -->
                     <div class="btn-group">
-                        <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Reportar Risco</button>
+                        <button type="submit" class="btn-primary" id="btnSubmit"><i class="fas fa-paper-plane"></i> Reportar Risco</button>
                         <button type="button" class="btn-secondary" id="btnLimpar"><i class="fas fa-eraser"></i> Limpar</button>
                     </div>
                 </form>
             </div>
-
-            <div class="etapas-section">
-                <h3><i class="fas fa-question-circle"></i> O que acontece após o reporte?</h3>
-                <div class="etapas-lista">
-                    <div class="etapa-item"><div class="etapa-num">1</div><div class="etapa-text">O setor de segurança recebe uma notificação imediata</div></div>
-                    <div class="etapa-item"><div class="etapa-num">2</div><div class="etapa-text">O risco é avaliado e classificado</div></div>
-                    <div class="etapa-item"><div class="etapa-num">3</div><div class="etapa-text">Medidas corretivas são definidas e implementadas</div></div>
-                    <div class="etapa-item"><div class="etapa-num">4</div><div class="etapa-text">O mapa de riscos é atualizado se necessário</div></div>
-                    <div class="etapa-item"><div class="etapa-num">5</div><div class="etapa-text">Você recebe retorno sobre as ações tomadas (se forneceu e-mail)</div></div>
-                </div>
-            </div>
         </div>
     </main>
 
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Solstad Offshore. Todos os direitos reservados.</p>
-            <p>Sistema de Gestão de Riscos - Versão 1.0</p>
-        </div>
-    </footer>
-
-    <!-- Toast de notificação -->
+    <!-- ===== TOAST ===== -->
     <div id="toast" class="toast-message">
         <i class="fas fa-check-circle"></i> <span id="toastMsg">Enviado com sucesso!</span>
     </div>
 
+    <!-- ===== MODAL DE AJUDA ===== -->
+    <div id="modalAjuda" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="fecharAjuda">&times;</span>
+            <h3><i class="fas fa-question-circle"></i> O que acontece após o reporte?</h3>
+            <div class="etapas-lista">
+                <div class="etapa-item"><div class="etapa-num">1</div><div class="etapa-text">O setor de segurança recebe uma notificação imediata</div></div>
+                <div class="etapa-item"><div class="etapa-num">2</div><div class="etapa-text">O risco é avaliado e classificado</div></div>
+                <div class="etapa-item"><div class="etapa-num">3</div><div class="etapa-text">Medidas corretivas são definidas e implementadas</div></div>
+                <div class="etapa-item"><div class="etapa-num">4</div><div class="etapa-text">O mapa de riscos é atualizado se necessário</div></div>
+                <div class="etapa-item"><div class="etapa-num">5</div><div class="etapa-text">Você recebe retorno sobre as ações tomadas (se forneceu e-mail)</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODAL DE LOGIN (fallback) ===== -->
+    <div id="loginModal" class="modal-overlay" style="display: none;">
+        <div class="modal-container">
+            <h2>🚢 Acesso ao Sistema</h2>
+            <form id="loginFormModal">
+                <label for="embarcacaoModal">Selecione a embarcação</label>
+                <select id="embarcacaoModal" required>
+                    <option value="">-- Carregando --</option>
+                </select>
+                <label for="senhaModal">Senha</label>
+                <input type="password" id="senhaModal" placeholder="Digite a senha" required>
+                <button type="submit">Entrar</button>
+                <div id="errorMsgModal" class="error-msg" style="display: none; color: #e74c3c; margin-top: 0.5rem; text-align: center;">Senha inválida</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Solstad Offshore. Todos os direitos reservados.</p>
+            <p>Sistema de Gestão de Riscos - Versão 3.0</p>
+        </div>
+    </footer>
+
     <script src="js/reportarRisco.js"></script>
+    <script src="js/global.js"></script>
 </body>
 </html>
