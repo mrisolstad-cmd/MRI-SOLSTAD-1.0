@@ -6,6 +6,53 @@ let embarcacaoAtual = null;
 let areaAtiva = "all";
 let epiAtivo = null;
 
+function obterEPIsExibidos() {
+  const episSet = new Set();
+  let areasParaMostrar = [];
+
+  if (epiAtivo !== null) {
+    for (const [deckKey, deck] of Object.entries(decksData)) {
+      let contem = false;
+      if (deck.hotspots) {
+        for (const hotspot of deck.hotspots) {
+          if (hotspot.circles) {
+            for (const circle of hotspot.circles) {
+              if (circle.conteudo?.epis) {
+                if (circle.conteudo.epis.some(e => e.toLowerCase() === epiAtivo.toLowerCase())) {
+                  contem = true;
+                  break;
+                }
+              }
+            }
+          }
+          if (contem) break;
+        }
+      }
+      if (contem) areasParaMostrar.push(deck);
+    }
+  } else if (areaAtiva !== "all") {
+    const deckKey = Object.keys(decksData).find(key => decksData[key].nome === areaAtiva);
+    if (deckKey) areasParaMostrar.push(decksData[deckKey]);
+  } else {
+    areasParaMostrar = Object.values(decksData);
+  }
+
+  for (const deck of areasParaMostrar) {
+    if (deck.hotspots) {
+      for (const hotspot of deck.hotspots) {
+        if (hotspot.circles) {
+          for (const circle of hotspot.circles) {
+            if (circle.conteudo?.epis) {
+              circle.conteudo.epis.forEach(epi => episSet.add(epi));
+            }
+          }
+        }
+      }
+    }
+  }
+  return Array.from(episSet);
+}
+
 // ==================== PLACEHOLDERS ====================
 function mostrarPlaceholders() {
   const container = document.getElementById("areas-container");
@@ -32,12 +79,9 @@ function mostrarPlaceholders() {
 
 // ==================== INICIALIZAÇÃO ====================
 document.addEventListener("DOMContentLoaded", function () {
-  // 1. Verifica sessão – se não houver, exibe o modal e interrompe
   if (!verificarSessao()) {
     return;
   }
-
-  // 2. Se chegou aqui, está autenticado → carrega dados
   embarcacaoAtual = obterEmbarcacaoAtiva();
   carregarDados(embarcacaoAtual);
 });
@@ -47,25 +91,18 @@ async function carregarDados(embarcacao) {
   mostrarPlaceholders();
 
   try {
-    // Carrega epiData.json
     const epiResponse = await fetch("data/epiData.json");
     if (!epiResponse.ok) throw new Error(`HTTP ${epiResponse.status} - epiData`);
     const epiData = await epiResponse.json();
     detalhesEPIs = epiData.detalhesEPIs || {};
     todosEpis = Object.keys(detalhesEPIs).sort((a, b) => a.localeCompare(b));
 
-    // Carrega decksData.json da embarcação
     const decksResponse = await fetch(`data/barcos/${embarcacao}/decksData.json`);
     if (!decksResponse.ok) throw new Error(`HTTP ${decksResponse.status} - decksData`);
     decksData = await decksResponse.json();
 
-    // Exibe o conteúdo principal
     document.getElementById("conteudo-principal").style.display = "block";
-
-    // Carrega o nome da embarcação e atualiza o badge
     carregarNomeEmbarcacao(embarcacao);
-
-    // Inicializa a página
     inicializarPaginaEPI();
 
   } catch (erro) {
@@ -76,13 +113,11 @@ async function carregarDados(embarcacao) {
         <br><small>Embarcação: ${embarcacao}</small>
       </div>
     `;
-    // Se falhar, volta para o login (limpa sessão)
     sessionStorage.removeItem("barcoAtual");
     window.location.reload();
   }
 }
 
-// ==================== EXIBIR NOME DA EMBARCAÇÃO NO BADGE ====================
 async function carregarNomeEmbarcacao(boatId) {
   try {
     const data = await carregarJSON("data/barcos/barcos.json");
@@ -98,11 +133,19 @@ async function carregarNomeEmbarcacao(boatId) {
 
 // ==================== INICIALIZAÇÃO DA PÁGINA ====================
 function inicializarPaginaEPI() {
+  // Garante estado inicial limpo
+  epiAtivo = null;
+  areaAtiva = "all";
+
   gerarOpcoesFiltroArea();
   gerarOpcoesFiltroEpi();
   renderizarAreas();
   configurarDrawers();
-  configurarClearFilter();
+
+  document.getElementById("clearFilterBtn").addEventListener("click", limparFiltros);
+
+  // Atualiza a UI (sem botão)
+  atualizarUIposFiltro();
 
   window.onclick = function(event) {
     const modal = document.getElementById("modal");
@@ -372,12 +415,13 @@ function verAreasRelacionadas(nomeEPI) {
 // ==================== ATUALIZAÇÃO DE FILTROS ====================
 function atualizarUIposFiltro() {
   const currentLabel = document.getElementById("currentFilterLabel");
-  const clearBtn = document.getElementById("clearFilter");
+  const clearBtn = document.getElementById("clearFilterBtn");
+  const episExibidos = obterEPIsExibidos();
+  const count = episExibidos.length;
 
+  let labelText = "";
   if (epiAtivo !== null) {
-    currentLabel.innerText = `EPI: ${epiAtivo}`;
-    clearBtn.style.display = "inline-block";
-
+    labelText = `EPI: ${epiAtivo} (${count} ${count === 1 ? 'EPI' : 'EPIs'})`;
     document.querySelectorAll("#filterOptionsList .filter-option").forEach(el => el.classList.remove("active"));
     document.querySelectorAll("#filterEpiOptionsList .filter-option").forEach(el => {
       const epiVal = el.getAttribute("data-epi");
@@ -385,9 +429,7 @@ function atualizarUIposFiltro() {
       else el.classList.remove("active");
     });
   } else if (areaAtiva !== "all") {
-    currentLabel.innerText = `Área: ${areaAtiva}`;
-    clearBtn.style.display = "inline-block";
-
+    labelText = `Área: ${areaAtiva} (${count} ${count === 1 ? 'EPI' : 'EPIs'})`;
     document.querySelectorAll("#filterEpiOptionsList .filter-option").forEach(el => el.classList.remove("active"));
     document.querySelectorAll("#filterOptionsList .filter-option").forEach(el => {
       const areaVal = el.getAttribute("data-area");
@@ -395,27 +437,53 @@ function atualizarUIposFiltro() {
       else el.classList.remove("active");
     });
   } else {
-    currentLabel.innerText = "Todas as Áreas";
-    clearBtn.style.display = "none";
-
+    labelText = `Todos os EPIs (${count})`;
     document.querySelectorAll("#filterOptionsList .filter-option, #filterEpiOptionsList .filter-option").forEach(el => el.classList.remove("active"));
     document.querySelector("#filterOptionsList .filter-option[data-area='all']")?.classList.add("active");
     document.querySelector("#filterEpiOptionsList .filter-option[data-epi='all']")?.classList.add("active");
   }
-}
 
-function configurarClearFilter() {
-  const clearBtn = document.getElementById("clearFilter");
-  if (clearBtn) {
-    clearBtn.addEventListener("click", () => {
-      epiAtivo = null;
-      areaAtiva = "all";
-      atualizarUIposFiltro();
-      renderizarAreas();
-    });
+  currentLabel.innerText = labelText;
+
+  // Mostrar ou esconder o botão "Limpar Filtro"
+  if (epiAtivo !== null || areaAtiva !== "all") {
+    clearBtn.style.display = "inline-block";
+  } else {
+    clearBtn.style.display = "none";
   }
 }
 
+// ==================== LIMPAR FILTROS ====================
+// (Função mantida, mas sem botão para acioná-la – pode ser chamada programaticamente se necessário)
+function limparFiltros() {
+  console.log("🧹 Limpando todos os filtros...");
+
+  epiAtivo = null;
+  areaAtiva = "all";
+
+  document.querySelectorAll("#filterOptionsList .filter-option").forEach(el => el.classList.remove("active"));
+  document.querySelectorAll("#filterEpiOptionsList .filter-option").forEach(el => el.classList.remove("active"));
+
+  const allArea = document.querySelector("#filterOptionsList .filter-option[data-area='all']");
+  if (allArea) allArea.classList.add("active");
+  const allEpi = document.querySelector("#filterEpiOptionsList .filter-option[data-epi='all']");
+  if (allEpi) allEpi.classList.add("active");
+
+  atualizarUIposFiltro();
+  renderizarAreas();
+  fecharDrawers();
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const clearBtn = document.getElementById('clearFilterBtn');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', limparFiltros);
+  } else {
+    console.warn('Botão "Limpar Filtro" não encontrado.');
+  }
+});
+
+// ==================== CONFIGURAR DRAWERS ====================
 function configurarDrawers() {
   const filterBtn = document.getElementById("filterBtn");
   const filterDrawer = document.getElementById("filterDrawer");

@@ -108,7 +108,7 @@ body {
   padding: 3rem 0;
 }
 
-/* ========== CABEÇALHO COM BADGE ========== */
+/* ========== CABEÇALHO COM BADGE (mesma lógica do epi.css) ========== */
 .page-header {
   margin-bottom: 2rem;
 }
@@ -550,22 +550,25 @@ body {
     justify-content: center;
     width: 100%;
   }
+
+  /* Cabeçalho: empilha e centraliza (igual epi.css) */
+  .header-content {
+    flex-direction: column;
+    align-items: center;
+  }
+  .embarcacao-badge {
+    align-self: center;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.8rem 0.3rem 0.6rem;
+  }
   .page-header h1 {
     font-size: 1.8rem;
     text-align: center;
   }
-  .header-content {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .embarcacao-badge {
-    align-self: flex-start;
-    font-size: 0.85rem;
-    padding: 0.3rem 0.8rem 0.3rem 0.6rem;
-  }
   .page-header p {
     text-align: center;
   }
+
   .filters {
     justify-content: center;
     gap: 0.5rem;
@@ -586,6 +589,13 @@ body {
   .logo-icon {
     height: 40px;
   }
+  .embarcacao-badge {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem 0.2rem 0.4rem;
+  }
+  .embarcacao-badge i {
+    font-size: 0.9rem;
+  }
   .filter-btn {
     padding: 0.4rem 0.8rem;
     font-size: 0.8rem;
@@ -595,12 +605,5 @@ body {
   }
   .skeleton-card .skeleton-title {
     width: 90%;
-  }
-  .embarcacao-badge {
-    font-size: 0.75rem;
-    padding: 0.2rem 0.6rem 0.2rem 0.4rem;
-  }
-  .embarcacao-badge i {
-    font-size: 0.9rem;
   }
 }

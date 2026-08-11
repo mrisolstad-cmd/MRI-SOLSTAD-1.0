@@ -1,137 +1,204 @@
 <!doctype html>
 <html lang="pt-br">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MRI - EPIs</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link rel="icon" type="image/x-icon" href="img/Solstad Icon.png" />
-  <link rel="stylesheet" href="css/epi.css" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MRI - EPIs</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="icon" type="image/x-icon" href="img/Solstad Icon.png" />
+    <link rel="stylesheet" href="css/epi.css" />
 
-  <!-- ===== SCRIPTS DE AUTENTICAÇÃO ===== -->
-  <script src="js/auth.js"></script>
-  <script src="js/common.js"></script>
-</head>
-<body>
-
-  <!-- ===== NAVBAR (sem indicador de embarcação) ===== -->
-  <nav class="navbar">
-    <div class="container">
-      <div class="nav-container">
-        <div class="logo">
-          <img src="img/Solstad Icon.png" alt="Solstad Offshore" class="logo-icon"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
-          <i class="fas fa-anchor logo-icon-fallback" style="display: none;"></i>
-          <span class="logo-text">SOLSTAD OFFSHORE</span>
+    <!-- ===== SCRIPTS DE AUTENTICAÇÃO ===== -->
+    <script src="js/auth.js"></script>
+    <script src="js/common.js"></script>
+  </head>
+  <body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-container">
+          <div class="logo">
+            <img
+              src="img/Solstad Icon.png"
+              alt="Solstad Offshore"
+              class="logo-icon"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'inline-block';
+              "
+            />
+            
+            <i
+              class="fas fa-anchor logo-icon-fallback"
+              style="display: none"
+            ></i>
+            <span class="logo-text">SOLSTAD OFFSHORE</span>
+          </div>
+          <ul class="nav-menu">
+            <li>
+              <a href="index.html" class="nav-link"
+                ><i class="fas fa-home"></i> Início</a
+              >
+            </li>
+            <li>
+              <a href="mapaRisco.html" class="nav-link"
+                ><i class="fas fa-map-marked-alt"></i> Mapa de Riscos</a
+              >
+            </li>
+            <li>
+              <a href="epi.html" class="nav-link active"
+                ><i class="fas fa-hard-hat"></i> EPIs</a
+              >
+            </li>
+            <li>
+              <a href="procedimento.html" class="nav-link"
+                ><i class="fas fa-clipboard-list"></i> Procedimentos</a
+              >
+            </li>
+            <li>
+              <a href="reportarRisco.html" class="nav-link"
+                ><i class="fas fa-exclamation-triangle"></i> Reportar Risco</a
+              >
+            </li>
+          </ul>
         </div>
-        <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Início</a></li>
-          <li><a href="mapaRisco.html" class="nav-link"><i class="fas fa-map-marked-alt"></i> Mapa de Riscos</a></li>
-          <li><a href="epi.html" class="nav-link active"><i class="fas fa-hard-hat"></i> EPIs</a></li>
-          <li><a href="procedimento.html" class="nav-link"><i class="fas fa-clipboard-list"></i> Procedimentos</a></li>
-          <li><a href="reportarRisco.html" class="nav-link"><i class="fas fa-exclamation-triangle"></i> Reportar Risco</a></li>
-        </ul>
+      </div>
+    </nav>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main class="main-content">
+      <div class="container app-wrapper">
+        <div id="conteudo-principal" style="display: none">
+          <!-- Cabeçalho -->
+          <div class="page-header">
+            <div class="header-content">
+              <h1>Equipamentos de Proteção Individual (EPIs)</h1>
+              <div class="embarcacao-badge" id="embarcacaoBadge">
+                <i class="fas fa-ship"></i>
+                <span id="nomeEmbarcacao">Carregando...</span>
+              </div>
+            </div>
+            <p>Consulte os EPIs obrigatórios e condicionais para cada área.</p>
+            <div class="aviso">
+              <i class="fas fa-exclamation-triangle"></i>
+              <p>
+                <strong>Segurança em Primeiro Lugar</strong><br />Verifique
+                sempre as condições do EPI. Na dúvida, substitua o equipamento.
+              </p>
+            </div>
+          </div>
+
+          <!-- Filtros -->
+          <div class="filter-section">
+            <div class="filter-wrapper">
+              <button class="filter-dropdown-btn" id="filterBtn">
+                <i class="fas fa-filter"></i> Filtrar por Área
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="filter-drawer" id="filterDrawer">
+                <div class="filter-drawer-header">
+                  <span
+                    ><i class="fas fa-map-marker-alt"></i> Selecione uma
+                    área</span
+                  >
+                  <span class="filter-drawer-close" id="closeDrawer"
+                    >&times;</span
+                  >
+                </div>
+                <div id="filterOptionsList"></div>
+              </div>
+            </div>
+
+            <div class="filter-wrapper">
+              <button class="filter-dropdown-btn" id="filterEpiBtn">
+                <i class="fas fa-hard-hat"></i> Filtrar por EPI
+                <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="filter-drawer" id="filterEpiDrawer">
+                <div class="filter-drawer-header">
+                  <span><i class="fas fa-hard-hat"></i> Selecione um EPI</span>
+                  <span class="filter-drawer-close" id="closeEpiDrawer"
+                    >&times;</span
+                  >
+                </div>
+                <div id="filterEpiOptionsList"></div>
+              </div>
+            </div>
+
+            <div class="filter-current" id="filterCurrent">
+              <i class="fas fa-eye"></i> Exibindo:
+              <span class="filter-current-badge" id="currentFilterLabel"
+                >Todas as Áreas</span
+              >
+              <button
+                id="clearFilterBtn"
+                class="clear-filter-btn"
+                style="display: none"
+              >
+                Limpar Filtro
+              </button>
+            </div>
+          </div>
+
+          <!-- Áreas e EPIs -->
+          <div class="areas-container" id="areas-container"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="container">
+        <p>&copy; 2026 Solstad Offshore. Todos os direitos reservados.</p>
+        <p>Sistema de Gestão de Riscos - Versão 3.0</p>
+      </div>
+    </footer>
+
+    <!-- ===== MODAL DE LOGIN ===== -->
+    <div id="loginModal" class="modal-overlay" style="display: none">
+      <div class="modal-container">
+        <h2>🚢 Acesso ao Sistema</h2>
+        <form id="loginFormModal">
+          <label for="embarcacaoModal">Selecione a embarcação</label>
+          <select id="embarcacaoModal" required>
+            <option value="">-- Carregando --</option>
+          </select>
+          <label for="senhaModal">Senha</label>
+          <input
+            type="password"
+            id="senhaModal"
+            placeholder="Digite a senha"
+            required
+          />
+          <button type="submit">Entrar</button>
+          <div
+            id="errorMsgModal"
+            class="error-msg"
+            style="
+              display: none;
+              color: #e74c3c;
+              margin-top: 0.5rem;
+              text-align: center;
+            "
+          >
+            Senha inválida
+          </div>
+        </form>
       </div>
     </div>
-  </nav>
 
-  <!-- ===== CONTEÚDO PRINCIPAL ===== -->
-  <main class="main-content">
-    <div class="container app-wrapper">
-      <div id="conteudo-principal" style="display: none;">
-        <!-- Cabeçalho com título e badge -->
-        <div class="page-header">
-          <div class="header-content">
-            <h1>Equipamentos de Proteção Individual (EPIs)</h1>
-            <div class="embarcacao-badge" id="embarcacaoBadge">
-              <i class="fas fa-ship"></i>
-              <span id="nomeEmbarcacao">Carregando...</span>
-            </div>
-          </div>
-          <p>Consulte os EPIs obrigatórios e condicionais para cada área.</p>
-          <div class="aviso">
-            <i class="fas fa-exclamation-triangle"></i>
-            <p><strong>Segurança em Primeiro Lugar</strong><br />Verifique sempre as condições do EPI. Na dúvida, substitua o equipamento.</p>
-          </div>
-        </div>
-
-        <!-- Filtros -->
-        <div class="filter-section">
-          <div class="filter-wrapper">
-            <button class="filter-dropdown-btn" id="filterBtn">
-              <i class="fas fa-filter"></i> Filtrar por Área
-              <i class="fas fa-chevron-down"></i>
-            </button>
-            <div class="filter-drawer" id="filterDrawer">
-              <div class="filter-drawer-header">
-                <span><i class="fas fa-map-marker-alt"></i> Selecione uma área</span>
-                <span class="filter-drawer-close" id="closeDrawer">&times;</span>
-              </div>
-              <div id="filterOptionsList"></div>
-            </div>
-          </div>
-
-          <div class="filter-wrapper">
-            <button class="filter-dropdown-btn" id="filterEpiBtn">
-              <i class="fas fa-hard-hat"></i> Filtrar por EPI
-              <i class="fas fa-chevron-down"></i>
-            </button>
-            <div class="filter-drawer" id="filterEpiDrawer">
-              <div class="filter-drawer-header">
-                <span><i class="fas fa-hard-hat"></i> Selecione um EPI</span>
-                <span class="filter-drawer-close" id="closeEpiDrawer">&times;</span>
-              </div>
-              <div id="filterEpiOptionsList"></div>
-            </div>
-          </div>
-
-          <div class="filter-current" id="filterCurrent">
-            <i class="fas fa-eye"></i> Exibindo:
-            <span class="filter-current-badge" id="currentFilterLabel">Todas as Áreas</span>
-            <button class="clear-filter" id="clearFilter" style="display: none;">Limpar filtro</button>
-          </div>
-        </div>
-
-        <!-- Áreas e EPIs -->
-        <div class="areas-container" id="areas-container"></div>
+    <!-- ===== MODAL DE DETALHES DO EPI ===== -->
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <span class="modal-close" onclick="fecharModal()">&times;</span>
+        <div id="modal-body"></div>
       </div>
     </div>
-  </main>
 
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 Solstad Offshore. Todos os direitos reservados.</p>
-      <p>Sistema de Gestão de Riscos - Versão 3.0</p>
-    </div>
-  </footer>
-
-  <!-- ===== MODAL DE LOGIN (caso sessão expire) ===== -->
-  <div id="loginModal" class="modal-overlay" style="display: none;">
-    <div class="modal-container">
-      <h2>🚢 Acesso ao Sistema</h2>
-      <form id="loginFormModal">
-        <label for="embarcacaoModal">Selecione a embarcação</label>
-        <select id="embarcacaoModal" required>
-          <option value="">-- Carregando --</option>
-        </select>
-        <label for="senhaModal">Senha</label>
-        <input type="password" id="senhaModal" placeholder="Digite a senha" required>
-        <button type="submit">Entrar</button>
-        <div id="errorMsgModal" class="error-msg" style="display: none; color: #e74c3c; margin-top: 0.5rem; text-align: center;">Senha inválida</div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ===== MODAL DE DETALHES DO EPI ===== -->
-  <div id="modal" class="modal">
-    <div class="modal-content">
-      <span class="modal-close" onclick="fecharModal()">&times;</span>
-      <div id="modal-body"></div>
-    </div>
-  </div>
-
-  <script src="js/epi.js"></script>
-  <script src="js/global.js"></script>
-</body>
+    <script src="js/epi.js"></script>
+    <script src="js/global.js"></script>
+  </body>
 </html>

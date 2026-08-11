@@ -13,7 +13,7 @@
 <body>
 
   <!-- ============================================================ -->
-  <!-- NAVBAR (apenas logo, sem info de embarcação)                -->
+  <!-- NAVBAR (logo centralizada + nome da embarcação à direita)    -->
   <!-- ============================================================ -->
   <nav class="navbar">
     <div class="container">
@@ -24,6 +24,13 @@
           <i class="fas fa-anchor logo-icon-fallback" style="display: none;"></i>
           <span class="logo-text">SOLSTAD OFFSHORE</span>
         </div>
+
+        <!-- Nome da embarcação na navbar (visível apenas em desktop) -->
+        <span id="barco-nav" class="embarcacao-info">
+          <i class="fas fa-ship"></i>
+          <span id="barco-nav-nome">Carregando...</span>
+          <i class="fas fa-sync-alt"></i>
+        </span>
       </div>
     </div>
   </nav>
@@ -63,6 +70,15 @@
       <div class="container">
         <div class="hero-content">
           <h2>Mapa de Riscos Inteligente</h2>
+
+          <!-- Nome da embarcação no hero (visível apenas em mobile) -->
+          <div id="barco-mobile">
+            <span class="badge-principal" style="background: #210954; color: #FFFEF1; padding: 0.4rem 1.2rem;">
+              <i class="fas fa-ship"></i> <span id="barco-mobile-nome">Carregando...</span>
+              <i class="fas fa-sync-alt" style="margin-left: 8px;"></i>
+            </span>
+          </div>
+
           <p>Sistema integrado de segurança para operações offshore da Solstad</p>
           <div class="hero-actions">
             <span class="badge-principal">★ Principal</span>

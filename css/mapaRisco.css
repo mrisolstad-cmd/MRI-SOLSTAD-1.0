@@ -107,21 +107,55 @@ body {
   color: #210954;
 }
 
-/* HEADER */
+/* ===== CABEÇALHO (mesma lógica do epi.css) ===== */
 .page-header {
   margin: 3rem 0 0;
 }
 
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
 .page-header h1 {
   font-size: 2.5rem;
-  margin-bottom: 0.5rem;
+  margin: 0;
   color: #210954;
+}
+
+/* Badge da embarcação – lado a lado com o título no desktop */
+.embarcacao-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #f0edf5;
+  border: 1px solid #d0c8df;
+  border-radius: 30px;
+  padding: 0.4rem 1rem 0.4rem 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #210954;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.embarcacao-badge i {
+  font-size: 1.1rem;
+  color: #e30613;
+}
+
+.embarcacao-badge span {
+  margin: 0;
 }
 
 .page-header p {
   font-size: 1.1rem;
   color: #555;
-  margin-bottom: 0;
+  margin: 0.5rem 0 0;
 }
 
 .header-divider {
@@ -131,7 +165,7 @@ body {
 }
 
 /* ============================================================ */
-/* LISTA DE BARCOS (ACCORDION) – com placeholders e animações   */
+/* LISTA DE DECKS (ACCORDION) – com placeholders e animações   */
 /* ============================================================ */
 
 .barcos-lista {
@@ -693,7 +727,10 @@ body {
   font-size: 0.9rem;
 }
 
-/* RESPONSIVIDADE */
+/* ============================================================ */
+/* RESPONSIVIDADE – com a mesma lógica do epi.css               */
+/* ============================================================ */
+
 @media (min-width: 992px) {
   .close-sidebar-icon {
     display: flex;
@@ -735,6 +772,25 @@ body {
 }
 
 @media (max-width: 768px) {
+  /* --- Cabeçalho: empilha e centraliza (igual epi.css) --- */
+  .header-content {
+    flex-direction: column;
+    align-items: center;
+  }
+  .embarcacao-badge {
+    align-self: center;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.8rem 0.3rem 0.6rem;
+  }
+  .page-header h1 {
+    font-size: 1.8rem;
+    text-align: center;
+  }
+  .page-header p {
+    text-align: center;
+  }
+
+  /* --- Navbar em coluna --- */
   .nav-container {
     flex-direction: column;
     gap: 0.8rem;
@@ -748,13 +804,8 @@ body {
     justify-content: center;
     width: 100%;
   }
-  .page-header h1 {
-    font-size: 1.8rem;
-    text-align: center;
-  }
-  .page-header p {
-    text-align: center;
-  }
+
+  /* --- Ajustes nos accordions --- */
   .barco-header {
     padding: 1rem 1.2rem;
   }
@@ -767,6 +818,8 @@ body {
   .barco-item.aberto .barco-setores {
     padding: 1rem 1.2rem 1.2rem 1.2rem;
   }
+
+  /* --- Modal --- */
   .modal-sidebar {
     padding: 1.2rem;
   }
@@ -798,6 +851,13 @@ body {
   }
   .logo-icon {
     height: 40px;
+  }
+  .embarcacao-badge {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem 0.2rem 0.4rem;
+  }
+  .embarcacao-badge i {
+    font-size: 0.9rem;
   }
   .hotspot-marcador {
     width: 30px;
@@ -845,122 +905,4 @@ body {
 
 .btn-navegar-epi i {
   font-size: 1.1rem;
-}
-
-/* Estilos para exibição da embarcação na navbar */
-.embarcacao-info {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    color: #FFFEF1;
-    background: rgba(255, 255, 255, 0.12);
-    padding: 0.4rem 1rem;
-    border-radius: 30px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.embarcacao-info i {
-    font-size: 1.1rem;
-    color: #FFD700;
-}
-
-/* ========== NAVBAR (sem indicador) ========== */
-.navbar {
-  background-color: #210954;
-  padding: 0.75rem 0;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.nav-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-/* ========== BADGE DA EMBARCAÇÃO NO CABEÇALHO ========== */
-.page-header {
-  margin: 3rem 0 0;
-}
-
-.header-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.page-header h1 {
-  font-size: 2.5rem;
-  margin: 0;
-  color: #210954;
-}
-
-.embarcacao-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: #f0edf5;
-  border: 1px solid #d0c8df;
-  border-radius: 30px;
-  padding: 0.4rem 1rem 0.4rem 0.8rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #210954;
-  white-space: nowrap;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-}
-
-.embarcacao-badge i {
-  font-size: 1.1rem;
-  color: #e30613;
-}
-
-.embarcacao-badge span {
-  margin: 0;
-}
-
-.page-header p {
-  font-size: 1.1rem;
-  color: #555;
-  margin: 0.5rem 0 0;
-}
-
-.header-divider {
-  border-bottom: 1px solid #e2e8f0;
-  padding-bottom: 24px;
-  margin-bottom: 32px;
-}
-
-/* ========== RESPONSIVIDADE ========== */
-@media (max-width: 768px) {
-  .header-content {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .embarcacao-badge {
-    align-self: flex-start;
-    font-size: 0.85rem;
-    padding: 0.3rem 0.8rem 0.3rem 0.6rem;
-  }
-  .page-header h1 {
-    font-size: 1.8rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .embarcacao-badge {
-    font-size: 0.75rem;
-    padding: 0.2rem 0.6rem 0.2rem 0.4rem;
-  }
-  .embarcacao-badge i {
-    font-size: 0.9rem;
-  }
 }

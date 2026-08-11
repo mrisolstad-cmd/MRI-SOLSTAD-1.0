@@ -30,7 +30,7 @@ body {
     padding: 0 20px;
 }
 
-/* ========== NAVBAR (logo centralizado) ========== */
+/* ========== NAVBAR ========== */
 .navbar {
     background-color: #210954;
     padding: 0.5rem 0;
@@ -42,8 +42,9 @@ body {
 
 .nav-container {
     display: flex;
-    justify-content: center;    /* centraliza o logo */
+    justify-content: center;    /* centraliza a logo */
     align-items: center;
+    position: relative;         /* base para posicionamento absoluto do #barco-nav */
     flex-wrap: wrap;
 }
 
@@ -54,7 +55,7 @@ body {
 }
 
 .logo-icon {
-    height: 60px;              /* um pouco menor para não dominar */
+    height: 60px;
     width: auto;
     object-fit: contain;
 }
@@ -69,10 +70,43 @@ body {
     white-space: nowrap;
 }
 
-/* ========== HERO (mais compacto) ========== */
+/* ===== Nome da embarcação na navbar (desktop) ===== */
+#barco-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #FFFEF1;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 0.4rem 1rem;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    transition: background 0.3s;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+#barco-nav:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+#barco-nav i.fa-sync-alt {
+    opacity: 0.7;
+    transition: transform 0.3s;
+}
+
+#barco-nav:hover i.fa-sync-alt {
+    transform: rotate(90deg);
+}
+
+/* ========== HERO ========== */
 .hero {
     background-color: #FFFEF1;
-    padding: 2.5rem 0 0 0;    /* reduzido de 5rem */
+    padding: 2.5rem 0 0 0;
     text-align: center;
     position: relative;
 }
@@ -80,14 +114,38 @@ body {
 .hero-content {
     position: relative;
     z-index: 1;
-    padding-bottom: 2rem;     /* reduzido */
+    padding-bottom: 2rem;
 }
 
 .hero h2 {
-    font-size: 2.8rem;        /* ligeiramente menor */
+    font-size: 2.8rem;
     margin-bottom: 1rem;
     font-weight: 700;
     color: #210954;
+}
+
+/* ===== Nome da embarcação no hero (mobile) ===== */
+#barco-mobile {
+    display: none;               /* oculto por padrão (desktop) */
+    margin: 0.8rem 0 1.2rem;
+    text-align: center;
+}
+
+#barco-mobile .badge-principal {
+    font-size: 0.9rem;
+    padding: 0.4rem 1.2rem;
+    cursor: pointer;
+    background: #210954;
+    color: #FFFEF1;
+    border-radius: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background 0.3s;
+}
+
+#barco-mobile .badge-principal:hover {
+    background: #e30613;
 }
 
 .hero p {
@@ -100,7 +158,7 @@ body {
     color: #210954;
 }
 
-/* Ações do hero com badge */
+/* Ações do hero */
 .hero-actions {
     display: flex;
     flex-direction: column;
@@ -132,14 +190,14 @@ body {
     font-size: 1.1rem;
     transition: all 0.3s ease;
     border: 2px solid #e30613;
-    box-shadow: 0 4px 10px rgba(227, 6, 19, 0.3); /* sombra suave */
+    box-shadow: 0 4px 10px rgba(227, 6, 19, 0.3);
 }
 
 .btn-primary:hover {
     background-color: transparent;
     color: #e30613;
     border-color: #e30613;
-    transform: translateY(-2px);   /* efeito sutil */
+    transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(227, 6, 19, 0.4);
 }
 
@@ -150,15 +208,15 @@ body {
     opacity: 0.15;
 }
 
-/* ========== ACESSO RÁPIDO (mais próximo) ========== */
+/* ========== ACESSO RÁPIDO ========== */
 .acesso-rapido {
-    padding: 3rem 0;           /* reduzido de 5rem */
+    padding: 3rem 0;
     background-color: #FFFEF1;
 }
 
 .section-title {
     text-align: center;
-    font-size: 2.2rem;         /* um pouco menor */
+    font-size: 2.2rem;
     color: #210954;
     margin-bottom: 0.5rem;
     font-weight: 700;
@@ -167,7 +225,7 @@ body {
 .section-subtitle {
     text-align: center;
     color: #666;
-    margin-bottom: 2.5rem;     /* reduzido */
+    margin-bottom: 2.5rem;
     font-size: 1rem;
 }
 
@@ -201,7 +259,6 @@ body {
     transform: translateY(0);
 }
 
-/* Pseudo-elemento do gradiente */
 .card::before {
     content: '';
     position: absolute;
@@ -235,7 +292,6 @@ body {
     z-index: 10;
 }
 
-/* ===== ÍCONES ===== */
 .card-icon {
     background: none;
     border-radius: 0;
@@ -253,29 +309,13 @@ body {
     transform: scale(1.05);
 }
 
-/* Cores específicas para cada card */
-.card-epi .card-icon {
-    color: #1a6fb5;   /* azul forte */
-}
-.card-epi:hover .card-icon {
-    color: #0d4a7a;
-}
+.card-epi .card-icon { color: #1a6fb5; }
+.card-epi:hover .card-icon { color: #0d4a7a; }
+.card-procedimentos .card-icon { color: #2c3e6b; }
+.card-procedimentos:hover .card-icon { color: #1a2a4a; }
+.card-reportar .card-icon { color: #e30613; }
+.card-reportar:hover .card-icon { color: #b0050f; }
 
-.card-procedimentos .card-icon {
-    color: #2c3e6b;   /* azul escuro */
-}
-.card-procedimentos:hover .card-icon {
-    color: #1a2a4a;
-}
-
-.card-reportar .card-icon {
-    color: #e30613;   /* vermelho */
-}
-.card-reportar:hover .card-icon {
-    color: #b0050f;
-}
-
-/* Título dos cards */
 .card h3 {
     color: #210954;
     margin-bottom: 0.8rem;
@@ -283,7 +323,6 @@ body {
     font-weight: 700;
 }
 
-/* Botão "Acessar" */
 .btn-card {
     display: inline-block;
     background-color: transparent;
@@ -303,18 +342,18 @@ body {
     border-color: #e30613;
 }
 
-/* ========== FOOTER (mais compacto) ========== */
+/* ========== FOOTER ========== */
 .footer {
     background-color: #210954;
     color: #FFFEF1;
     text-align: center;
-    padding: 1.2rem 0;         /* reduzido */
+    padding: 1.2rem 0;
     margin-top: auto;
 }
 
 .footer p {
     margin: 0.1rem 0;
-    font-size: 0.8rem;         /* menor */
+    font-size: 0.8rem;
     opacity: 0.8;
 }
 
@@ -323,10 +362,19 @@ body {
     .nav-container {
         flex-direction: column;
         gap: 0.5rem;
+        position: static;  /* remove o posicionamento relativo para evitar conflitos */
     }
     .logo {
         justify-content: center;
         width: 100%;
+    }
+    #barco-nav {
+        display: none !important;   /* oculta na navbar em mobile */
+        position: static;
+        transform: none;
+    }
+    #barco-mobile {
+        display: block !important;  /* exibe no hero em mobile */
     }
     .hero h2 {
         font-size: 2rem;
@@ -365,9 +413,8 @@ body {
         font-size: 0.75rem;
     }
 }
-/* (todo o CSS existente, incluindo o que você já tinha) */
 
-/* ========== NOVOS ESTILOS PARA O MODAL ========== */
+/* ========== MODAL ========== */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -375,7 +422,7 @@ body {
   width: 100%;
   height: 100%;
   background: rgba(0, 0, 0, 0.7);
-  display: none; /* será exibido via JS */
+  display: none;
   justify-content: center;
   align-items: center;
   z-index: 9999;
@@ -440,7 +487,6 @@ body {
   display: none;
 }
 
-/* ========== EXIBIÇÃO DA EMBARCAÇÃO NA NAVBAR ========== */
 .embarcacao-info {
   display: flex;
   align-items: center;
@@ -459,7 +505,6 @@ body {
   color: #FFD700;
 }
 
-/* Modal Overlay */
 .modal-overlay {
     position: fixed;
     top: 0;
@@ -649,13 +694,11 @@ body {
   transform: translateY(-2px);
 }
 
-/* Animações */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-/* Responsividade */
 @media (max-width: 768px) {
   .selecao-card {
     padding: 2rem 1.5rem;
@@ -688,47 +731,4 @@ body {
     padding: 0.6rem 1.5rem;
     font-size: 0.9rem;
   }
-}
-
-/* ========== CHIP FLUTUANTE (opcional) ========== */
-#chipEmbarcacao {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 9999;
-  background: #210954;
-  color: #fffef1;
-  padding: 8px 18px 8px 18px;
-  border-radius: 30px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
-  border: 1px solid rgba(255,255,255,0.15);
-  backdrop-filter: blur(4px);
-  cursor: pointer;
-  user-select: none;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-#chipEmbarcacao:hover {
-  transform: scale(1.04);
-  box-shadow: 0 6px 24px rgba(0,0,0,0.35);
-}
-
-#chipEmbarcacao i.fa-ship {
-  font-size: 1.1rem;
-  color: #FFD700;
-}
-
-#chipEmbarcacao i.fa-sync-alt {
-  font-size: 1rem;
-  opacity: 0.7;
-  transition: transform 0.3s;
-}
-
-#chipEmbarcacao:hover i.fa-sync-alt {
-  transform: rotate(90deg);
 }

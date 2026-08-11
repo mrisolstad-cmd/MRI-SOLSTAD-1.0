@@ -108,7 +108,7 @@ body {
 }
 
 /* ============================================================
-   HEADER COM BADGE
+   HEADER COM BADGE (mesma lógica do epi.css)
    ============================================================ */
 .main-content {
   flex: 1;
@@ -638,12 +638,14 @@ select:disabled {
     justify-content: center;
     width: 100%;
   }
+
+  /* --- Cabeçalho: empilha e centraliza (igual epi.css) --- */
   .header-content {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
   }
   .embarcacao-badge {
-    align-self: flex-start;
+    align-self: center;
     font-size: 0.85rem;
     padding: 0.3rem 0.8rem 0.3rem 0.6rem;
   }
@@ -654,11 +656,14 @@ select:disabled {
   .page-header p {
     text-align: center;
   }
+
+  /* --- Ajustes no botão de ajuda (opcional) --- */
   .btn-ajuda {
-    align-self: flex-start;
+    align-self: center;
     padding: 0.5rem 1rem;
     font-size: 0.85rem;
   }
+
   .form-card {
     padding: 1.5rem;
   }
@@ -685,6 +690,13 @@ select:disabled {
   .logo-icon {
     height: 40px;
   }
+  .embarcacao-badge {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem 0.2rem 0.4rem;
+  }
+  .embarcacao-badge i {
+    font-size: 0.9rem;
+  }
   .btn-ajuda {
     width: 100%;
     justify-content: center;
@@ -697,13 +709,6 @@ select:disabled {
   }
   .modal-content {
     padding: 1.5rem;
-  }
-  .embarcacao-badge {
-    font-size: 0.75rem;
-    padding: 0.2rem 0.6rem 0.2rem 0.4rem;
-  }
-  .embarcacao-badge i {
-    font-size: 0.9rem;
   }
   .toast-message {
     bottom: 50px;

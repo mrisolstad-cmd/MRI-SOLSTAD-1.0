@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // 1. Verifica se já há sessão ativa
   const barcoSalvo = sessionStorage.getItem('barcoAtual');
   if (barcoSalvo) {
-    // Usuário já autenticado – exibe conteúdo principal e chip
+    // Usuário já autenticado – exibe conteúdo principal e configura os elementos
     exibirConteudoPrincipal(barcoSalvo);
     return;
   }
@@ -20,22 +20,46 @@ async function exibirConteudoPrincipal(barcoId) {
   // Mostra o conteúdo principal
   document.getElementById('conteudo-principal').style.display = 'block';
 
-  // Cria o chip flutuante com o nome do barco
-  criarChipEmbarcacao();
-
-  // Busca o nome amigável e atualiza o chip
+  // Atualiza os dois elementos com o nome da embarcação
   try {
     const data = await carregarJSON('data/barcos/barcos.json');
     const barcos = data.barcos || [];
     const barco = barcos.find(b => b.id === barcoId);
     const nome = barco ? barco.nome : barcoId;
-    atualizarChip(nome);
+    atualizarNomeEmbarcacao(nome);
   } catch {
-    atualizarChip(barcoId);
+    atualizarNomeEmbarcacao(barcoId);
   }
+
+  // Configura o clique para trocar de embarcação
+  configurarTrocaEmbarcacao();
 
   // Animações dos cards (já existentes)
   inicializarAnimacoes();
+}
+
+// ========== ATUALIZAR NOME NOS DOIS ELEMENTOS ==========
+function atualizarNomeEmbarcacao(nome) {
+  const navSpan = document.getElementById('barco-nav-nome');
+  const mobileSpan = document.getElementById('barco-mobile-nome');
+  if (navSpan) navSpan.textContent = nome;
+  if (mobileSpan) mobileSpan.textContent = nome;
+}
+
+// ========== CONFIGURAR CLIQUE PARA TROCAR EMBARCAÇÃO ==========
+function configurarTrocaEmbarcacao() {
+  const navEl = document.getElementById('barco-nav');
+  const mobileEl = document.getElementById('barco-mobile');
+
+  const handler = function() {
+    if (confirm('Deseja trocar de embarcação? A sessão atual será encerrada.')) {
+      sessionStorage.removeItem('barcoAtual');
+      window.location.reload();
+    }
+  };
+
+  if (navEl) navEl.addEventListener('click', handler);
+  if (mobileEl) mobileEl.addEventListener('click', handler);
 }
 
 // ========== CARREGAR LISTA DE BARCOS NO CARD ==========
@@ -71,7 +95,7 @@ function selecionarBarco(id, btn) {
   document.getElementById('btn-entrar').disabled = false;
 }
 
-// ========== CONFIGURAR EVENTOS DO CARD ==========
+// ========== CONFIGURAR EVENTOS DO CARD DE LOGIN ==========
 function configurarEventosSelecao() {
   const btnEntrar = document.getElementById('btn-entrar');
   const senhaInput = document.getElementById('senha-input');
@@ -114,44 +138,6 @@ function configurarEventosSelecao() {
   senhaInput.addEventListener('input', () => {
     erroSenha.style.display = 'none';
   });
-}
-
-// ========== CHIP FLUTUANTE ==========
-function criarChipEmbarcacao() {
-  const existente = document.getElementById('chipEmbarcacao');
-  if (existente) existente.remove();
-
-  const chip = document.createElement('div');
-  chip.id = 'chipEmbarcacao';
-
-  const icone = document.createElement('i');
-  icone.className = 'fas fa-ship';
-
-  const nomeSpan = document.createElement('span');
-  nomeSpan.id = 'chipNome';
-  nomeSpan.textContent = 'Carregando...';
-
-  const iconeRecarregar = document.createElement('i');
-  iconeRecarregar.className = 'fas fa-sync-alt';
-
-  chip.appendChild(icone);
-  chip.appendChild(nomeSpan);
-  chip.appendChild(iconeRecarregar);
-
-  // Clique no chip inteiro para trocar de embarcação
-  chip.addEventListener('click', function () {
-    if (confirm('Deseja trocar de embarcação? A sessão atual será encerrada.')) {
-      sessionStorage.removeItem('barcoAtual');
-      window.location.reload();
-    }
-  });
-
-  document.body.appendChild(chip);
-}
-
-function atualizarChip(nome) {
-  const span = document.getElementById('chipNome');
-  if (span) span.textContent = nome;
 }
 
 // ========== ANIMAÇÕES DOS CARDS (já existentes) ==========

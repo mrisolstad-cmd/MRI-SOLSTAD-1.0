@@ -113,7 +113,7 @@ body {
   min-height: 60vh;
 }
 
-/* ========== HEADER DA PÁGINA COM BADGE ========== */
+/* ========== HEADER DA PÁGINA ========== */
 .page-header {
   margin-bottom: 2rem;
 }
@@ -248,9 +248,11 @@ body {
 }
 
 .filter-drawer.show {
-  max-height: 500px;
+  max-height: min(500px, 70vh);
   opacity: 1;
   transform: scaleY(1);
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .filter-drawer-header {
@@ -301,6 +303,7 @@ body {
   align-items: center;
   gap: 0.5rem;
   flex-wrap: wrap;
+  pointer-events: auto;
 }
 
 .filter-current-badge {
@@ -308,15 +311,6 @@ body {
   padding: 0.2rem 0.8rem;
   border-radius: 20px;
   color: #210954;
-}
-
-.clear-filter {
-  background: none;
-  border: none;
-  color: #e30613;
-  cursor: pointer;
-  font-size: 0.8rem;
-  text-decoration: underline;
 }
 
 /* ========== ÁREAS E EPIs ========== */
@@ -333,8 +327,6 @@ body {
   padding: 1.5rem;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
   transition: transform 0.2s, box-shadow 0.2s;
-
-  /* ANIMAÇÃO DE ENTRADA (fadeInUp) */
   opacity: 0;
   animation: fadeInUp 0.35s ease forwards;
 }
@@ -400,8 +392,6 @@ body {
   border: 1px solid #e0e6ed;
   transition: transform 0.2s, box-shadow 0.2s;
   cursor: pointer;
-
-  /* ANIMAÇÃO DE ENTRADA (fadeInUp) */
   opacity: 0;
   animation: fadeInUp 0.35s ease forwards;
 }
@@ -552,7 +542,6 @@ body {
   }
 }
 
-/* ===== ANIMAÇÃO DE ENTRADA (fadeInUp) ===== */
 @keyframes fadeInUp {
   0% {
     opacity: 0;
@@ -707,7 +696,7 @@ body {
   background: #e30613;
 }
 
-/* ========== MODAL DE LOGIN (fallback) ========== */
+/* ========== MODAL DE LOGIN ========== */
 .modal-overlay {
   display: none;
   position: fixed;
@@ -887,4 +876,53 @@ body {
   .page-header h1 {
     font-size: 1.5rem;
   }
+}
+
+/* ========== BOTÃO LIMPAR FILTRO ========== */
+.filter-current {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.clear-filter-btn {
+  background-color: #ffffff;
+  border: 1.5px solid #210954;
+  border-radius: 30px;
+  padding: 0.3rem 1.2rem 0.3rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #210954;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.clear-filter-btn i {
+  font-size: 0.9rem;
+  color: #e30613;
+  transition: transform 0.2s ease;
+}
+
+.clear-filter-btn:hover {
+  background-color: #e30613;
+  border-color: #e30613;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(227, 6, 19, 0.25);
+}
+
+.clear-filter-btn:hover i {
+  color: #ffffff;
+  transform: rotate(-30deg);
+}
+
+.clear-filter-btn:active {
+  transform: translateY(0px);
+  box-shadow: 0 1px 4px rgba(227, 6, 19, 0.3);
 }
